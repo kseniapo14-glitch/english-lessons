@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unit 2A – Vacation Stories</title><style>
+:root{--ink:#302c41;--purple:#65518b;--line:#ded6e8}*{box-sizing:border-box}body{margin:0;background:#f5f1f8;color:var(--ink);font:17px/1.6 system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);padding:10px 16px}button:hover{background:#eee6f5}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9475b3;outline-offset:3px}.primary{background:var(--purple);color:white}.primary:hover{background:#51406f}header{max-width:1160px;margin:auto;padding:30px 24px 16px;display:flex;justify-content:space-between;gap:20px;align-items:center}h1{font-size:30px;line-height:1.2;margin:4px 0}h2{font-size:24px;line-height:1.3}small,.muted{color:#70677f}main{max-width:1160px;margin:auto;display:grid;grid-template-columns:225px 1fr;gap:24px;padding:10px 24px 50px}nav{display:flex;flex-direction:column;gap:8px;position:sticky;top:18px;align-self:start}nav button{text-align:left}nav button[aria-current=true]{background:#e2d6ef;border-color:#a98fc4;font-weight:700}article{background:white;border:1px solid var(--line);border-radius:24px;padding:30px;min-width:0}section[hidden]{display:none}.item{background:#f8f6fa;border:1px solid var(--line);border-radius:14px;padding:15px;margin:12px 0}.prompt{display:block;margin-bottom:8px}input,select{max-width:100%;border:1px solid #bbb0cd;background:white;border-radius:8px;padding:9px 12px;color:var(--ink)}input{width:100%}.result{display:block;font-size:14px;margin-top:5px}.correct{border-color:#58916b;background:#eff8f0}.wrong{border-color:#bb7968;background:#fff3ec}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 8px}.score{font-weight:700;min-height:28px}details{margin:12px 0;background:#eef5ef;padding:12px 16px;border-radius:12px}summary{cursor:pointer;font-weight:600}.bank{background:#f9efd9;padding:12px 16px;border-radius:12px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.cards .item{margin:0}.model{white-space:pre-line}dialog{border:1px solid var(--line);border-radius:22px;max-width:790px;width:calc(100% - 28px);max-height:85vh;padding:24px;color:var(--ink)}dialog::backdrop{background:#28203580}.close{float:right}.review-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}ul{padding-left:22px}.bottom{display:flex;justify-content:space-between;margin-top:28px}button:disabled{opacity:.45;cursor:default}label.check{display:block;margin:9px 0}label.check input{width:auto;margin-right:9px}ol li{margin:12px 0}ol select{margin-right:10px;width:75px}@media(max-width:760px){header{padding:20px 16px}h1{font-size:25px}main{display:block;padding:0 12px 30px}nav{position:static;flex-direction:row;overflow:auto;padding:8px 0 14px}nav button{flex:0 0 auto;font-size:14px}article{padding:20px}.review-grid{grid-template-columns:1fr}}
+</style></head><body><header><div><small>AMERICAN ENGLISH FILE · LEVEL 2</small><h1>Unit 2A – Vacation Stories</h1><span class="muted">Say it first. Then check together.</span></div><button id="review">Review</button></header><main><nav aria-label="Tasks" id="nav"></nav><article><div id="tasks"></div><div class="bottom"><button id="prev">Previous</button><button id="next">Next task</button></div></article></main>
+<dialog id="reviewDialog"><button class="close" id="closeReview">Close</button><h2>Review – Unit 2A</h2><div class="review-grid"><div><h3>Vacation phrases</h3><div id="reviewWords"></div></div><div><h3>Simple Past</h3><p>I visited Rome / She went abroad<br>I didn’t visit Rome / She didn’t go abroad<br>Did you visit Rome? / Did she go abroad?</p><p>It was sunny / They were friendly<br>It wasn’t sunny / They weren’t friendly<br>Was it sunny? / Were they friendly?</p><p>I could swim / I couldn’t swim<br>Could you swim?</p><h3>Spelling & sounds</h3><p>work → worked · like → liked<br>study → studied · play → played<br>stop → stopped · visit → visited</p><p>/t/ booked, missed<br>/d/ arrived, called<br>/ɪd/ wanted, needed</p><h3>Tell a story</h3><p>First – сначала<br>Then – затем<br>After that – после этого<br>Unfortunately – к сожалению<br>Luckily – к счастью<br>In the end – в итоге</p><h3>Descriptions</h3><p>Weather – sunny, windy, foggy, warm<br>Accommodation – basic, luxurious, comfortable, dirty<br>Place – crowded, quiet, noisy, beautiful<br>People – friendly, helpful, unfriendly, unhelpful</p></div></div></dialog>
+<script>
+const phrasePairs=[
+['go abroad','ехать за границу'],['go away for the weekend','уехать на выходные'],['go by bus / car / plane','ехать на автобусе / машине / самолёте'],['go camping','ходить в поход / отдыхать в палатке'],['go for a walk','идти на прогулку'],['go on vacation','ехать в отпуск'],['go out at night','выходить куда-нибудь вечером'],['go sightseeing','осматривать достопримечательности'],['go skiing','кататься на лыжах'],['go walking','ходить на пешие прогулки'],['go sailing','ходить под парусом'],['go swimming','плавать'],['go surfing','заниматься сёрфингом'],['go fishing','ходить на рыбалку'],['stay in a hotel / at a campsite / with friends','жить в отеле / в кемпинге / у друзей'],['stay at a bed and breakfast','жить в мини-отеле с завтраком'],['take photos','фотографировать'],['buy souvenirs','покупать сувениры'],['sunbathe on the beach','загорать на пляже'],['have a good time','хорошо проводить время'],['spend money / time','тратить деньги / проводить время'],['rent an apartment / a bike / skis','арендовать квартиру / велосипед / лыжи'],['book a flight / a hotel online','бронировать рейс / отель онлайн'],['look for cheap flights','искать дешёвые авиабилеты'],['show your boarding pass','показать посадочный талон'],['make some phone calls','сделать несколько звонков'],['miss a flight','опоздать на рейс']];
+const titles=['Vacation phrases','What was it like?','Past forms','Change the story','Fix the mistake','Write it, say it','Ask about the trip','Marta’s story','Tell the whole story'];
+const host=document.querySelector('#tasks'), nav=document.querySelector('#nav');
+let current=0;
+const sections=titles.map((title,i)=>{const s=document.createElement('section');s.innerHTML='<small>Task '+(i+1)+' / 9</small><h2>Task '+(i+1)+' – '+title+'</h2>';host.append(s);const b=document.createElement('button');b.textContent=(i+1)+' · '+title;b.onclick=()=>show(i);nav.append(b);return s});
+function show(i){current=i;sections.forEach((s,j)=>s.hidden=i!==j);[...nav.children].forEach((b,j)=>b.setAttribute('aria-current',String(i===j)));document.querySelector('#prev').disabled=i===0;document.querySelector('#next').disabled=i===8;}
+document.querySelector('#prev').onclick=()=>show(current-1);document.querySelector('#next').onclick=()=>show(current+1);
+const norm=v=>v.toLowerCase().replace(/[’‘]/g,"'").replace(/\b(didn't|wasn't|weren't|couldn't)\b/g,m=>({"didn't":"did not","wasn't":"was not","weren't":"were not","couldn't":"could not"}[m])).replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
+function paragraph(s,text,cls){const p=document.createElement('p');p.textContent=text;if(cls)p.className=cls;s.append(p);return p}
+function practice(s,rows,options){
+const entries=rows.map(([prompt,answer,choices])=>{const box=document.createElement('div');box.className='item';const label=document.createElement('label');label.className='prompt';label.textContent=prompt;const field=document.createElement(choices?'select':'input');field.setAttribute('aria-label',prompt);if(choices){field.add(new Option('Choose…',''));for(const c of choices)field.add(new Option(c,c))}else{field.type='text';field.autocomplete='off';field.spellcheck=false}
+const status=document.createElement('span');status.className='result';status.setAttribute('aria-live','polite');label.append(field);box.append(label,status);s.append(box);
+field.addEventListener('input',()=>{box.className='item';status.textContent='';score.textContent=''});
+return {box,field,status,answers:Array.isArray(answer)?answer:[answer]}});
+const actions=document.createElement('div');actions.className='actions';
+const check=document.createElement('button');check.className='primary';check.textContent='Check answers';
+const reveal=document.createElement('button');reveal.textContent='Show answers';
+const reset=document.createElement('button');reset.textContent='Try again';
+actions.append(check,reveal,reset);const score=document.createElement('p');score.className='score';score.setAttribute('role','status');s.append(actions,score);
+check.onclick=()=>{let count=0;entries.forEach(e=>{const good=e.answers.some(a=>norm(a)===norm(e.field.value));count+=good?1:0;e.box.className='item '+(good?'correct':'wrong');e.status.textContent=good?'Correct':e.field.value?'Try again':'Type or choose an answer'});score.textContent=count+' / '+entries.length+' correct'};
+reveal.onclick=()=>{entries.forEach(e=>e.status.textContent='Answer – '+e.answers[0]);score.textContent='Read the answers, then use Try again to practise from memory'};
+reset.onclick=()=>{entries.forEach(e=>{e.field.value='';e.box.className='item';e.status.textContent=''});score.textContent='';entries[0]?.field.focus()};
+return entries;
+}
+function model(s,summary,text){const d=document.createElement('details');const h=document.createElement('summary');h.textContent=summary;const p=document.createElement('p');p.className='model';p.textContent=text;d.append(h,p);s.append(d)}
+const s1=sections[0];paragraph(s1,'Complete the expressions. Say the whole phrase, then make a sentence in the past.');
+practice(s1,[['go ___ vacation','on'],['go ___ for the weekend','away'],['go ___ car','by'],['go ___ a walk','for'],['go ___ at night','out'],['go sightsee___','ing'],['go swim___','ming']]);
+paragraph(s1,'Say the expression in English. Open each card to check. Use it in a past sentence.');
+const cards=document.createElement('div');cards.className='cards';s1.append(cards);phrasePairs.forEach(([en,ru])=>model(cards,ru,en));
+const s2=sections[1];paragraph(s2,'Choose the best description. Then answer the question in a full sentence.');
+practice(s2,[
+['There were hundreds of people on the beach. What was the beach like?','crowded',['quiet','crowded','foggy']],
+['The room only had a bed and a small bathroom. What was it like?','basic',['basic','luxurious','helpful']],
+['The hotel had a private pool, a spa and beautiful suites. What was it like?','luxurious',['dirty','luxurious','noisy']],
+['We couldn’t see the mountains because of thick fog. What was the weather like?','foggy',['sunny','foggy','warm']],
+['The staff helped us find another hotel. What were they like?','helpful',['unhelpful','helpful','windy']],
+['The street was full of traffic and loud music. What was it like?','noisy',['quiet','noisy','comfortable']],
+['There was sand and rubbish all over the room. What was it like?','dirty',['clean','dirty','friendly']],
+['The local people smiled and talked to us. What were they like?','friendly',['unfriendly','friendly','crowded']]
+]);
+model(s2,'More speaking – use these adjectives','Weather – warm, windy, sunny, foggy\nHotel – comfortable, basic, luxurious, dirty\nPlace – quiet, noisy, crowded, beautiful\nPeople – friendly, helpful, unfriendly, unhelpful\n\nChoose one from each group. Describe a real or imaginary vacation.\nOverall – awful, great, not bad, fantastic, terrible, lovely, all right, horrible, wonderful, OK');
+const s3=sections[2];paragraph(s3,'Type the Simple Past form. For be, type was or were. Then use each verb in a vacation sentence.');
+practice(s3,[['go','went'],['get','got'],['climb','climbed'],['want','wanted'],['be',['was','were','was / were','was/were']],['think','thought'],['take','took'],['decide','decided'],['have','had'],['say','said'],['can','could'],['spend','spent'],['sit','sat'],['start','started'],['feel','felt']]);
+const s4=sections[3];paragraph(s4,'Rewrite the whole sentence. Use the form shown in brackets.');
+practice(s4,[
+['She bought some souvenirs. (−)',['She did not buy any souvenirs','She did not buy souvenirs']],
+['They went abroad. (−)','They did not go abroad'],
+['We stayed in a hotel. (?)','Did we stay in a hotel'],
+['He took a lot of photos. (?)','Did he take a lot of photos'],
+['I didn’t book the tickets. (+)','I booked the tickets'],
+['The hotel was comfortable. (?)','Was the hotel comfortable'],
+['The people were friendly. (−)','The people were not friendly'],
+['We weren’t late. (+)','We were late'],
+['It was sunny. (−)','It was not sunny'],
+['He could find his reservation. (−)','He could not find his reservation'],
+['They could swim every day. (?)','Could they swim every day'],
+['She couldn’t speak French. (+)','She could speak French']
+]);
+const s5=sections[4];paragraph(s5,'Correct each sentence. Explain the change to your teacher.');
+practice(s5,[
+['Did you went abroad last year?','Did you go abroad last year'],
+['We didn’t stayed in a hotel.','We did not stay in a hotel'],
+['Was the people friendly?','Were the people friendly'],
+['Did she could find her passport?','Could she find her passport'],
+['We went to sightseeing.','We went sightseeing'],
+['I made a lot of photos.','I took a lot of photos'],
+['We went by the car.','We went by car'],
+['What was the weather?','What was the weather like']
+]);
+const s6=sections[5];paragraph(s6,'First, write the past forms. Explain the spelling.');
+practice(s6,[['study','studied'],['stop','stopped'],['like','liked'],['play','played'],['visit','visited']]);
+paragraph(s6,'Now say each word aloud and choose the sound of -ed. Your teacher checks your pronunciation.');
+practice(s6,[['booked','/t/'],['missed','/t/'],['arrived','/d/'],['called','/d/'],['invited','/ɪd/'],['needed','/ɪd/'],['wanted','/ɪd/'],['stayed','/d/'],['visited','/ɪd/']].map(([w,a])=>[w,a,['/t/','/d/','/ɪd/']]));
+const s7=sections[6];paragraph(s7,'You are interviewing a traveller. Write the question that matches the answer. Use you / your.');
+practice(s7,[
+['We went to Florida. → Where…?',['Where did you go','Where did you go on vacation']],
+['I went with my family. → Who…?','Who did you go with'],
+['We stayed in a hotel. → Where…?','Where did you stay'],
+['The tickets cost $259 each. → How much…?',['How much did the tickets cost','How much did your tickets cost','How much did the plane tickets cost']],
+['It was hot and sunny. → What…?','What was the weather like'],
+['Yes, we could swim every day. → Could…?','Could you swim every day'],
+['We usually went out for dinner in the evening. → What…?',['What did you do in the evening','What did you usually do in the evening']],
+['Yes, we had a great time. → Did…?',['Did you have a good time','Did you have a great time']]
+]);
+model(s7,'Switch roles','Ask your teacher three questions about a trip. Listen and ask one follow-up question.\n\nPossible follow-ups\nDid you like it?\nWho did you go with?\nWas it expensive?\nWhat did you do there?');
+const s8=sections[7];paragraph(s8,'Remember Marta’s travel problem. Complete the phrases.');
+practice(s8,[['look ___ cheap flights','for'],['show your boarding ___','pass'],['make some phone ___','calls'],['miss a ___','flight'],['___ the end','in']]);
+paragraph(s8,'Number the events from 1 to 7.');
+practice(s8,[
+['Marta waited in a small room.','5'],
+['Her friends invited her to France.','1'],
+['She flew to Madrid.','6'],
+['She arrived in Brussels.','3'],
+['She couldn’t find her ID card.','4'],
+['She booked flights to Lyon via Brussels.','2'],
+['She spent the weekend getting a new ID card.','7']
+].map(([p,a])=>[p,a,['1','2','3','4','5','6','7']]));
+model(s8,'Retell – show prompts','First – friends in Lyon invited her\nThen – booked flights via Brussels\nAfter that – arrived in Brussels\nUnfortunately – couldn’t find her ID card\nWaited in a small room – flight left without her\nFlew to Madrid\nIn the end – got a new ID card\n\nClose this card and tell the story again.');
+const s9=sections[8];paragraph(s9,'Tell a vacation story using these facts. You can open the language support, then close it and try again.');
+const facts=[['Destination','Spain, last summer'],['Travel','by plane; cheap tickets'],['Accommodation','a basic but comfortable apartment'],['Weather','sunny and windy'],['Activities','sightseeing, photos, eating out'],['Problem','couldn’t find the apartment'],['Help','a friendly local showed the way'],['Overall experience','a wonderful vacation']];
+const factBox=document.createElement('div');factBox.className='cards';s9.append(factBox);facts.forEach(([k,v])=>{const b=document.createElement('div');b.className='item';const strong=document.createElement('strong');strong.textContent=k;b.append(strong);paragraph(b,v);factBox.append(b)});
+model(s9,'Show language support','Last summer, we went…\nWe travelled… / We stayed…\nThe weather was… / The people were…\nWe went… / We took…\nWe didn’t… / We couldn’t…\nLuckily… / In the end…');
+paragraph(s9,'Tick together after speaking. Your teacher checks the story.');
+['4 vacation expressions','4 adjectives','Simple Past verbs','1 negative sentence','was / were','could / couldn’t','Story links – first, then, after that, in the end'].forEach(t=>{const l=document.createElement('label');l.className='check';const c=document.createElement('input');c.type='checkbox';l.append(c,document.createTextNode(t));s9.append(l)});
+model(s9,'Show example','Last summer, we went to Spain by plane. We booked cheap tickets online and stayed in a basic but comfortable apartment. The weather was sunny and windy. First, we couldn’t find the apartment. We didn’t know where to go. Luckily, a friendly local showed us the way. After that, we went sightseeing, took lots of photos and went out for dinner. In the end, we had a wonderful vacation.');
+paragraph(s9,'Let’s review','bank');
+['Что сегодня получилось сказать без подсказки?','Где ещё приходится вспоминать правило?','Какие три выражения хочешь использовать в следующем рассказе?'].forEach(t=>paragraph(s9,t));
+document.querySelector('#reviewWords').textContent='';
+phrasePairs.forEach(([en,ru])=>paragraph(document.querySelector('#reviewWords'),en+' – '+ru));
+const dialog=document.querySelector('#reviewDialog');document.querySelector('#review').onclick=()=>dialog.showModal();document.querySelector('#closeReview').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
+show(0);
+</script></body></html>

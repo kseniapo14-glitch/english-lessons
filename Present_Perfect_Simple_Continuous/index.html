@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What have you been doing? · A2–B1</title>
+<style>
+:root{--ink:#343345;--muted:#666276;--purple:#65528e;--border:#e0dbea;--lav:#f0eafa;--mint:#e9f4ef;--peach:#fff0e7}*{box-sizing:border-box}body{margin:0;background:#faf8fc;color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,sans-serif}header{background:linear-gradient(115deg,#eae5f5,#f7e9e8 70%,#e9f2ec);border-bottom:1px solid var(--border)}.wrap{max-width:1020px;margin:auto;padding:28px 24px}h1{font:500 clamp(36px,6vw,60px)/1.08 Georgia,serif;letter-spacing:-1.5px;margin:14px 0}h2{font:500 clamp(25px,4vw,36px)/1.2 Georgia,serif;margin:0 0 14px}h3{font-size:18px;margin:0 0 12px}.meta,.muted{color:var(--muted)}p{margin:8px 0 16px}button,input,select{font:inherit}button{background:white;border:1px solid #d5ccdf;border-radius:9px;padding:9px 14px;color:var(--ink);cursor:pointer}button:hover{border-color:var(--purple);background:#f3eef9}button:disabled{opacity:.4;cursor:default}.primary,button[aria-current],button[aria-pressed=true]{background:var(--purple);color:white;border-color:var(--purple)}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #9a7fba;outline-offset:3px}nav,.row,.options,.tokens{display:flex;gap:8px;flex-wrap:wrap}nav{margin-top:16px}nav button{min-width:42px}progress{width:100%;height:10px;accent-color:var(--purple)}.progress{display:flex;justify-content:space-between;font-size:14px;margin-top:23px}.card,.rule{background:white;border:1px solid var(--border);border-radius:15px;padding:22px;margin:0 0 15px}.rule{background:var(--lav)}.text{white-space:pre-line}.dialogue{border-left:3px solid #c1b0d6;padding-left:18px;white-space:pre-line}.line{margin-bottom:9px}.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}.example{background:var(--mint);border-radius:12px;padding:17px}.ru{color:var(--muted);margin-top:4px}.badge{font-size:13px;color:#65577b;margin-top:9px}.question{font-weight:600;white-space:pre-line;margin-top:0}input{width:100%;padding:12px;border:1px solid #b5a7c6;border-radius:9px;background:#fefeff;margin-bottom:10px}.row{margin-top:12px}.feedback{border-radius:9px;padding:12px;margin-top:12px;background:var(--mint)}.retry{background:var(--peach)}[hidden]{display:none!important}.small{font-size:14px}.built{border:1px dashed #b5a7c6;border-radius:9px;min-height:55px;padding:8px;margin-bottom:10px}.tokens button{padding:7px 11px}summary{cursor:pointer;color:var(--purple);font-weight:600}details{margin:15px 0 0}.bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:0}.timeline{display:grid;grid-template-columns:1fr 1fr;border-top:5px solid #b6a1cc;margin:22px 0 14px;padding-top:8px}.timeline span:last-child{text-align:right}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--border)}.scroll{overflow:auto}label{display:block}.photo{width:100%;height:220px;object-fit:cover;border-radius:12px;margin-bottom:16px}.hint{background:var(--lav);padding:10px;border-radius:8px}.toolbar{margin:15px 0}.speaking{background:#fff5eb}.score{font:500 36px Georgia,serif}.layout-note{max-width:760px}@media(max-width:650px){.wrap{padding:22px 16px}.card,.rule{padding:17px}.compare{grid-template-columns:1fr}nav{gap:5px}nav button{padding:7px 10px;min-width:37px}h1{letter-spacing:-.7px}}
+</style></head>
+<body><header><div class="wrap"><div class="meta">A2–B1 · Present Perfect Continuous / Present Perfect Simple</div><h1 lang="en">What have you been doing?</h1><p class="meta">12 заданий · 3 сюжетные ситуации · около 60 минут</p><div class="progress"><span id="progressText"></span><span id="pageText"></span></div><progress id="progress" max="12" value="0" aria-label="Прогресс урока"></progress><nav id="nav" aria-label="Задания урока"></nav></div></header>
+<main class="wrap" id="main"></main><footer class="wrap bottom"><div class="row"><button id="back">Назад</button><button class="primary" id="next">Дальше</button><button id="review">Review mistakes</button></div><button id="reset">Reset progress</button></footer>
+<script>
+"use strict";
+const tasks=[{"items":[{"id":"1-0","p":"What has Jack been doing?","a":"He's been painting the walls.","o":["He's been painting the walls.","He's been cleaning the kitchen.","He's been fixing a lamp."],"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[]},{"id":"1-1","p":"How long has he been working?","a":"For six hours.","o":["For six hours.","Since six hours.","For one hour."],"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[]},{"id":"1-2","p":"How many walls has he painted?","a":"One.","o":["One.","Two.","All of them."],"e":"Simple подчёркивает готовый результат или количество сделанного.","alts":[]},{"id":"1-3","p":"Has he finished painting?","a":"No, he hasn't.","o":["No, he hasn't.","Yes, he has.","He hasn't started."],"e":"Simple подчёркивает готовый результат или количество сделанного.","alts":[]},{"id":"1-4","p":"What has he broken?","a":"A lamp.","o":["A lamp.","A window.","A chair."],"e":"Simple подчёркивает готовый результат или количество сделанного.","alts":[]},{"id":"1-5","p":"I've been painting the walls.","a":"Activity","o":["Activity","Result"],"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[]},{"id":"1-6","p":"I've been working for six hours.","a":"Activity","o":["Activity","Result"],"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[]},{"id":"1-7","p":"I've painted one wall.","a":"Result","o":["Activity","Result"],"e":"Simple подчёркивает готовый результат или количество сделанного.","alts":[]},{"id":"1-8","p":"I've broken a lamp.","a":"Result","o":["Activity","Result"],"e":"Simple подчёркивает готовый результат или количество сделанного.","alts":[]}],"blocks":[{"title":"Read the dialogue","text":"Emma: What happened here?! The living room is a mess!\nJack: I've been painting the walls.\nEmma: Painting? Since when?\nJack: Since this morning. I've been working for six hours.\nEmma: Six hours?! Have you finished?\nJack: Well… I've painted one wall.\nEmma: One wall?!\nJack: But I've also broken a lamp.\nEmma: So you've been working all day, you've painted one wall, and you've broken my favourite lamp.\nJack: That's… a fair summary."}],"compare":[["I've been painting the walls.","Я красил стены / занимаюсь покраской стен","Процесс"],["I've been working for six hours.","Я работаю уже шесть часов","Длительность"],["I've painted one wall.","Я покрасил одну стену","Результат, количество"],["I've broken a lamp.","Я разбил лампу","Результат"]]},{"items":[{"id":"2-0","p":"I have ___ studying.","a":"been","o":["been","be","being"],"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[]},{"id":"2-1","p":"She ___ been working.","a":"has","o":["has","have","is"],"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[]},{"id":"2-2","p":"They haven't been ___ well. (sleep)","a":"sleeping","o":["sleeping","slept","sleep"],"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[]},{"id":"2-3","p":"___ you been waiting long?","a":"Have","o":["Have","Has","Are"],"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[]},{"id":"2-4","p":"He has been ___ all day. (drive)","a":"driving","o":["driving","driveing","driven"],"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[]},{"id":"2-5","p":"We ___ been watching TV.","a":"have","o":["have","has","are"],"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[]},{"id":"2-6","p":"Put the words in order","a":"She has been studying.","o":null,"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[],"tiles":["she","has","been","studying"]},{"id":"2-7","p":"Put the words in order","a":"They have been working all morning.","o":null,"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[],"tiles":["they","have","been","working","all morning"]},{"id":"2-8","p":"Put the words in order","a":"Have you been waiting?","o":null,"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[],"tiles":["you","have","been","waiting","?"]},{"id":"2-9","p":"Put the words in order","a":"He hasn't been sleeping well.","o":null,"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[],"tiles":["he","hasn't","been","sleeping","well"]}],"blocks":[{"title":"have / has + been + verb-ing","text":"Positive: I've been working.\nЯ работаю / работал\n\nNegative: She hasn't been sleeping well.\nОна плохо спит в последнее время\n\nQuestion: Have you been waiting long?\nТы давно ждёшь?"}]},{"items":[{"id":"3-0","p":"___ two hours","a":"for","o":["for","since"],"e":"For + длительность периода.","alts":[]},{"id":"3-1","p":"___ Monday","a":"since","o":["for","since"],"e":"Since + точка начала.","alts":[]},{"id":"3-2","p":"___ three days","a":"for","o":["for","since"],"e":"For + длительность периода.","alts":[]},{"id":"3-3","p":"___ 2020","a":"since","o":["for","since"],"e":"Since + точка начала.","alts":[]},{"id":"3-4","p":"___ half an hour","a":"for","o":["for","since"],"e":"For + длительность периода.","alts":[]},{"id":"3-5","p":"___ this morning","a":"since","o":["for","since"],"e":"Since + точка начала.","alts":[]},{"id":"3-6","p":"Anna started studying at 10. It's 12 now. → Anna ___ for two hours.","a":"has been studying","o":null,"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":["has studied"]},{"id":"3-7","p":"Tom started waiting at 8:30. It's 9 now. → Tom ___ for thirty minutes.","a":"has been waiting","o":null,"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":["has waited"]},{"id":"3-8","p":"They started working here in January. They still work here. → They ___ since January.","a":"have been working","o":null,"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":["have worked"]},{"id":"3-9","p":"Lisa started learning Spanish six months ago. She still studies it. → Lisa ___ for six months.","a":"has been learning Spanish","o":null,"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":["has learnt Spanish","has learned Spanish"]}],"blocks":[{"title":"How long?","text":"Emma started working at 9 a.m. It's 12 p.m. She's still working."}],"compare":[["She's been working for three hours.","Она работает уже три часа","For + промежуток времени"],["She's been working since 9 a.m.","Она работает с девяти утра","Since + начало периода"]]},{"items":[{"id":"4-0","p":"The floor is clean now.","a":"Result","o":["Result","Activity"],"e":"Simple подчёркивает готовый результат или количество сделанного.","alts":[]},{"id":"4-1","p":"Ben's hands are covered in paint.","a":"Activity","o":["Result","Activity"],"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[]},{"id":"4-2","p":"She's finished three reports.","a":"Result","o":["Result","Activity"],"e":"Simple подчёркивает готовый результат или количество сделанного.","alts":[]},{"id":"4-3","p":"He's exhausted after working in the garden.","a":"Activity","o":["Result","Activity"],"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[]},{"id":"4-4","p":"They've built a new house.","a":"Result","o":["Result","Activity"],"e":"Simple подчёркивает готовый результат или количество сделанного.","alts":[]},{"id":"4-5","p":"She's been talking on the phone for an hour.","a":"Activity","o":["Result","Activity"],"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[]},{"id":"4-6","p":"Я написал пять писем","a":"I've written five emails.","o":["I've written five emails.","I've been writing emails."],"e":"Simple подчёркивает готовый результат или количество сделанного.","alts":[]},{"id":"4-7","p":"Я пишу письма уже два часа","a":"I've been writing emails for two hours.","o":["I've been writing emails for two hours.","I've written two emails."],"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[]},{"id":"4-8","p":"Она покрасила две стены","a":"She's painted two walls.","o":["She's painted two walls.","She's been painting the walls."],"e":"Simple подчёркивает готовый результат или количество сделанного.","alts":[]},{"id":"4-9","p":"Она красит стены с утра","a":"She's been painting the walls since this morning.","o":["She's been painting the walls since this morning.","She's painted two walls."],"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[]}],"blocks":[],"compare":[["I've cleaned the kitchen.","Я убрал кухню","Готовый результат"],["I've been cleaning the kitchen.","Я убирался на кухне","Занятие, процесс"],["I've read the book.","Я прочитал книгу","Результат"],["I've been reading the book.","Я читал книгу / читаю её какое-то время","Процесс"],["She's painted two walls.","Она покрасила две стены","Количество сделанного"],["She's been painting the walls.","Она красила стены / красит стены","Процесс"],["I've written five emails.","Я написал пять писем","Количество сделанного"],["I've been writing emails all morning.","Я всё утро пишу / писал письма","Длительность"]]},{"items":[{"id":"5-0","p":"Gap 1 – Anna: You look exhausted. What (1) ___? (you / do)","a":"have you been doing","o":null,"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[]},{"id":"5-1","p":"Gap 2 – Ben: I (2) ___ my brother move all morning. (help)","a":"have been helping","o":null,"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[]},{"id":"5-2","p":"Gap 3 – Anna: How many boxes (3) ___? (you / carry)","a":"have you carried","o":null,"e":"Simple подчёркивает готовый результат или количество сделанного.","alts":[]},{"id":"5-3","p":"Gap 4 – Ben: I (4) ___ about thirty boxes. (carry)","a":"have carried","o":null,"e":"Simple подчёркивает готовый результат или количество сделанного.","alts":[]},{"id":"5-4","p":"Gap 5 – Ben: And we (5) ___ yet. (not / finish)","a":"haven't finished","o":null,"e":"Simple подчёркивает готовый результат или количество сделанного.","alts":[]},{"id":"5-5","p":"Gap 6 – Anna: How long (6) ___? (you / work)","a":"have you been working","o":null,"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[]},{"id":"5-6","p":"How many boxes have you carried?","a":"Сколько коробок ты перенёс?","o":["Сколько коробок ты перенёс?","Как долго ты носишь коробки?"],"e":"Simple подчёркивает готовый результат или количество сделанного.","alts":[]},{"id":"5-7","p":"How long have you been carrying boxes?","a":"Как долго ты носишь коробки?","o":["Сколько коробок ты перенёс?","Как долго ты носишь коробки?"],"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[]}],"blocks":[{"title":"Moving Day","text":"Anna: You look exhausted. What (1) ___? (you / do)\nBen: I (2) ___ my brother move all morning. (help)\nAnna: How many boxes (3) ___? (you / carry)\nBen: I (4) ___ about thirty boxes. (carry)\nAnna: Thirty?! No wonder you're tired.\nBen: And we (5) ___ yet. (not / finish)\nAnna: How long (6) ___? (you / work)\nBen: Since eight this morning.\nAnna: You need a break."},{"title":"Remember","text":"How many? – количество сделанного\nHow long? – длительность\nHow long have you known her? – правильный вопрос с глаголом состояния know"}],"speaking":[["Why is Ben tired?","He's been helping his brother move all morning."],["How many boxes has he carried?","He's carried about thirty boxes."],["Have they finished moving?","No, they haven't finished yet."]],"full":"Anna: You look exhausted. What have you been doing?\nBen: I have been helping my brother move all morning.\nAnna: How many boxes have you carried?\nBen: I have carried about thirty boxes.\nAnna: Thirty?! No wonder you're tired.\nBen: And we haven't finished yet.\nAnna: How long have you been working?\nBen: Since eight this morning.\nAnna: You need a break."},{"items":[{"id":"6-0","p":"Choose the usual form: ___ Anna for ten years.","a":"I've known","o":["I've known","I've been knowing"],"e":"Для состояния know, own и have в значении владения обычно используем Simple.","alts":[]},{"id":"6-1","p":"Choose the usual form: ___ this car since 2020.","a":"He's had","o":["He's had","He's been having"],"e":"Для состояния know, own и have в значении владения обычно используем Simple.","alts":[]},{"id":"6-2","p":"Choose the usual form: ___ to move abroad for years.","a":"She's wanted","o":["She's wanted","She's been wanting"],"e":"Для нейтрального сообщения о давнем желании обычно выбираем wanted. Been wanting также встречается, когда подчёркивают продолжающееся желание.","alts":["She's been wanting"]},{"id":"6-3","p":"Choose the usual form: ___ this apartment for five years.","a":"I've owned","o":["I've owned","I've been owning"],"e":"Для состояния know, own и have в значении владения обычно используем Simple.","alts":[]},{"id":"6-4","p":"I've known her for years. / I've been knowing her for years.","a":"PPS only","o":["PPS only","PPC only","Both possible","PPS best for this meaning"],"e":"Для состояния know, own и have в значении владения обычно используем Simple.","alts":[]},{"id":"6-5","p":"I've lived here since 2020. / I've been living here since 2020.","a":"Both possible","o":["PPS only","PPC only","Both possible","PPS best for this meaning"],"e":"Оба времени возможны. Simple сообщает факт, Continuous сильнее выделяет продолжающуюся деятельность.","alts":[]},{"id":"6-6","p":"I've worked here for six months. / I've been working here for six months.","a":"Both possible","o":["PPS only","PPC only","Both possible","PPS best for this meaning"],"e":"Оба времени возможны. Simple сообщает факт, Continuous сильнее выделяет продолжающуюся деятельность.","alts":[]},{"id":"6-7","p":"I've finished three reports. / I've been finishing three reports.\nРечь о трёх полностью готовых отчётах.","a":"PPS best for this meaning","o":["PPS only","PPC only","Both possible","PPS best for this meaning"],"e":"Simple подчёркивает готовый результат или количество сделанного.","alts":[]},{"id":"6-8","p":"I've waited here for an hour. / I've been waiting here for an hour.","a":"Both possible","o":["PPS only","PPC only","Both possible","PPS best for this meaning"],"e":"Оба времени возможны. Simple сообщает факт, Continuous сильнее выделяет продолжающуюся деятельность. Для ожидания, которое ещё продолжается, Continuous обычно естественнее.","alts":[]}],"blocks":[],"compare":[["I've known her for ten years.","Я знаю её десять лет","Состояние"],["I've had this phone for two years.","У меня этот телефон уже два года","Владение"],["I've wanted to visit Japan for ages.","Я уже давно хочу побывать в Японии","Желание"],["I've been having problems with my computer.","У меня в последнее время проблемы с компьютером","Have в значении «испытывать»"],["I've lived here for five years.","Я живу здесь пять лет","Факт и длительность"],["I've been living here for five years.","Я живу здесь уже пять лет","Акцент на продолжающейся ситуации"]]},{"items":[{"id":"7-0","p":"The neighbour has been carrying boxes for three days.","a":"True","o":["True","False"],"e":"В тексте: For the last three days… has been carrying large boxes.","alts":[]},{"id":"7-1","p":"He's been sleeping all night.","a":"False","o":["True","False"],"e":"Он работал всю ночь: He's been working all night.","alts":[]},{"id":"7-2","p":"He's cleaned the hallway.","a":"True","o":["True","False"],"e":"В тексте: He's cleaned the hallway.","alts":[]},{"id":"7-3","p":"He's opened a restaurant.","a":"False","o":["True","False"],"e":"Он готовил гончарную студию: a small pottery studio.","alts":[]},{"id":"7-4","p":"He's been preparing a pottery studio.","a":"True","o":["True","False"],"e":"Это раскрывается в последней строке текста.","alts":[]},{"id":"7-5","p":"The hallway is clean now.","a":"He's cleaned the hallway.","o":["He's cleaned the hallway.","He's been working all night.","He's been carrying boxes.","He's put up a sign."],"e":"Simple подчёркивает готовый результат или количество сделанного.","alts":[]},{"id":"7-6","p":"The neighbour looks tired.","a":"He's been working all night.","o":["He's cleaned the hallway.","He's been working all night.","He's been carrying boxes.","He's put up a sign."],"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[]},{"id":"7-7","p":"The neighbour has brought large boxes inside.","a":"He's been carrying boxes.","o":["He's cleaned the hallway.","He's been working all night.","He's been carrying boxes.","He's put up a sign."],"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[]},{"id":"7-8","p":"There's a new sign on the door.","a":"He's put up a sign.","o":["He's cleaned the hallway.","He's been working all night.","He's been carrying boxes.","He's put up a sign."],"e":"Simple подчёркивает готовый результат или количество сделанного.","alts":[]}],"blocks":[{"title":"The Mysterious Neighbour","text":"Something strange has been happening in Apartment 24.\n\nFor the last three days, the new neighbour has been carrying large boxes into his apartment. He's also been making strange noises late at night.\n\nYesterday, the neighbours noticed something else: the hallway was covered in dust.\n\nToday, the neighbour looks exhausted. He's been working all night.\n\nBut something has changed. He's cleaned the hallway, he's put up a sign on his door, and he's invited everyone to come inside.\n\nThe sign says: “Free pottery workshop – Opening Today!”\n\nIt turns out he's been preparing a small pottery studio."}],"speaking":[["What has the neighbour been doing?","He's been carrying boxes, making noises and preparing a pottery studio."],["What has he already finished?","He's cleaned the hallway, put up a sign and invited everyone inside."],["Why does he look tired?","He's been working all night."]]},{"items":[{"id":"8-0","p":"Я работаю уже три часа.","a":"I've been working for three hours.","o":null,"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":["I've worked for three hours."],"translation":true},{"id":"8-1","p":"Она только что закончила отчёт.","a":"She's just finished the report.","o":null,"e":"Simple подчёркивает готовый результат или количество сделанного.","alts":[],"translation":true},{"id":"8-2","p":"Почему у тебя грязные руки? Ты работал в саду?","a":"Why are your hands dirty? Have you been working in the garden?","o":null,"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[],"translation":true},{"id":"8-3","p":"Мы ждём уже двадцать минут.","a":"We've been waiting for twenty minutes.","o":null,"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":["We've waited for twenty minutes.","We've been waiting for 20 minutes."],"translation":true},{"id":"8-4","p":"Я прочитал пять страниц.","a":"I've read five pages.","o":null,"e":"Simple подчёркивает готовый результат или количество сделанного.","alts":["I've read 5 pages."],"translation":true},{"id":"8-5","p":"Он изучает английский с января.","a":"He's been studying English since January.","o":null,"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":["He's been learning English since January.","He's studied English since January.","He's learned English since January.","He's learnt English since January."],"translation":true},{"id":"8-6","p":"Она написала три письма.","a":"She's written three emails.","o":null,"e":"Simple подчёркивает готовый результат или количество сделанного.","alts":["She's written three letters.","She's written 3 emails."],"translation":true},{"id":"8-7","p":"Ты давно здесь ждёшь?","a":"Have you been waiting here long?","o":null,"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":["Have you been waiting long here?","Have you waited here long?"],"translation":true}],"blocks":[]},{"items":[{"id":"9-0","p":"How long have you been working?","a":"Duration","o":["Duration","Results","Recent activity","Completion"],"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[]},{"id":"9-1","p":"What have you achieved?","a":"Results","o":["Duration","Results","Recent activity","Completion"],"e":"Simple подчёркивает готовый результат или количество сделанного.","alts":[]},{"id":"9-2","p":"What have you been working on?","a":"Recent activity","o":["Duration","Results","Recent activity","Completion"],"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[]},{"id":"9-3","p":"Have you finished it?","a":"Completion","o":["Duration","Results","Recent activity","Completion"],"e":"Simple подчёркивает готовый результат или количество сделанного.","alts":[]}],"blocks":[{"title":"Read the interview","text":"Interviewer: How long have you been working in marketing?\nCandidate: I've been working in marketing for five years.\nInterviewer: And what have you achieved?\nCandidate: I've managed twelve projects.\nInterviewer: Have you been working on anything interesting recently?\nCandidate: Yes, I've been developing a new advertising campaign.\nInterviewer: Have you finished it?\nCandidate: Yes, we've just launched it."},{"title":"Candidate profile","text":"Name – Alex\nJob – Graphic designer\nExperience – 4 years\nCompleted projects – 18\nCurrent project – Website redesign\nStatus – Not finished yet"}],"speaking":[["How long have you been working as a graphic designer?","I've been working as a graphic designer for four years."],["How many projects have you completed?","I've completed eighteen projects."],["What have you been working on recently?","I've been working on a website redesign."],["Have you finished it yet?","I haven't finished it yet."]]},{"items":[{"id":"10-0","p":"Gap 1 – Emma: Have you finished painting the kitchen (1) ___?","a":"yet","o":["just","already","yet"],"e":"Simple подчёркивает готовый результат или количество сделанного.","alts":[]},{"id":"10-1","p":"Gap 2 – Jack: No, I haven't finished it (2) ___. I (3) ___ since 9 a.m. (paint)","a":"yet","o":["just","already","yet"],"e":"Simple подчёркивает готовый результат или количество сделанного.","alts":[]},{"id":"10-2","p":"Gap 3 – Jack: No, I haven't finished it (2) ___. I (3) ___ since 9 a.m. (paint)","a":"have been painting","o":null,"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[]},{"id":"10-3","p":"Gap 4 – Emma: How many walls (4) ___? (you / paint)","a":"have you painted","o":null,"e":"Simple подчёркивает готовый результат или количество сделанного.","alts":[]},{"id":"10-4","p":"Gap 5 – Jack: I (5) ___ two walls. (already / paint)","a":"have already painted","o":null,"e":"Simple подчёркивает готовый результат или количество сделанного.","alts":["have painted already"]},{"id":"10-5","p":"Gap 6 – Jack: I (6) ___ it. (just / start)","a":"have just started","o":null,"e":"Simple подчёркивает готовый результат или количество сделанного.","alts":[]}],"blocks":[{"title":"Back at the apartment","text":"Emma: Have you finished painting the kitchen (1) ___?\nJack: No, I haven't finished it (2) ___. I (3) ___ since 9 a.m. (paint)\nEmma: How many walls (4) ___? (you / paint)\nJack: I (5) ___ two walls. (already / paint)\nEmma: And what about the ceiling?\nJack: I (6) ___ it. (just / start)"},{"title":"Just / already / yet","text":"just – только что\nalready – уже\nyet – уже? / ещё не"}],"full":"Emma: Have you finished painting the kitchen yet?\nJack: No, I haven't finished it yet. I have been painting since 9 a.m.\nEmma: How many walls have you painted?\nJack: I have already painted two walls.\nEmma: And what about the ceiling?\nJack: I have just started it."},{"items":[{"id":"11-0","p":"The kitchen is completely clean.","a":"I've cleaned the kitchen.","o":["I've cleaned the kitchen.","I've been cleaning the kitchen."],"e":"Simple подчёркивает готовый результат или количество сделанного.","alts":[]},{"id":"11-1","p":"Your hands are covered in paint. What have you been doing?","a":"I've been painting.","o":["I've been painting.","I've painted two walls."],"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[]},{"id":"11-2","p":"How many pages have you read?","a":"I've read 30 pages.","o":["I've read 30 pages.","I've been reading."],"e":"Simple подчёркивает готовый результат или количество сделанного.","alts":[]},{"id":"11-3","p":"You look tired. What have you been doing?","a":"I've been working in the garden.","o":["I've been working in the garden.","I've finished one report."],"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[]},{"id":"11-4","p":"The report is ready.","a":"I've finished the report.","o":["I've finished the report.","I've been writing the report."],"e":"Simple подчёркивает готовый результат или количество сделанного.","alts":[]},{"id":"11-5","p":"She's exhausted. Explain why.","a":"She's been studying all night.","o":["She's been studying all night.","She's read three pages."],"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[]}],"blocks":[]},{"items":[{"id":"12-0","p":"Choose the correct form.","a":"She has been working all day.","o":["She has been working all day.","She has been work all day.","She is been working all day."],"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[]},{"id":"12-1","p":"Я написал пять писем","a":"I've written five emails.","o":["I've written five emails.","I've been writing five emails.","I have been write five emails."],"e":"Simple подчёркивает готовый результат или количество сделанного.","alts":[]},{"id":"12-2","p":"Я пишу уже два часа","a":"I've been writing for two hours.","o":["I've been writing for two hours.","I've written two emails.","I'm writing since two hours."],"e":"Continuous подчёркивает занятие или его длительность. Форма: have/has been + глагол-ing.","alts":[]},{"id":"12-3","p":"Which sentence is correct?","a":"I've known her for years.","o":["I've known her for years.","I've been knowing her for years.","I've knowing her for years."],"e":"Для состояния know, own и have в значении владения обычно используем Simple.","alts":[]},{"id":"12-4","p":"I've been waiting ___ Monday.","a":"since","o":["since","for","yet"],"e":"Since + момент начала.","alts":[]},{"id":"12-5","p":"The kitchen is clean. I've ___ finished cleaning it.","a":"just","o":["just","yet","never"],"e":"Just – только что. Ставим после have/has.","alts":[]},{"id":"12-6","p":"Which sentence is possible?","a":"I've been living here for five years.","o":["I've been living here for five years.","I've been knowing her for five years.","I've been owning this car for five years."],"e":"Оба времени возможны. Simple сообщает факт, Continuous сильнее выделяет продолжающуюся деятельность.","alts":[]},{"id":"12-7","p":"Ask about the number of completed reports: How many reports ___?","a":"have you written","o":["have you written","have you been writing","has you written"],"e":"Simple подчёркивает готовый результат или количество сделанного.","alts":[]}],"blocks":[]}];
+const photos={"0":[["https://images.openai.com/static-rsc-4/Zc7Sp8TpskxyTI9U5waBw6b-4wQ8WpjBa2bw965Yz9jb9SzE9YrG_72cWj3aIU2PXu-2pbyk1767PfX2asRw5St87G5rIgiP6D42ZH2Sh3lubUc5DQcbKqLcxswFmYw66TtFQ2pKnkATqZ-GH_6-pIooWkyPsX5ts3oKlH6FWvVWRhKyRMBPRy0ZlEZowVAf?purpose=inline","Jack is exhausted. The wall is only partly painted."]],"3":[["https://images.openai.com/static-rsc-4/lQ42BsgtT1gIA6SsuyBo0-PCOkXxt4xirQ-kLaXoo9q4TgNMTKayXwK1FbbOT-uwO6M-3V0UwcR10PyTulxHJb_B9CzTLSS3rvJkHgFOQy9STOr_rZbezvdd8IfVORgtsVkTsjzFwyASXCxnXyEdAgWBLZTqI3bndNSqdjmclWw?purpose=inline","I've cleaned the kitchen."],["https://images.openai.com/static-rsc-4/U4gu_bbvZhpmRGT-hhPyF7fW9SPClErUFLBpFiM34FPu9dAEc3Ug45gxj1mUaJZj2rcLmBnj269_18TNQ9QHdd8TM94gPs5eXSfl3Euj7EXzkB02fPxH4wKz_gHTl7FiiG1_R-cY4qFX4HLG5MgMZW75ZrwI2dg8RfZjiuL3C4w?purpose=inline","I've been cleaning the kitchen."]],"4":[["https://images.openai.com/static-rsc-4/hPdvXn9gkTGOo3Eh__5mxhFusiz8qdNGGgjimutEPgJB4osYCUtXwRru7o4QO2DK3BsOs_yCQqttSASchJYao6mfWC6AmPXIJt9MEMyhYVzJINVqXxz0TisASc8WTko2fgR0ER235-nJ2eo4XZOkUDX8P9iZ54rYlXD9r4Onu9Y?purpose=inline","Ben looks exhausted after carrying boxes."]],"6":[["https://images.openai.com/static-rsc-4/Fh5ytfL1Tmd1KPN53rVghEl9PHSkhnS0sQ6u4XkwspZF8q5QFETDNuiYniNTkCod5vjuCth9DsBTN8gY1wWyNsousTS2WhrqoALbU9hdULtYbjfI77bk8fT_UusO6droov46j5r3JexQYTYLdWaqljKarcJsSqkC-a23YmGXIdo?purpose=inline","The neighbour has been preparing a pottery studio."]]};
+const titles=["The Apartment Disaster","How do we form PPC?","How long? For / since","Result or activity?","Moving Day","Stative verbs and both possible","The Mysterious Neighbour","Translate into English","The Job Interview","Just / already / yet","Choose the best tense","Final Quiz"];
+const instructions=[
+"Прочитай диалог, ответь на вопросы и сравни процесс с результатом.",
+"Заполни пропуски, затем собери предложения из блоков.",
+"Сравни начало периода и его длительность. Заполни пропуски.",
+"Сравни примеры с переводом. Выбери смысл и подходящий английский вариант.",
+"Восстанови диалог. После проверки открой полный текст и прочитай по ролям.",
+"Изучи примеры. Выбери возможные формы и сравни акценты.",
+"Прочитай текст. Проверь утверждения и найди подтверждения.",
+"Переведи предложения на английский. Используй Simple или Continuous.",
+"Прочитай интервью. Затем ответь на вопросы по карточке Alex.",
+"Восстанови диалог, затем прочитай его по ролям.",
+"Выбери предложение, которое лучше отвечает на вопрос в данной ситуации.",
+"Ответь на 8 вопросов, затем нажми Check my answers."
+];
+const key="ppc-pps-a2-b1-v1";
+let state={page:0,answers:{},oral:{},quizChecked:false};
+try{const old=JSON.parse(localStorage.getItem(key));if(old&&old.answers&&old.oral&&Number.isInteger(old.page)&&old.page>=0&&old.page<12)state=old}catch{}
+let mode="lesson";
+let reviewIds=[];
+const byId=new Map(tasks.flatMap(t=>t.items).map(q=>[q.id,q]));
+const el=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(key,JSON.stringify(state));el("storage").hidden=true}catch{el("storage").hidden=false}}
+function answer(q){return state.answers[q.id]??={value:"",status:"",missed:false,attempts:0}}
+function normalize(value){
+  return value.toLowerCase().replace(/[’‘]/g,"'").replace(/\b(i|you|we|they)'ve\b/g,"$1 have")
+    .replace(/\b(he|she|it)'s\b/g,"$1 has").replace(/\bhaven't\b/g,"have not").replace(/\bhasn't\b/g,"has not")
+    .replace(/\btrav(e?)led\b/g,"travelled").replace(/\bthirty\b/g,"30").replace(/\btwenty\b/g,"20")
+    .replace(/\bfive\b/g,"5").replace(/\bthree\b/g,"3").replace(/[.,!?;:"“”]/g,"").trim().replace(/\s+/g," ");
+}
+function matches(value,q){return [q.a,...q.alts].some(a=>normalize(a)===normalize(value))}
+function node(tag,text,attrs={}){
+  const e=document.createElement(tag);
+  if(text!==undefined)e.textContent=text;
+  Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));
+  return e;
+}
+function btn(text,action,attrs={}){
+  const e=node("button",text,{type:"button",...attrs});
+  e.addEventListener("click",action);
+  return e;
+}
+function shuffle(list,id){
+  let seed=id.split("").reduce((s,c)=>s*31+c.charCodeAt(0),7)>>>0;
+  const a=[...list];
+  for(let i=a.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=seed%(i+1);[a[i],a[j]]=[a[j],a[i]]}
+  return a;
+}
+function details(title,text){
+  const d=node("details");
+  d.append(node("summary",title),node("p",text,{class:"text",lang:"en"}));
+  return d;
+}
+function updateProgress(){
+  const done=tasks.filter((t,i)=>t.items.every(q=>["correct","accepted","wrong","uncertain"].includes(answer(q).status))&&(!t.speaking||state.oral[i])).length;
+  el("progressText").textContent="Завершено "+done+" из 12 заданий";
+  el("pageText").textContent=mode==="review"?"Повторение ошибок":"Task "+(state.page+1)+" / 12";
+  el("progress").value=done;
+}
+function check(q){
+  const a=answer(q);
+  if(!a.value.trim())return false;
+  a.attempts++;
+  const right=matches(a.value,q);
+  a.status=right?"correct":q.translation?"uncertain":"wrong";
+  a.missed=!right;
+  save();updateProgress();return true;
+}
+function question(parent,q,review=false){
+  const a=answer(q);
+  const quiz=state.page===11&&mode==="lesson";
+  const card=node("section",undefined,{class:"card"});
+  const id=(review?"review-":"prompt-")+q.id;
+  card.append(node("p",q.p,{class:"question",id}));
+  const controls=node("div",undefined,{class:q.o?"options":""});
+  const actions=node("div",undefined,{class:"row"});
+  const hint=node("p",q.e,{class:"hint small"});
+  hint.hidden=true;
+  const feedback=node("div",undefined,{class:"feedback",role:"status"});
+  const approve=btn("Засчитать с преподавателем",()=>{a.status="accepted";a.missed=false;save();updateProgress();paintFeedback()});
+  const reject=btn("Отметить как ошибку",()=>{a.status="wrong";a.missed=true;save();updateProgress();paintFeedback()});
+  function paintFeedback(){
+    const hiddenQuiz=quiz&&!state.quizChecked;
+    const status=hiddenQuiz?"":a.status;
+    feedback.hidden=!status;
+    feedback.classList.toggle("retry",!["correct","accepted"].includes(status));
+    approve.hidden=reject.hidden=status!=="uncertain";
+    if(!status)return;
+    const prefix=status==="correct"?(normalize(a.value)===normalize(q.a)?"Верно. ":"Этот вариант тоже подходит. "):status==="accepted"?"Ответ засчитан. ":status==="uncertain"?"Ответ отличается от образца. Сверь его с преподавателем. ":"Образец: "+q.a+" ";
+    feedback.replaceChildren(node("p",prefix+q.e));
+    if(status==="uncertain")feedback.append(node("p","Образец: "+q.a,{lang:"en"}));
+  }
+  function edit(value){
+    a.value=value;a.status="";
+    if(quiz)state.quizChecked=false;
+    save();paintFeedback();updateProgress();
+    if(quiz)updateQuizResult();
+  }
+  function verify(){
+    if(!check(q)){
+      feedback.hidden=false;feedback.textContent="Сначала введи или выбери ответ.";return;
+    }
+    paintFeedback();
+  }
+  if(q.o){
+    const buttons=[];
+    for(const choice of shuffle(q.o,q.id)){
+      const b=btn(choice,()=>{
+        edit(choice);
+        buttons.forEach(x=>x.setAttribute("aria-pressed",String(x.textContent===choice)));
+        if(!quiz)verify();
+      },{"aria-pressed":String(a.value===choice)});
+      buttons.push(b);controls.append(b);
+    }
+  }else if(q.tiles){
+    const built=node("div",undefined,{class:"tokens built","aria-label":"Собранное предложение"});
+    const bank=node("div",undefined,{class:"tokens","aria-label":"Блоки для предложения"});
+    const order=shuffle(q.tiles.map((_,i)=>i),q.id);
+    let selected=a.selected??[];
+    function paint(){
+      built.replaceChildren(...selected.map((idx,j)=>btn(q.tiles[idx],()=>{selected.splice(j,1);changed()})));
+      bank.replaceChildren(...order.map(idx=>{
+        const b=btn(q.tiles[idx],()=>{selected.push(idx);changed()});b.disabled=selected.includes(idx);return b;
+      }));
+    }
+    function changed(){
+      a.selected=selected;
+      edit(selected.map(i=>q.tiles[i]).join(" ").replace(" ?","?"));paint();
+      (bank.querySelector("button:not(:disabled)")??built.firstElementChild)?.focus();
+    }
+    controls.append(built,bank);paint();
+  }else{
+    const field=node("input",undefined,{type:"text","aria-labelledby":id,autocomplete:"off",spellcheck:"false",placeholder:"Type your answer",lang:"en"});
+    field.value=a.value;field.addEventListener("input",()=>edit(field.value));
+    field.addEventListener("keydown",e=>{if(e.key==="Enter")verify()});
+    controls.append(field);
+  }
+  if(!q.o)actions.append(btn("Check",verify,{class:"primary"}));
+  if(!q.o&&!review){
+    actions.append(btn("Hint",()=>{hint.hidden=!hint.hidden}),btn("Show answer",()=>{
+      if(!["correct","accepted"].includes(a.status)){a.status="shown";a.missed=true;save();updateProgress()}
+      paintFeedback();
+    }));
+  }
+  if(q.translation)actions.append(approve,reject);
+  card.append(controls,actions,hint,feedback);
+  parent.append(card);paintFeedback();
+}
+function dialogue(text){
+  const e=node("div",undefined,{class:"dialogue",lang:"en"});
+  text.split("\n").forEach(line=>{
+    const p=node("div",undefined,{class:"line"});
+    const colon=line.indexOf(":");
+    if(colon>0&&colon<14)p.append(node("strong",line.slice(0,colon+1)),document.createTextNode(line.slice(colon+1)));
+    else p.textContent=line;
+    e.append(p);
+  });
+  return e;
+}
+function block(parent,title,text){
+  const card=node("section",undefined,{class:"card"});
+  card.append(node("h3",title,{lang:"en"}),text.includes("Emma:")||text.includes("Anna:")||text.includes("Interviewer:")?dialogue(text):node("p",text,{class:"text",lang:"en"}));
+  parent.append(card);
+}
+function comparisons(parent,t){
+  if(!t.compare)return;
+  const grid=node("div",undefined,{class:"compare"});
+  t.compare.forEach(([en,ru,meaning])=>{
+    const box=node("div",undefined,{class:"example"});
+    box.append(node("strong",en,{lang:"en"}),node("div",ru,{class:"ru"}),node("div",meaning,{class:"badge"}));grid.append(box);
+  });
+  parent.append(grid);
+}
+function speaking(parent,t){
+  if(!t.speaking)return;
+  const card=node("section",undefined,{class:"card speaking"});
+  card.append(node("h3","Speaking – work with the facts",{lang:"en"}),node("p","Ответь по диалогу, тексту или карточке. Преподаватель проверяет устный ответ."));
+  t.speaking.forEach(([p,a])=>card.append(details(p+" – Show possible answer",a)));
+  const done=btn(state.oral[state.page]?"Speaking выполнен":"Отметить speaking как выполненный",()=>{
+    state.oral[state.page]=!state.oral[state.page];save();updateProgress();done.textContent=state.oral[state.page]?"Speaking выполнен":"Отметить speaking как выполненный";
+    done.setAttribute("aria-pressed",String(Boolean(state.oral[state.page])));
+  },{"aria-pressed":String(Boolean(state.oral[state.page]))});
+  card.append(node("div","",{class:"row"}),done);parent.append(card);
+}
+function stats(parent){
+  const card=node("section",undefined,{class:"card"});
+  card.append(node("h3","Your results"));
+  const table=node("table");
+  const head=node("tr");["Раздел","Верно","Проверено"].forEach(s=>head.append(node("th",s,{scope:"col"})));table.append(head);
+  [["Основа и длительность",[0,1,2]],["Смысл и оба времени",[3,4,5]],["Текст, перевод и диалоги",[6,7,8,9,10]],["Final Quiz",[11]]].forEach(([label,ids])=>{
+    const qs=ids.flatMap(i=>tasks[i].items);
+    const marked=qs.filter(q=>["correct","accepted","wrong"].includes(answer(q).status));
+    const correct=marked.filter(q=>["correct","accepted"].includes(answer(q).status)).length;
+    const row=node("tr");[label,String(correct),String(marked.length)+" / "+qs.length].forEach(x=>row.append(node("td",x)));table.append(row);
+  });
+  const scroll=node("div",undefined,{class:"scroll"});scroll.append(table);card.append(scroll);
+  card.append(node("p","Ответы на перевод, ожидающие оценки преподавателя, пока не входят в количество проверенных.",{class:"muted small"}));
+  parent.append(card);
+}
+function updateQuizResult(){
+  const e=el("quizResult");if(!e)return;
+  if(!state.quizChecked){e.textContent="Ответь на все 8 вопросов, затем проверь результат.";return}
+  const score=tasks[11].items.filter(q=>answer(q).status==="correct").length;
+  e.textContent=score+" / 8";
+}
+function review(parent){
+  stats(parent);
+  const pending=[...byId.values()].filter(q=>answer(q).missed);
+  const card=node("section",undefined,{class:"rule"});
+  card.append(node("h3","Review mistakes"));
+  if(!reviewIds.length){
+    card.append(node("p",pending.length?"Вопросов на повторение: "+pending.length:"Сейчас нет вопросов на повторение. Пройди задания или вернись к уроку."));
+    if(pending.length)card.append(btn("Повторить без подсказок",()=>{
+      reviewIds=pending.map(q=>q.id);
+      pending.forEach(q=>{const a=answer(q);a.value="";a.selected=[];a.status=""});
+      save();render();
+    },{class:"primary"}));
+  }else{
+    card.append(node("p","Повтори вопросы. После проверки обнови список ошибок."));
+    card.append(btn("Обновить список ошибок",()=>{reviewIds=[];render()},{class:"primary"}));
+  }
+  card.append(btn("Вернуться к уроку",()=>{mode="lesson";render(true)}));
+  parent.append(card);
+  reviewIds.forEach(id=>question(parent,byId.get(id),true));
+}
+function render(focus=false){
+  const main=el("main");main.replaceChildren();
+  el("nav").replaceChildren(...titles.map((title,i)=>btn(String(i+1),()=>go(i),{"aria-label":"Task "+(i+1)+" – "+title,...(mode==="lesson"&&i===state.page?{"aria-current":"step"}:{})})));
+  const heading=node("h2",mode==="review"?"Review mistakes":"Task "+(state.page+1)+" – "+titles[state.page],{tabindex:"-1",lang:"en"});
+  main.append(heading);
+  el("back").disabled=mode==="review"||state.page===0;
+  el("next").disabled=mode==="review"||state.page===11;
+  if(mode==="review")review(main);
+  else{
+    const t=tasks[state.page];
+    main.append(node("p",instructions[state.page],{class:"muted"}));
+    if(state.page===0)main.append(node("p","Simple – что сделал, сколько сделал, какой результат? Continuous – чем занимался, как долго, почему видны последствия? Русский перевод Continuous может быть в настоящем или прошедшем времени.",{class:"rule layout-note"}));
+    if(state.page===2){const timeline=node("div",undefined,{class:"timeline","aria-label":"От 9 утра до 12 дня – три часа"});timeline.append(node("span","9 a.m. · started"),node("span","12 p.m. · still working"));main.append(timeline)}
+    if(photos[state.page]){
+      const grid=node("div",undefined,{class:"compare"});
+      photos[state.page].forEach(([src,alt])=>{
+        const box=node("div");
+        const picture=node("img",undefined,{src,alt,class:"photo",loading:"lazy",referrerpolicy:"no-referrer"});
+        const caption=node("p",alt,{class:"muted",lang:"en"});
+        picture.addEventListener("error",()=>{picture.hidden=true});
+        box.append(picture,caption);grid.append(box);
+      });
+      main.append(grid);
+    }
+    t.blocks.forEach(({title,text})=>block(main,title,text));
+    comparisons(main,t);
+    if(state.page===5)main.append(node("p","Указание на длительность не требует Continuous. У глаголов состояния обычно остаётся Simple. Для live, work и wait часто возможны оба времени.",{class:"rule"}));
+    t.items.forEach((q,i)=>{
+      const breaks={0:{0:"Part A – Comprehension",5:"Part B – Activity or result?"},1:{0:"Part A – Complete",6:"Part B – Build the sentence"},2:{0:"Part A – For or since?",6:"Part B – Complete the sentences"},3:{0:"Part A – Result or activity?",6:"Part B – Choose the translation"},4:{0:"Part A – Complete the dialogue",6:"Part B – Match the meanings"},5:{0:"Part A – Usual forms",4:"Part B – Which forms are possible?"},6:{0:"Part A – True or false",5:"Part B – Find the evidence"}};
+      if(breaks[state.page]?.[i])main.append(node("h3",breaks[state.page][i],{lang:"en"}));
+      question(main,q);
+    });
+    if(t.full){
+      const card=node("section",undefined,{class:"card"});
+      card.append(btn("Check dialogue",()=>{
+        let empty=false;t.items.filter(q=>Number(q.id.split("-")[1])<6).forEach(q=>{if(!check(q))empty=true});
+        render();
+        const report=el("dialogueReport");
+        report.textContent=empty?"Часть пропусков ещё не заполнена.":"Ответы проверены. Сверь пояснения и прочитай диалог по ролям.";
+        report.focus();
+      },{class:"primary"}),node("p","",{id:"dialogueReport",role:"status",tabindex:"-1"}));
+      const d=node("details");d.append(node("summary","Show full dialogue"),dialogue(t.full));card.append(d);main.append(card);
+    }
+    speaking(main,t);
+    if(state.page===11){
+      const card=node("section",undefined,{class:"card"});
+      const result=node("p","",{id:"quizResult",class:"score",role:"status",tabindex:"-1"});
+      card.append(btn("Check my answers",()=>{
+        if(t.items.some(q=>!answer(q).value.trim())){result.textContent="Сначала ответь на все 8 вопросов.";return}
+        t.items.forEach(check);state.quizChecked=true;save();render();el("quizResult").focus();
+      },{class:"primary"}),result);main.append(card);updateQuizResult();
+      if(state.quizChecked){stats(main);main.append(btn("Review mistakes",openReview,{class:"primary"}))}
+    }
+  }
+  updateProgress();
+  if(focus){heading.focus({preventScroll:true});window.scrollTo({top:0,behavior:"instant"})}
+}
+function go(i){state.page=i;mode="lesson";reviewIds=[];save();render(true)}
+function openReview(){mode="review";reviewIds=[];render(true)}
+el("back").addEventListener("click",()=>go(state.page-1));
+el("next").addEventListener("click",()=>go(state.page+1));
+el("review").addEventListener("click",openReview);
+el("reset").addEventListener("click",()=>{
+  if(!confirm("Удалить сохранённые ответы и начать заново?"))return;
+  state={page:0,answers:{},oral:{},quizChecked:false};mode="lesson";reviewIds=[];save();render(true);
+});
+const storage=node("p","В этом режиме браузер не сохраняет прогресс. Оставь страницу открытой до конца занятия.",{id:"storage",class:"wrap small",role:"status"});storage.hidden=true;document.body.append(storage);
+render();
+</script></body></html>
