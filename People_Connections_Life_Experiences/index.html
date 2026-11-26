@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>People, Connections & Life Experiences</title>
+<style>
+:root{--ink:#303740;--muted:#637071;--plum:#66546f;--line:#dcdfe0;--paper:#fffcf8;--mint:#eaf2ed;--pink:#f5e9ec;--lav:#edeaf4;--peach:#fcf0e4;--green:#305e46}
+*{box-sizing:border-box}body{margin:0;background:#f5f3ef;color:var(--ink);font:16px/1.65 "Segoe UI",system-ui,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;padding:10px 16px;color:var(--ink);background:var(--paper);border:1px solid #c5c9c9;border-radius:10px}button:hover{border-color:var(--plum);background:#f2edf3}button:disabled{opacity:.45;cursor:default}.primary,button[aria-pressed=true],button[aria-current]{background:var(--plum);color:white;border-color:var(--plum)}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #8e789b;outline-offset:3px}button[hidden],[hidden]{display:none!important}.wrap{width:min(1060px,100% - 40px);margin:auto}header{background:linear-gradient(115deg,#e5eee7,#f0e7ed 70%,#f7e7df);border-bottom:1px solid var(--line)}.hero{padding:35px 0 22px}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.13em;color:#566462}.hero h1{font:500 clamp(36px,5.4vw,62px)/1.05 Georgia,serif;letter-spacing:-1.4px;margin:18px 0 15px;max-width:850px}.tagline{margin:0;color:#586062}.progressrow{display:flex;justify-content:space-between;font-size:14px;margin-top:25px;gap:16px}progress{accent-color:var(--plum);height:8px;width:100%;display:block;margin:6px 0 20px}nav{display:flex;flex-wrap:wrap;gap:7px}nav button{font-size:14px;min-width:42px;padding:7px 11px}.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.between{justify-content:space-between}.sectionline{padding:18px 0;color:var(--muted);font-size:13px;letter-spacing:.035em}main{padding-bottom:25px}h2{font:500 clamp(25px,4vw,36px)/1.2 Georgia,serif;margin:0 0 9px}h3{font-size:17px;margin:0 0 10px}p{margin:0 0 16px}.muted{color:var(--muted)}.small{font-size:14px}.card{padding:clamp(18px,3.2vw,32px);border:1px solid var(--line);background:var(--paper);border-radius:18px;margin-bottom:16px}.toolbar{margin:18px 0}.counter{color:var(--muted);font-size:14px;margin-bottom:16px}.prompt{font-size:clamp(20px,2.6vw,26px);line-height:1.45;margin-bottom:22px;white-space:pre-line}.choices{display:grid;gap:10px}.choices button{text-align:left;padding:14px 17px}.feedback{background:var(--mint);padding:14px 17px;border-radius:11px;margin:16px 0 0}.retry{background:var(--peach)}input[type=text],textarea{width:100%;padding:12px 14px;border:1px solid #b8b6c0;border-radius:10px;background:white;color:var(--ink);margin-bottom:12px}textarea{min-height:108px;resize:vertical}.bank{background:var(--lav);border-radius:12px;padding:16px;margin:0 0 16px}.bank .row{gap:6px}.chip{background:#fff9;border:1px solid #d7d1df;border-radius:20px;padding:4px 10px;font-size:14px}.bank p{margin-bottom:8px}.hint{background:var(--lav);border-radius:10px;padding:12px 16px;margin-top:14px}.flash{display:block;width:100%;min-height:280px;text-align:center;border-radius:16px;background:var(--mint);padding:30px}.flash:hover{background:#e5eee8}.flash .term{display:block;font:500 clamp(27px,4vw,41px)/1.25 Georgia,serif;margin:17px auto;max-width:760px}.flash .translation,.flash .example,.flash .usage{display:block;max-width:750px;margin:12px auto 0}.flash .example{font-size:18px}.flash .usage{font-size:14px;color:#536063}.label{font-size:12px;letter-spacing:.1em;text-transform:uppercase}.matchgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}.matchleft,.matchright{display:grid;align-content:start;gap:10px}.matchleft button,.matchright button{text-align:left;font-size:15px}.matchleft button{min-height:75px}.matchright button{min-height:63px}.assigned{display:block;font-size:13px;margin-top:6px;opacity:.9}.dialogue{white-space:pre-line;padding:0 0 15px}.dialogline{margin:0 0 13px}.inlinegap{display:inline-block;border-bottom:2px solid #a18ca8;color:#65516e;padding:0 5px;font-weight:600}.dialogfields{display:grid;gap:12px}.dialogfields label{font-weight:600}summary{cursor:pointer;color:var(--plum);font-weight:600}details{margin-top:20px}.speakingwords{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.checklist label{display:flex;align-items:center;gap:8px;margin:8px 0}input[type=checkbox]{accent-color:var(--plum);width:18px;height:18px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 0 30px;border-top:1px solid var(--line)}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:var(--lav);padding:17px;border-radius:12px}.stat strong{display:block;font:500 30px Georgia,serif;margin-bottom:6px}.reviewlist{display:grid;gap:9px;margin:20px 0}.reviewlist button{text-align:left}.resultmark{color:var(--green);font-weight:600}.fulltext{margin-top:18px;padding:17px;background:var(--mint);border-radius:10px}select{border:1px solid #b8b6c0;border-radius:9px;padding:9px;background:white;color:var(--ink);max-width:100%}.storage{padding:10px;border-radius:10px;background:var(--peach)}@media(max-width:650px){.wrap{width:calc(100% - 26px)}.hero{padding-top:25px}.matchgrid{grid-template-columns:1fr}.statgrid{grid-template-columns:1fr}.prompt{font-size:21px}.flash{padding:23px 17px;min-height:290px}.foot button{padding:9px 11px}}
+</style>
+</head>
+<body>
+<header><div class="wrap hero"><div class="eyebrow">Vocabulary workbook · B1+/B2</div><h1 lang="en">People, Connections<br>&amp; Life Experiences</h1><p class="tagline" lang="en">Learn it. Remember it. Use it.</p><div class="progressrow"><span id="progressText">Your progress</span><span id="reviewCount"></span></div><progress id="progress" value="0" max="10" aria-label="Завершённые задания"></progress><nav id="nav" aria-label="Задания"></nav></div></header>
+<div class="wrap sectionline" id="stage"></div>
+<main class="wrap" id="main"></main>
+<footer class="wrap foot"><div class="row"><button id="prevTask">Предыдущее задание</button><button id="nextTask" class="primary">Следующее задание</button></div><div class="row"><button id="reviewButton">Words to review</button><button id="reset">Reset progress</button></div></footer>
+<div id="storage" class="wrap storage small" role="status" hidden>Браузер не разрешает сохранить прогресс. Держи страницу открытой до конца занятия.</div>
+<script>
+"use strict";
+const DATA={"vocab":[{"id":"milk","en":"sweetened condensed milk","ru":"сгущёнка, сгущённое молоко","cat":"Everyday life","ex":"I put sweetened condensed milk on my pancakes.","note":"Condensed milk обычно подразумевает сгущённое молоко с сахаром. Evaporated milk – другой продукт.","alts":["condensed milk"],"old":false},{"id":"merge","en":"merge with somebody","ru":"сливаться с кем-либо, терять отдельность","cat":"Connections","ex":"She tends to merge with her partner and give up her own interests.","note":"В контексте отношений – метафора потери отдельной личности. Часто понятнее lose yourself in a relationship.","alts":["merge with someone"],"old":false},{"id":"stuck","en":"stuck together","ru":"слипшиеся, склеенные","cat":"Everyday life","ex":"The pages are stuck together.","note":"Stuck – физически прилипший или застрявший. Это не то же самое, что эмоционально сливаться.","alts":[],"old":false},{"id":"songs","en":"Russian folk songs","ru":"русские народные песни","cat":"Everyday life","ex":"My grandmother used to sing Russian folk songs.","note":"","alts":[],"old":false},{"id":"hit","en":"hit on somebody","ru":"подкатывать к кому-либо, заигрывать","cat":"Connections","ex":"Was he hitting on you at the party?","note":"Неформальное выражение о романтическом или сексуальном интересе.","alts":["hit on someone"],"old":false},{"id":"please","en":"please somebody","ru":"угождать кому-либо","cat":"Connections","ex":"You don't have to please everyone.","note":"Please может означать порадовать. В этом модуле акцент на стремлении угодить.","alts":["please someone"],"old":false},{"id":"yourself","en":"Just be yourself. Don't try to please him all the time.","ru":"Просто будь собой. Не пытайся постоянно ему угождать.","cat":"Connections","ex":"Just be yourself. Don't try to please him all the time.","note":"","alts":[],"old":false},{"id":"conversation","en":"keep a conversation going","ru":"поддерживать разговор","cat":"Connections","ex":"I ask follow-up questions to keep a conversation going.","note":"","alts":[],"old":false},{"id":"punishment","en":"self-punishment","ru":"самонаказание","cat":"Self-reflection","ex":"She saw refusing to rest as a form of self-punishment.","note":"Широкое понятие – намеренно лишать себя чего-то или наказывать себя.","alts":[],"old":false},{"id":"flagellation","en":"self-flagellation","ru":"самобичевание","cat":"Self-reflection","ex":"Enough self-flagellation: one mistake doesn't make you a bad person.","note":"В переносном смысле – чрезмерное самоосуждение. Буквально – бичевание себя. Значения self-punishment и self-flagellation могут пересекаться.","alts":[],"old":false},{"id":"beat","en":"beat yourself up over something","ru":"корить себя за что-либо","cat":"Self-reflection","ex":"Don't beat yourself up over one mistake.","note":"Разговорное выражение о чрезмерной самокритике.","alts":["beat yourself up about something","beat oneself up over something"],"old":false},{"id":"sobering","en":"a sobering experience","ru":"отрезвляющий опыт","cat":"Life experiences","ex":"Seeing the damage was a sobering experience.","note":"Заставляет серьёзнее взглянуть на реальность, риски или последствия.","alts":[],"old":false},{"id":"eye","en":"an eye-opening experience","ru":"опыт, открывающий глаза","cat":"Life experiences","ex":"Visiting the shelter was an eye-opening experience.","note":"Показывает новую сторону реальности, о которой раньше не задумывались.","alts":[],"old":false},{"id":"learning","en":"a learning experience","ru":"поучительный опыт, жизненный урок","cat":"Life experiences","ex":"My first failed project was a learning experience.","note":"Даёт практический урок, часто через ошибки.","alts":[],"old":false},{"id":"educational","en":"an educational experience","ru":"познавательный опыт","cat":"Life experiences","ex":"The museum tour was an educational experience.","note":"Даёт знания, информацию или навыки.","alts":[],"old":false},{"id":"enlightening","en":"an enlightening experience","ru":"опыт, дающий глубокое понимание","cat":"Life experiences","ex":"Talking to the researcher was an enlightening experience.","note":"Помогает яснее и глубже понять вопрос. Может пересекаться с eye-opening.","alts":[],"old":false},{"id":"humbling","en":"a humbling experience","ru":"опыт, заставляющий осознать свои ограничения","cat":"Life experiences","ex":"Competing with experts was a humbling experience.","note":"Помогает увидеть пределы своих способностей и стать скромнее.","alts":[],"old":false},{"id":"rewarding","en":"a rewarding experience","ru":"опыт, приносящий удовлетворение","cat":"Life experiences","ex":"Helping the students was a rewarding experience.","note":"Приносит внутреннее удовлетворение, чувство пользы или смысла.","alts":[],"old":false},{"id":"life","en":"a life-changing experience","ru":"опыт, меняющий жизнь","cat":"Life experiences","ex":"Living abroad was a life-changing experience.","note":"Сильно меняет жизнь, приоритеты или дальнейшие решения.","alts":[],"old":false},{"id":"ignite","en":"ignite","ru":"зажигать, воспламенять, разжигать","cat":"Connections","ex":"A spark can ignite dry grass.","note":"Имеет буквальное и переносное значение.","alts":[],"old":false},{"id":"passion","en":"ignite passion","ru":"разжигать страсть","cat":"Connections","ex":"Dancing together can ignite passion.","note":"Возможен и интерес к занятию: ignite a passion for music.","alts":[],"old":false},{"id":"interest","en":"ignite interest","ru":"пробуждать интерес","cat":"Connections","ex":"The film ignited my interest in history.","note":"Обычно ignite someone's interest in something.","alts":[],"old":false},{"id":"debate","en":"ignite a debate","ru":"вызывать бурную дискуссию","cat":"Connections","ex":"The proposal ignited a debate about privacy.","note":"Перед исчисляемым debate нужен артикль или другое определение.","alts":["ignite debate"],"old":false},{"id":"independence","en":"independence","ru":"независимость","cat":"Connections","ex":"Living alone helped her develop independence.","note":"","alts":[],"old":false},{"id":"interdependence","en":"interdependence","ru":"взаимозависимость","cat":"Connections","ex":"Their partnership combines independence and interdependence.","note":"Взаимная опора двух сторон. В модуле – поддержка с сохранением собственной отдельности.","alts":[],"old":false},{"id":"codependency","en":"codependency","ru":"созависимость","cat":"Connections","ex":"They described their pattern of constant rescuing as codependency.","note":"Здесь – чрезмерная зависимость и потеря собственных потребностей. Учебные ситуации иллюстрируют лексику.","alts":["co-dependency"],"old":false},{"id":"dwell","en":"dwell on the past","ru":"зацикливаться на прошлом","cat":"Self-reflection","ex":"Try not to dwell on the past.","note":"Долго возвращаться мыслями к прошлому, особенно неприятному.","alts":[],"old":true},{"id":"fixate","en":"fixate on something","ru":"чрезмерно сосредоточиваться на чём-либо","cat":"Self-reflection","ex":"He fixated on one tiny flaw.","note":"Сосредоточиться на одном предмете или детали и не уметь переключиться.","alts":["fixate on something"],"old":true},{"id":"perception","en":"perception","ru":"восприятие","cat":"Self-reflection","ex":"The conversation changed my perception of him.","note":"Perception of somebody/something.","alts":[],"old":true},{"id":"extremes","en":"go to extremes","ru":"впадать в крайности","cat":"Self-reflection","ex":"You don't need to go to extremes.","note":"","alts":[],"old":true},{"id":"middle","en":"find middle ground","ru":"находить компромисс, золотую середину","cat":"Connections","ex":"We need to find middle ground.","note":"Также допустимо find some middle ground.","alts":["find some middle ground"],"old":true},{"id":"context","en":"take somebody's words out of context","ru":"вырывать чьи-либо слова из контекста","cat":"Connections","ex":"Don't take my words out of context.","note":"Устойчивое сочетание out of context.","alts":["take someone's words out of context","take words out of context"],"old":true}],"qs":[[],[{"id":"2-0","word":"merge","p":"She gives up her own hobbies and opinions whenever she has a partner.","a":"merge with somebody","opts":["merge with somebody","hit on somebody","find middle ground"],"alts":[],"note":"В контексте отношений – метафора потери отдельной личности. Часто понятнее lose yourself in a relationship."},{"id":"2-1","word":"hit","p":"He flirts, asks if you're single and tries to get your number.","a":"hit on somebody","opts":["hit on somebody","please somebody","keep a conversation going"],"alts":[],"note":"Неформальное выражение о романтическом или сексуальном интересе."},{"id":"2-2","word":"please","p":"She agrees with him because she desperately wants his approval.","a":"please somebody","opts":["please somebody","hit on somebody","ignite a debate"],"alts":[],"note":"Please может означать порадовать. В этом модуле акцент на стремлении угодить."},{"id":"2-3","word":"conversation","p":"He asks follow-up questions when the chat starts to slow down.","a":"keep a conversation going","opts":["keep a conversation going","merge with somebody","go to extremes"],"alts":[],"note":"поддерживать разговор"},{"id":"2-4","word":"stuck","p":"Two pages won't separate because glue has dried between them.","a":"stuck together","opts":["stuck together","merged emotionally","independent"],"alts":[],"note":"Stuck – физически прилипший или застрявший. Это не то же самое, что эмоционально сливаться."},{"id":"2-5","word":"milk","p":"She opens a tin of thick, sweet milk to pour on pancakes.","a":"sweetened condensed milk","opts":["sweetened condensed milk","Russian folk songs","self-punishment"],"alts":[],"note":"Condensed milk обычно подразумевает сгущённое молоко с сахаром. Evaporated milk – другой продукт."},{"id":"2-6","word":"songs","p":"The choir performs traditional songs from Russia.","a":"Russian folk songs","opts":["Russian folk songs","an educational experience","ignite passion"],"alts":[],"note":"русские народные песни"},{"id":"2-7","word":"punishment","p":"After making a mistake, she deliberately denies herself a pleasant evening.","a":"self-punishment","opts":["self-punishment","independence","an eye-opening experience"],"alts":[],"note":"Широкое понятие – намеренно лишать себя чего-то или наказывать себя."},{"id":"2-8","word":"flagellation","p":"He condemns himself in an exaggerated, almost ritual way. Use the stronger, formal word for harsh self-criticism.","a":"self-flagellation","opts":["self-flagellation","interdependence","a rewarding experience"],"alts":[],"note":"В переносном смысле – чрезмерное самоосуждение. Буквально – бичевание себя. Значения self-punishment и self-flagellation могут пересекаться."},{"id":"2-9","word":"beat","p":"She keeps blaming herself harshly for one awkward remark.","a":"beat yourself up over something","opts":["beat yourself up over something","keep a conversation going","take words out of context"],"alts":[],"note":"Разговорное выражение о чрезмерной самокритике."},{"id":"2-10","word":"sobering","p":"Seeing how serious the consequences were made him face reality.","a":"a sobering experience","opts":["a sobering experience","a rewarding experience","an educational experience"],"alts":[],"note":"Заставляет серьёзнее взглянуть на реальность, риски или последствия."},{"id":"2-11","word":"eye","p":"She discovered a side of everyday life she had never imagined.","a":"an eye-opening experience","opts":["an eye-opening experience","self-punishment","a humbling experience"],"alts":[],"note":"Показывает новую сторону реальности, о которой раньше не задумывались."},{"id":"2-12","word":"humbling","p":"He thought he was the best until he trained with the national team.","a":"a humbling experience","opts":["a humbling experience","a rewarding experience","codependency"],"alts":[],"note":"Помогает увидеть пределы своих способностей и стать скромнее."},{"id":"2-13","word":"life","p":"The trip changed her career, home and priorities for good.","a":"a life-changing experience","opts":["a life-changing experience","an educational experience","a learning experience"],"alts":[],"note":"Сильно меняет жизнь, приоритеты или дальнейшие решения."},{"id":"2-14","word":"interdependence","p":"They support each other and still make their own choices.","a":"interdependence","opts":["interdependence","codependency","self-flagellation"],"alts":[],"note":"Взаимная опора двух сторон. В модуле – поддержка с сохранением собственной отдельности."},{"id":"2-15","word":"dwell","p":"She keeps returning to painful memories of a breakup.","a":"dwell on the past","opts":["dwell on the past","ignite interest","find middle ground"],"alts":[],"note":"Долго возвращаться мыслями к прошлому, особенно неприятному."},{"id":"2-16","word":"fixate","p":"He focuses so intensely on one tiny flaw that he ignores everything else.","a":"fixate on something","opts":["fixate on something","go to extremes","hit on somebody"],"alts":[],"note":"Сосредоточиться на одном предмете или детали и не уметь переключиться."},{"id":"2-17","word":"perception","p":"New information changed the way she sees him.","a":"perception","opts":["perception","independence","self-punishment"],"alts":[],"note":"Perception of somebody/something."},{"id":"2-18","word":"middle","p":"One wants to save everything, the other wants to spend everything. They agree on a balanced budget.","a":"find middle ground","opts":["find middle ground","go to extremes","merge with somebody"],"alts":[],"note":"Также допустимо find some middle ground."},{"id":"2-19","word":"context","p":"A headline quotes three words from her speech and leaves out the explanation, changing her meaning.","a":"take somebody's words out of context","opts":["take somebody's words out of context","please somebody","ignite passion"],"alts":[],"note":"Устойчивое сочетание out of context."}],[{"id":"3-0","word":"sobering","p":"I realized that the world wasn't as safe as I'd always imagined.","a":"a sobering experience","opts":["a sobering experience","an eye-opening experience","a learning experience","an educational experience","an enlightening experience","a humbling experience","a rewarding experience","a life-changing experience"],"alts":[],"note":"Заставляет серьёзнее взглянуть на реальность, риски или последствия. В отдельных ситуациях оттенки могут пересекаться. Здесь выбираем наиболее выраженный."},{"id":"3-1","word":"sobering","p":"Seeing the cost of one careless decision forced us to face reality. A ___ experience.","a":"sobering","opts":null,"alts":[],"note":"Заставляет серьёзнее взглянуть на реальность, риски или последствия."},{"id":"3-2","word":"eye","p":"I saw how differently families live in another culture, something I'd never considered.","a":"an eye-opening experience","opts":["a sobering experience","an eye-opening experience","a learning experience","an educational experience","an enlightening experience","a humbling experience","a rewarding experience","a life-changing experience"],"alts":[],"note":"Показывает новую сторону реальности, о которой раньше не задумывались. В отдельных ситуациях оттенки могут пересекаться. Здесь выбираем наиболее выраженный."},{"id":"3-3","word":"eye","p":"I discovered a whole side of rural life I had never known existed. An ___ experience.","a":"eye-opening","opts":null,"alts":[],"note":"Показывает новую сторону реальности, о которой раньше не задумывались."},{"id":"3-4","word":"learning","p":"I made several mistakes, but now I know what to do differently.","a":"a learning experience","opts":["a sobering experience","an eye-opening experience","a learning experience","an educational experience","an enlightening experience","a humbling experience","a rewarding experience","a life-changing experience"],"alts":[],"note":"Даёт практический урок, часто через ошибки. В отдельных ситуациях оттенки могут пересекаться. Здесь выбираем наиболее выраженный."},{"id":"3-5","word":"learning","p":"My first event went badly, but I learned how to organize the next one. A ___ experience.","a":"learning","opts":null,"alts":[],"note":"Даёт практический урок, часто через ошибки."},{"id":"3-6","word":"educational","p":"I learned dates, facts and historical information during the museum tour.","a":"an educational experience","opts":["a sobering experience","an eye-opening experience","a learning experience","an educational experience","an enlightening experience","a humbling experience","a rewarding experience","a life-changing experience"],"alts":[],"note":"Даёт знания, информацию или навыки. В отдельных ситуациях оттенки могут пересекаться. Здесь выбираем наиболее выраженный."},{"id":"3-7","word":"educational","p":"We learned how volcanoes form during the science workshop. An ___ experience.","a":"educational","opts":null,"alts":[],"note":"Даёт знания, информацию или навыки."},{"id":"3-8","word":"enlightening","p":"The discussion made a complex idea clear to me on a much deeper level.","a":"an enlightening experience","opts":["a sobering experience","an eye-opening experience","a learning experience","an educational experience","an enlightening experience","a humbling experience","a rewarding experience","a life-changing experience"],"alts":[],"note":"Помогает яснее и глубже понять вопрос. Может пересекаться с eye-opening. В отдельных ситуациях оттенки могут пересекаться. Здесь выбираем наиболее выраженный."},{"id":"3-9","word":"enlightening","p":"The expert's explanation finally helped me understand the logic behind the system. An ___ experience.","a":"enlightening","opts":null,"alts":[],"note":"Помогает яснее и глубже понять вопрос. Может пересекаться с eye-opening."},{"id":"3-10","word":"humbling","p":"I realized I wasn't as talented as I'd thought.","a":"a humbling experience","opts":["a sobering experience","an eye-opening experience","a learning experience","an educational experience","an enlightening experience","a humbling experience","a rewarding experience","a life-changing experience"],"alts":[],"note":"Помогает увидеть пределы своих способностей и стать скромнее. В отдельных ситуациях оттенки могут пересекаться. Здесь выбираем наиболее выраженный."},{"id":"3-11","word":"humbling","p":"Playing against professionals showed me how much I still had to learn. A ___ experience.","a":"humbling","opts":null,"alts":[],"note":"Помогает увидеть пределы своих способностей и стать скромнее."},{"id":"3-12","word":"rewarding","p":"Helping those people gave me a great sense of satisfaction.","a":"a rewarding experience","opts":["a sobering experience","an eye-opening experience","a learning experience","an educational experience","an enlightening experience","a humbling experience","a rewarding experience","a life-changing experience"],"alts":[],"note":"Приносит внутреннее удовлетворение, чувство пользы или смысла. В отдельных ситуациях оттенки могут пересекаться. Здесь выбираем наиболее выраженный."},{"id":"3-13","word":"rewarding","p":"Teaching her to read gave me a deep sense of satisfaction. A ___ experience.","a":"rewarding","opts":null,"alts":[],"note":"Приносит внутреннее удовлетворение, чувство пользы или смысла."},{"id":"3-14","word":"life","p":"That trip completely changed my priorities and the way I live.","a":"a life-changing experience","opts":["a sobering experience","an eye-opening experience","a learning experience","an educational experience","an enlightening experience","a humbling experience","a rewarding experience","a life-changing experience"],"alts":[],"note":"Сильно меняет жизнь, приоритеты или дальнейшие решения. В отдельных ситуациях оттенки могут пересекаться. Здесь выбираем наиболее выраженный."},{"id":"3-15","word":"life","p":"After volunteering abroad, I changed my career and moved countries. A ___ experience.","a":"life-changing","opts":null,"alts":[],"note":"Сильно меняет жизнь, приоритеты или дальнейшие решения."}],[{"id":"4-0","word":"dwell","p":"She keeps returning to old memories, without necessarily blaming herself. She is ___ the past.","a":"dwelling on","opts":["dwelling on","beating herself up over","hitting on"],"alts":[],"note":"Долго возвращаться мыслями к прошлому, особенно неприятному."},{"id":"4-1","word":"fixate","p":"He notices only one tiny flaw and cannot shift his attention. He is ___ that detail.","a":"fixating on","opts":["fixating on","keeping going","pleasing"],"alts":[],"note":"Сосредоточиться на одном предмете или детали и не уметь переключиться."},{"id":"4-2","word":"beat","p":"She tells herself she's useless because of one mistake. She's ___ it.","a":"beating herself up over","opts":["beating herself up over","dwelling in","merging with"],"alts":[],"note":"Разговорное выражение о чрезмерной самокритике."},{"id":"4-3","word":"punishment","p":"She denies herself rest as a penalty for a mistake. The broad term for this is ___.","a":"self-punishment","opts":["self-punishment","independence","interdependence"],"alts":[],"note":"Широкое понятие – намеренно лишать себя чего-то или наказывать себя."},{"id":"4-4","word":"flagellation","p":"The writer calls his exaggerated, relentless self-condemnation ___. Choose the stronger, formal term.","a":"self-flagellation","opts":["self-flagellation","a learning experience","independence"],"alts":[],"note":"В переносном смысле – чрезмерное самоосуждение. Буквально – бичевание себя. Значения self-punishment и self-flagellation могут пересекаться."},{"id":"4-5","word":"independence","p":"She can make decisions and look after herself. This is ___.","a":"independence","opts":["independence","codependency","self-punishment"],"alts":[],"note":"независимость"},{"id":"4-6","word":"interdependence","p":"They rely on each other while keeping their own lives. This illustrates ___.","a":"interdependence","opts":["interdependence","codependency","self-flagellation"],"alts":[],"note":"Взаимная опора двух сторон. В модуле – поддержка с сохранением собственной отдельности."},{"id":"4-7","word":"codependency","p":"In this example, she neglects her own needs and feels responsible for rescuing him constantly. The target word is ___.","a":"codependency","opts":["codependency","independence","an educational experience"],"alts":[],"note":"Здесь – чрезмерная зависимость и потеря собственных потребностей. Учебные ситуации иллюстрируют лексику."},{"id":"4-8","word":"merge","p":"She feels she has lost her identity in the relationship. She tends to ___.","a":"merge with her partner","opts":["merge with her partner","be stuck together","ignite a debate"],"alts":[],"note":"В контексте отношений – метафора потери отдельной личности. Часто понятнее lose yourself in a relationship."},{"id":"4-9","word":"stuck","p":"Glue has joined these pages. They're ___.","a":"stuck together","opts":["stuck together","merging with a partner","codependent"],"alts":[],"note":"Stuck – физически прилипший или застрявший. Это не то же самое, что эмоционально сливаться."},{"id":"4-10","word":"hit","p":"He is flirting and showing romantic interest. He is ___ her.","a":"hitting on","opts":["hitting on","pleasing","dwelling on"],"alts":[],"note":"Неформальное выражение о романтическом или сексуальном интересе."},{"id":"4-11","word":"please","p":"He says whatever she wants to hear because he wants her approval. He's trying to ___ her.","a":"please","opts":["please","hit on","fixate"],"alts":[],"note":"Please может означать порадовать. В этом модуле акцент на стремлении угодить."},{"id":"4-12","word":"extremes","p":"He goes from never exercising to training four hours every day. He tends to ___.","a":"go to extremes","opts":["go to extremes","find middle ground","keep a conversation going"],"alts":[],"note":"впадать в крайности"},{"id":"4-13","word":"middle","p":"Both sides give a little to reach a balanced solution. They ___.","a":"find middle ground","opts":["find middle ground","go to extremes","beat themselves up"],"alts":[],"note":"Также допустимо find some middle ground."},{"id":"4-14","word":"passion","p":"Their romantic connection has become intense. Their time together has helped ___.","a":"ignite passion","opts":["ignite passion","ignite a debate","take words out of context"],"alts":[],"note":"Возможен и интерес к занятию: ignite a passion for music."},{"id":"4-15","word":"interest","p":"The museum made her want to learn more about ancient history. It helped ___.","a":"ignite her interest","opts":["ignite her interest","ignite a debate","ignite dry grass"],"alts":[],"note":"Обычно ignite someone's interest in something."},{"id":"4-16","word":"debate","p":"The proposal sparked a heated public discussion. It helped ___.","a":"ignite a debate","opts":["ignite a debate","ignite passion","please everyone"],"alts":[],"note":"Перед исчисляемым debate нужен артикль или другое определение."},{"id":"4-17","word":"sobering","p":"The reality of the risks shocked us into taking the issue seriously. It was ___.","a":"a sobering experience","opts":["a sobering experience","a rewarding experience","a humbling experience"],"alts":[],"note":"Заставляет серьёзнее взглянуть на реальность, риски или последствия."},{"id":"4-18","word":"enlightening","p":"The explanation helped me understand the deeper reasons behind the pattern. It was ___.","a":"an enlightening experience","opts":["an enlightening experience","a humbling experience","self-punishment"],"alts":[],"note":"Помогает яснее и глубже понять вопрос. Может пересекаться с eye-opening."},{"id":"4-19","word":"humbling","p":"I saw my own limitations and became less arrogant. It was ___.","a":"a humbling experience","opts":["a humbling experience","an educational experience","a rewarding experience"],"alts":[],"note":"Помогает увидеть пределы своих способностей и стать скромнее."}],[{"id":"5-0","word":"milk","p":"sweetened ___ milk","a":"condensed","opts":null,"alts":[],"note":"Condensed milk обычно подразумевает сгущённое молоко с сахаром. Evaporated milk – другой продукт."},{"id":"5-1","word":"merge","p":"merge ___ somebody","a":"with","opts":null,"alts":[],"note":"В контексте отношений – метафора потери отдельной личности. Часто понятнее lose yourself in a relationship."},{"id":"5-2","word":"stuck","p":"stuck ___","a":"together","opts":null,"alts":[],"note":"Stuck – физически прилипший или застрявший. Это не то же самое, что эмоционально сливаться."},{"id":"5-3","word":"songs","p":"Russian ___ songs","a":"folk","opts":null,"alts":[],"note":"русские народные песни"},{"id":"5-4","word":"hit","p":"hit ___ somebody","a":"on","opts":null,"alts":[],"note":"Неформальное выражение о романтическом или сексуальном интересе."},{"id":"5-5","word":"please","p":"to ___ somebody – угождать","a":"please","opts":null,"alts":[],"note":"Please может означать порадовать. В этом модуле акцент на стремлении угодить."},{"id":"5-6","word":"yourself","p":"Just be ___. Don't try to please him all the time.","a":"yourself","opts":null,"alts":[],"note":"Просто будь собой. Не пытайся постоянно ему угождать."},{"id":"5-7","word":"conversation","p":"keep a ___ going","a":"conversation","opts":null,"alts":[],"note":"поддерживать разговор"},{"id":"5-8","word":"punishment","p":"punish → punishment → self-___","a":"punishment","opts":null,"alts":[],"note":"Широкое понятие – намеренно лишать себя чего-то или наказывать себя."},{"id":"5-9","word":"flagellation","p":"self-___ – самобичевание","a":"flagellation","opts":null,"alts":[],"note":"В переносном смысле – чрезмерное самоосуждение. Буквально – бичевание себя. Значения self-punishment и self-flagellation могут пересекаться."},{"id":"5-10","word":"beat","p":"beat yourself ___ over something","a":"up","opts":null,"alts":[],"note":"Разговорное выражение о чрезмерной самокритике."},{"id":"5-11","word":"beat","p":"beat yourself up ___ something","a":"over","opts":null,"alts":["about"],"note":"Разговорное выражение о чрезмерной самокритике."},{"id":"5-12","word":"sobering","p":"___ sobering experience","a":"a","opts":null,"alts":[],"note":"Заставляет серьёзнее взглянуть на реальность, риски или последствия."},{"id":"5-13","word":"eye","p":"___ eye-opening experience","a":"an","opts":null,"alts":[],"note":"Показывает новую сторону реальности, о которой раньше не задумывались."},{"id":"5-14","word":"learning","p":"a ___ experience – жизненный урок","a":"learning","opts":null,"alts":[],"note":"Даёт практический урок, часто через ошибки."},{"id":"5-15","word":"educational","p":"an ___ experience – познавательный опыт","a":"educational","opts":null,"alts":[],"note":"Даёт знания, информацию или навыки."},{"id":"5-16","word":"enlightening","p":"an ___ experience – глубокое понимание","a":"enlightening","opts":null,"alts":[],"note":"Помогает яснее и глубже понять вопрос. Может пересекаться с eye-opening."},{"id":"5-17","word":"humbling","p":"a ___ experience – осознание своих ограничений","a":"humbling","opts":null,"alts":[],"note":"Помогает увидеть пределы своих способностей и стать скромнее."},{"id":"5-18","word":"rewarding","p":"reward → ___ → a rewarding experience","a":"rewarding","opts":null,"alts":[],"note":"Приносит внутреннее удовлетворение, чувство пользы или смысла."},{"id":"5-19","word":"life","p":"a life-___ experience","a":"changing","opts":null,"alts":[],"note":"Сильно меняет жизнь, приоритеты или дальнейшие решения."},{"id":"5-20","word":"ignite","p":"to ___ – воспламенять, разжигать","a":"ignite","opts":null,"alts":[],"note":"Имеет буквальное и переносное значение."},{"id":"5-21","word":"passion","p":"ignite ___ – разжигать страсть","a":"passion","opts":null,"alts":[],"note":"Возможен и интерес к занятию: ignite a passion for music."},{"id":"5-22","word":"interest","p":"ignite somebody's interest ___ something","a":"in","opts":null,"alts":[],"note":"Обычно ignite someone's interest in something."},{"id":"5-23","word":"debate","p":"ignite ___ debate","a":"a","opts":null,"alts":[],"note":"Перед исчисляемым debate нужен артикль или другое определение."},{"id":"5-24","word":"independence","p":"independent → ___","a":"independence","opts":null,"alts":[],"note":"независимость"},{"id":"5-25","word":"interdependence","p":"interdependent → ___","a":"interdependence","opts":null,"alts":[],"note":"Взаимная опора двух сторон. В модуле – поддержка с сохранением собственной отдельности."},{"id":"5-26","word":"codependency","p":"codependent → ___","a":"codependency","opts":null,"alts":["co-dependency"],"note":"Здесь – чрезмерная зависимость и потеря собственных потребностей. Учебные ситуации иллюстрируют лексику."},{"id":"5-27","word":"dwell","p":"dwell ___ the past","a":"on","opts":null,"alts":[],"note":"Долго возвращаться мыслями к прошлому, особенно неприятному."},{"id":"5-28","word":"fixate","p":"fixate ___ something","a":"on","opts":null,"alts":[],"note":"Сосредоточиться на одном предмете или детали и не уметь переключиться."},{"id":"5-29","word":"perception","p":"my perception ___ him","a":"of","opts":null,"alts":[],"note":"Perception of somebody/something."},{"id":"5-30","word":"extremes","p":"go ___ extremes","a":"to","opts":null,"alts":[],"note":"впадать в крайности"},{"id":"5-31","word":"middle","p":"find middle ___","a":"ground","opts":null,"alts":[],"note":"Также допустимо find some middle ground."},{"id":"5-32","word":"context","p":"take my words ___ context","a":"out of","opts":null,"alts":[],"note":"Устойчивое сочетание out of context."}],[{"id":"6-0","word":"beat","p":"I used to ___ over every little mistake I made.","a":"beat myself up","opts":null,"alts":[],"note":"Разговорное выражение о чрезмерной самокритике."},{"id":"6-1","word":"perception","p":"That conversation completely changed my ___ of him.","a":"perception","opts":null,"alts":[],"note":"Perception of somebody/something."},{"id":"6-2","word":"merge","p":"You don't need to ___ your partner to have a close relationship.","a":"merge with","opts":null,"alts":[],"note":"В контексте отношений – метафора потери отдельной личности. Часто понятнее lose yourself in a relationship."},{"id":"6-3","word":"interest","p":"The documentary ___ my interest in Russian culture.","a":"ignited","opts":null,"alts":["sparked"],"note":"Обычно ignite someone's interest in something."},{"id":"6-4","word":"hit","p":"He was obviously ___ me, but I wasn't interested.","a":"hitting on","opts":null,"alts":[],"note":"Неформальное выражение о романтическом или сексуальном интересе."},{"id":"6-5","word":"middle","p":"We disagree about the budget. Let's try to ___.","a":"find middle ground","opts":null,"alts":["find some middle ground"],"note":"Также допустимо find some middle ground."},{"id":"6-6","word":"humbling","p":"The experience was ___. I realized I wasn't nearly as skilled as the professionals.","a":"humbling","opts":null,"alts":[],"note":"Помогает увидеть пределы своих способностей и стать скромнее."},{"id":"6-7","word":"conversation","p":"I find it difficult to ___ when the other person gives very short answers.","a":"keep a conversation going","opts":null,"alts":["keep the conversation going"],"note":"поддерживать разговор"},{"id":"6-8","word":"stuck","p":"The pages were ___ because glue had spilled on them.","a":"stuck together","opts":null,"alts":[],"note":"Stuck – физически прилипший или застрявший. Это не то же самое, что эмоционально сливаться."},{"id":"6-9","word":"interdependence","p":"They both give and receive support without losing their own identities. They value ___.","a":"interdependence","opts":null,"alts":[],"note":"Взаимная опора двух сторон. В модуле – поддержка с сохранением собственной отдельности."},{"id":"6-10","word":"songs","p":"My grandmother used to sing ___ from Russia when I was a child.","a":"folk songs","opts":null,"alts":["Russian folk songs"],"note":"русские народные песни"},{"id":"6-11","word":"milk","p":"I like adding ___ to my pancakes.","a":"sweetened condensed milk","opts":null,"alts":["condensed milk"],"note":"Condensed milk обычно подразумевает сгущённое молоко с сахаром. Evaporated milk – другой продукт."},{"id":"6-12","word":"debate","p":"His comments ___ a heated debate.","a":"ignited","opts":null,"alts":["sparked"],"note":"Перед исчисляемым debate нужен артикль или другое определение."},{"id":"6-13","word":"please","p":"Just be yourself. You don't have to ___ him all the time.","a":"please","opts":null,"alts":[],"note":"Please может означать порадовать. В этом модуле акцент на стремлении угодить."},{"id":"6-14","word":"context","p":"Don't ___ . That's not what I meant. (вырывать мои слова из контекста)","a":"take my words out of context","opts":null,"alts":[],"note":"Устойчивое сочетание out of context."},{"id":"6-15","word":"sobering","p":"Seeing the real consequences was a ___ experience. It forced us to take the danger seriously.","a":"sobering","opts":null,"alts":[],"note":"Заставляет серьёзнее взглянуть на реальность, риски или последствия."},{"id":"6-16","word":"eye","p":"It was an ___ experience: I discovered a side of daily life I had never known about.","a":"eye-opening","opts":null,"alts":[],"note":"Показывает новую сторону реальности, о которой раньше не задумывались."},{"id":"6-17","word":"learning","p":"My first failed project was a ___ experience. Now I know what to do differently.","a":"learning","opts":null,"alts":[],"note":"Даёт практический урок, часто через ошибки."},{"id":"6-18","word":"educational","p":"The guided tour was an ___ experience: we learned lots of historical facts.","a":"educational","opts":null,"alts":[],"note":"Даёт знания, информацию или навыки."},{"id":"6-19","word":"enlightening","p":"The expert helped us understand the deeper reasons behind the problem. It was an ___ experience.","a":"enlightening","opts":null,"alts":[],"note":"Помогает яснее и глубже понять вопрос. Может пересекаться с eye-opening."},{"id":"6-20","word":"rewarding","p":"Helping my students succeed was a ___ experience. It gave me a deep sense of satisfaction.","a":"rewarding","opts":null,"alts":[],"note":"Приносит внутреннее удовлетворение, чувство пользы или смысла."},{"id":"6-21","word":"life","p":"Moving abroad was a ___ experience. It changed my career and priorities.","a":"life-changing","opts":null,"alts":[],"note":"Сильно меняет жизнь, приоритеты или дальнейшие решения."},{"id":"6-22","word":"punishment","p":"She deliberately denied herself small pleasures as a form of ___.","a":"self-punishment","opts":null,"alts":[],"note":"Широкое понятие – намеренно лишать себя чего-то или наказывать себя."},{"id":"6-23","word":"flagellation","p":"Enough exaggerated self-condemnation. This kind of ___ won't fix the mistake.","a":"self-flagellation","opts":null,"alts":[],"note":"В переносном смысле – чрезмерное самоосуждение. Буквально – бичевание себя. Значения self-punishment и self-flagellation могут пересекаться."},{"id":"6-24","word":"ignite","p":"A single spark can ___ dry grass.","a":"ignite","opts":null,"alts":[],"note":"Имеет буквальное и переносное значение."},{"id":"6-25","word":"passion","p":"Their shared love of dance helped ___ between them. (разжечь страсть)","a":"ignite passion","opts":null,"alts":[],"note":"Возможен и интерес к занятию: ignite a passion for music."},{"id":"6-26","word":"independence","p":"Living on her own gave her a sense of ___.","a":"independence","opts":null,"alts":[],"note":"независимость"},{"id":"6-27","word":"codependency","p":"In the example, she neglects herself and feels responsible for saving him. They call the pattern ___.","a":"codependency","opts":null,"alts":["co-dependency"],"note":"Здесь – чрезмерная зависимость и потеря собственных потребностей. Учебные ситуации иллюстрируют лексику."},{"id":"6-28","word":"dwell","p":"I don't want to ___ the past. I'd like to focus on today.","a":"dwell on","opts":null,"alts":[],"note":"Долго возвращаться мыслями к прошлому, особенно неприятному."},{"id":"6-29","word":"fixate","p":"Try not to ___ one tiny flaw and ignore the whole picture.","a":"fixate on","opts":null,"alts":[],"note":"Сосредоточиться на одном предмете или детали и не уметь переключиться."},{"id":"6-30","word":"extremes","p":"You don't have to ___. A balanced approach could work.","a":"go to extremes","opts":null,"alts":[],"note":"впадать в крайности"},{"id":"6-31","word":"yourself","p":"Just ___. You don't need to perform a different personality for him.","a":"be yourself","opts":null,"alts":[],"note":"Просто будь собой. Не пытайся постоянно ему угождать."},{"id":"6-32","word":"stuck","p":"I can't separate these two photographs. They are ___.","a":"stuck together","opts":null,"alts":[],"note":"Stuck – физически прилипший или застрявший. Это не то же самое, что эмоционально сливаться."},{"id":"6-33","word":"conversation","p":"She asked another question to ___. (поддержать разговор)","a":"keep the conversation going","opts":null,"alts":["keep a conversation going"],"note":"поддерживать разговор"},{"id":"6-34","word":"interest","p":"That trip helped ___ in local traditions. (пробудить мой интерес)","a":"ignite my interest","opts":null,"alts":[],"note":"Обычно ignite someone's interest in something."}],[{"id":"7-0","word":"hit","p":"Conversation 1 · Gap 1","a":"hitting on","opts":null,"alts":[],"note":"Неформальное выражение о романтическом или сексуальном интересе."},{"id":"7-1","word":"conversation","p":"Conversation 1 · Gap 2","a":"keep the conversation going","opts":null,"alts":["keep a conversation going"],"note":""},{"id":"7-2","word":"please","p":"Conversation 2 · Gap 1","a":"please","opts":null,"alts":[],"note":"Please может означать порадовать. В этом модуле акцент на стремлении угодить."},{"id":"7-3","word":"merge","p":"Conversation 2 · Gap 2","a":"merge with","opts":null,"alts":[],"note":"В контексте отношений – метафора потери отдельной личности. Часто понятнее lose yourself in a relationship."},{"id":"7-4","word":"middle","p":"Conversation 2 · Gap 3","a":"middle ground","opts":null,"alts":[],"note":"Также допустимо find some middle ground."},{"id":"7-5","word":"beat","p":"Conversation 3 · Gap 1","a":"beating yourself up","opts":null,"alts":[],"note":"Разговорное выражение о чрезмерной самокритике."},{"id":"7-6","word":"dwell","p":"Conversation 3 · Gap 2","a":"dwelling on","opts":null,"alts":[],"note":"Долго возвращаться мыслями к прошлому, особенно неприятному."},{"id":"7-7","word":"learning","p":"Conversation 3 · Gap 3","a":"learning","opts":null,"alts":[],"note":"Даёт практический урок, часто через ошибки."},{"id":"7-8","word":"milk","p":"Conversation 4 · Gap 1","a":"sweetened condensed milk","opts":null,"alts":["condensed milk"],"note":"Condensed milk обычно подразумевает сгущённое молоко с сахаром. Evaporated milk – другой продукт."},{"id":"7-9","word":"songs","p":"Conversation 4 · Gap 2","a":"Russian folk songs","opts":null,"alts":[],"note":""},{"id":"7-10","word":"stuck","p":"Conversation 5 · Gap 1","a":"stuck together","opts":null,"alts":[],"note":"Stuck – физически прилипший или застрявший. Это не то же самое, что эмоционально сливаться."},{"id":"7-11","word":"fixate","p":"Conversation 5 · Gap 2","a":"fixate on","opts":null,"alts":[],"note":"Сосредоточиться на одном предмете или детали и не уметь переключиться."},{"id":"7-12","word":"life","p":"Conversation 6 · Gap 1","a":"life-changing","opts":null,"alts":[],"note":"Сильно меняет жизнь, приоритеты или дальнейшие решения."},{"id":"7-13","word":"interest","p":"Conversation 6 · Gap 2","a":"ignited","opts":null,"alts":[],"note":"Обычно ignite someone's interest in something."},{"id":"7-14","word":"independence","p":"Conversation 7 · Gap 1","a":"independence","opts":null,"alts":[],"note":""},{"id":"7-15","word":"interdependence","p":"Conversation 7 · Gap 2","a":"interdependence","opts":null,"alts":[],"note":"Взаимная опора двух сторон. В модуле – поддержка с сохранением собственной отдельности."},{"id":"7-16","word":"codependency","p":"Conversation 7 · Gap 3","a":"codependency","opts":null,"alts":["co-dependency"],"note":"Здесь – чрезмерная зависимость и потеря собственных потребностей. Учебные ситуации иллюстрируют лексику."},{"id":"7-17","word":"debate","p":"Conversation 8 · Gap 1","a":"ignited","opts":null,"alts":[],"note":"Перед исчисляемым debate нужен артикль или другое определение."},{"id":"7-18","word":"context","p":"Conversation 8 · Gap 2","a":"take my words out of context","opts":null,"alts":[],"note":"Устойчивое сочетание out of context."},{"id":"7-19","word":"extremes","p":"Conversation 8 · Gap 3","a":"go to extremes","opts":null,"alts":[],"note":""},{"id":"7-20","word":"humbling","p":"Conversation 9 · Gap 1","a":"humbling","opts":null,"alts":[],"note":"Помогает увидеть пределы своих способностей и стать скромнее."},{"id":"7-21","word":"rewarding","p":"Conversation 9 · Gap 2","a":"rewarding","opts":null,"alts":[],"note":"Приносит внутреннее удовлетворение, чувство пользы или смысла."},{"id":"7-22","word":"sobering","p":"Conversation 10 · Gap 1","a":"sobering","opts":null,"alts":[],"note":"Заставляет серьёзнее взглянуть на реальность, риски или последствия."},{"id":"7-23","word":"punishment","p":"Conversation 10 · Gap 2","a":"self-punishment","opts":null,"alts":[],"note":"Широкое понятие – намеренно лишать себя чего-то или наказывать себя."},{"id":"7-24","word":"flagellation","p":"Conversation 10 · Gap 3","a":"self-flagellation","opts":null,"alts":[],"note":"В переносном смысле – чрезмерное самоосуждение. Буквально – бичевание себя. Значения self-punishment и self-flagellation могут пересекаться."}],[{"id":"8-0","word":"yourself","p":"Просто будь собой. Не пытайся постоянно ему угождать.","a":"Just be yourself. Don't try to please him all the time.","opts":null,"alts":[],"note":"","self":true},{"id":"8-1","word":"hit","p":"Мне кажется, он к тебе подкатывал.","a":"I think he was hitting on you.","opts":null,"alts":[],"note":"Неформальное выражение о романтическом или сексуальном интересе.","self":true},{"id":"8-2","word":"merge","p":"Я не хочу полностью сливаться со своим партнёром.","a":"I don't want to merge completely with my partner.","opts":null,"alts":[],"note":"В контексте отношений – метафора потери отдельной личности. Часто понятнее lose yourself in a relationship.","self":true},{"id":"8-3","word":"sobering","p":"Это был очень отрезвляющий опыт.","a":"It was a very sobering experience.","opts":null,"alts":[],"note":"Заставляет серьёзнее взглянуть на реальность, риски или последствия.","self":true},{"id":"8-4","word":"beat","p":"Перестань корить себя за каждую ошибку.","a":"Stop beating yourself up over every mistake.","opts":null,"alts":[],"note":"Разговорное выражение о чрезмерной самокритике.","self":true},{"id":"8-5","word":"conversation","p":"Мне сложно поддерживать разговор с некоторыми людьми.","a":"I find it hard to keep a conversation going with some people.","opts":null,"alts":[],"note":"","self":true},{"id":"8-6","word":"interdependence","p":"Здоровые отношения строятся на взаимозависимости, а не на созависимости.","a":"Healthy relationships are built on interdependence rather than codependency.","opts":null,"alts":[],"note":"Взаимная опора двух сторон. В модуле – поддержка с сохранением собственной отдельности.","self":true},{"id":"8-7","word":"interest","p":"Эта поездка пробудила мой интерес к русской культуре.","a":"That trip ignited my interest in Russian culture.","opts":null,"alts":[],"note":"Обычно ignite someone's interest in something.","self":true},{"id":"8-8","word":"debate","p":"Его комментарий вызвал бурную дискуссию.","a":"His comment ignited a heated debate.","opts":null,"alts":[],"note":"Перед исчисляемым debate нужен артикль или другое определение.","self":true},{"id":"8-9","word":"perception","p":"Моё восприятие отношений сильно изменилось.","a":"My perception of relationships has changed a lot.","opts":null,"alts":[],"note":"Perception of somebody/something.","self":true},{"id":"8-10","word":"middle","p":"Не нужно впадать в крайности. Попробуй найти компромисс.","a":"You don't need to go to extremes. Try to find middle ground.","opts":null,"alts":[],"note":"Также допустимо find some middle ground.","self":true},{"id":"8-11","word":"learning","p":"Это был поучительный опыт, но я не хотела бы его повторять.","a":"It was a learning experience, but I wouldn't want to repeat it.","opts":null,"alts":[],"note":"Даёт практический урок, часто через ошибки.","self":true},{"id":"8-12","word":"dwell","p":"Я не хочу постоянно зацикливаться на прошлом.","a":"I don't want to keep dwelling on the past.","opts":null,"alts":[],"note":"Долго возвращаться мыслями к прошлому, особенно неприятному.","self":true},{"id":"8-13","word":"stuck","p":"Эти страницы слиплись.","a":"These pages are stuck together.","opts":null,"alts":[],"note":"Stuck – физически прилипший или застрявший. Это не то же самое, что эмоционально сливаться.","self":true},{"id":"8-14","word":"songs","p":"В детстве я любила сгущёнку и русские народные песни.","a":"As a child, I loved condensed milk and Russian folk songs.","opts":null,"alts":[],"note":"","self":true}],[],[{"id":"10-0","word":"milk","p":"сгущёнка, сгущённое молоко","a":"sweetened condensed milk","opts":null,"alts":["condensed milk"],"note":"Condensed milk обычно подразумевает сгущённое молоко с сахаром. Evaporated milk – другой продукт."},{"id":"10-1","word":"merge","p":"сливаться с кем-либо, терять отдельность","a":"merge with somebody","opts":null,"alts":["merge with someone"],"note":"В контексте отношений – метафора потери отдельной личности. Часто понятнее lose yourself in a relationship."},{"id":"10-2","word":"stuck","p":"слипшиеся, склеенные","a":"stuck together","opts":null,"alts":[],"note":"Stuck – физически прилипший или застрявший. Это не то же самое, что эмоционально сливаться."},{"id":"10-3","word":"songs","p":"русские народные песни","a":"Russian folk songs","opts":null,"alts":[],"note":""},{"id":"10-4","word":"hit","p":"подкатывать к кому-либо, заигрывать","a":"hit on somebody","opts":null,"alts":["hit on someone"],"note":"Неформальное выражение о романтическом или сексуальном интересе."},{"id":"10-5","word":"please","p":"угождать кому-либо","a":"please somebody","opts":null,"alts":["please someone"],"note":"Please может означать порадовать. В этом модуле акцент на стремлении угодить."},{"id":"10-6","word":"yourself","p":"Просто будь собой. Не пытайся постоянно ему угождать.","a":"Just be yourself. Don't try to please him all the time.","opts":null,"alts":[],"note":""},{"id":"10-7","word":"conversation","p":"поддерживать разговор","a":"keep a conversation going","opts":null,"alts":[],"note":""},{"id":"10-8","word":"punishment","p":"самонаказание","a":"self-punishment","opts":null,"alts":[],"note":"Широкое понятие – намеренно лишать себя чего-то или наказывать себя."},{"id":"10-9","word":"flagellation","p":"самобичевание","a":"self-flagellation","opts":null,"alts":[],"note":"В переносном смысле – чрезмерное самоосуждение. Буквально – бичевание себя. Значения self-punishment и self-flagellation могут пересекаться."},{"id":"10-10","word":"beat","p":"корить себя за что-либо","a":"beat yourself up over something","opts":null,"alts":["beat yourself up about something","beat oneself up over something"],"note":"Разговорное выражение о чрезмерной самокритике."},{"id":"10-11","word":"sobering","p":"отрезвляющий опыт","a":"a sobering experience","opts":null,"alts":[],"note":"Заставляет серьёзнее взглянуть на реальность, риски или последствия."},{"id":"10-12","word":"eye","p":"опыт, открывающий глаза","a":"an eye-opening experience","opts":null,"alts":[],"note":"Показывает новую сторону реальности, о которой раньше не задумывались."},{"id":"10-13","word":"learning","p":"поучительный опыт, жизненный урок","a":"a learning experience","opts":null,"alts":[],"note":"Даёт практический урок, часто через ошибки."},{"id":"10-14","word":"educational","p":"познавательный опыт","a":"an educational experience","opts":null,"alts":[],"note":"Даёт знания, информацию или навыки."},{"id":"10-15","word":"enlightening","p":"опыт, дающий глубокое понимание","a":"an enlightening experience","opts":null,"alts":[],"note":"Помогает яснее и глубже понять вопрос. Может пересекаться с eye-opening."},{"id":"10-16","word":"humbling","p":"опыт, заставляющий осознать свои ограничения","a":"a humbling experience","opts":null,"alts":[],"note":"Помогает увидеть пределы своих способностей и стать скромнее."},{"id":"10-17","word":"rewarding","p":"опыт, приносящий удовлетворение","a":"a rewarding experience","opts":null,"alts":[],"note":"Приносит внутреннее удовлетворение, чувство пользы или смысла."},{"id":"10-18","word":"life","p":"опыт, меняющий жизнь","a":"a life-changing experience","opts":null,"alts":[],"note":"Сильно меняет жизнь, приоритеты или дальнейшие решения."},{"id":"10-19","word":"ignite","p":"зажигать, воспламенять, разжигать","a":"ignite","opts":null,"alts":[],"note":"Имеет буквальное и переносное значение."},{"id":"10-20","word":"passion","p":"разжигать страсть","a":"ignite passion","opts":null,"alts":[],"note":"Возможен и интерес к занятию: ignite a passion for music."},{"id":"10-21","word":"interest","p":"пробуждать интерес","a":"ignite interest","opts":null,"alts":[],"note":"Обычно ignite someone's interest in something."},{"id":"10-22","word":"debate","p":"вызывать бурную дискуссию","a":"ignite a debate","opts":null,"alts":["ignite debate"],"note":"Перед исчисляемым debate нужен артикль или другое определение."},{"id":"10-23","word":"independence","p":"независимость","a":"independence","opts":null,"alts":[],"note":""},{"id":"10-24","word":"interdependence","p":"взаимозависимость","a":"interdependence","opts":null,"alts":[],"note":"Взаимная опора двух сторон. В модуле – поддержка с сохранением собственной отдельности."},{"id":"10-25","word":"codependency","p":"созависимость","a":"codependency","opts":null,"alts":["co-dependency"],"note":"Здесь – чрезмерная зависимость и потеря собственных потребностей. Учебные ситуации иллюстрируют лексику."},{"id":"10-26","word":"dwell","p":"зацикливаться на прошлом","a":"dwell on the past","opts":null,"alts":[],"note":"Долго возвращаться мыслями к прошлому, особенно неприятному."},{"id":"10-27","word":"fixate","p":"чрезмерно сосредоточиваться на чём-либо","a":"fixate on something","opts":null,"alts":["fixate on something"],"note":"Сосредоточиться на одном предмете или детали и не уметь переключиться."},{"id":"10-28","word":"perception","p":"восприятие","a":"perception","opts":null,"alts":[],"note":"Perception of somebody/something."},{"id":"10-29","word":"extremes","p":"впадать в крайности","a":"go to extremes","opts":null,"alts":[],"note":""},{"id":"10-30","word":"middle","p":"находить компромисс, золотую середину","a":"find middle ground","opts":null,"alts":["find some middle ground"],"note":"Также допустимо find some middle ground."},{"id":"10-31","word":"context","p":"вырывать чьи-либо слова из контекста","a":"take somebody's words out of context","opts":null,"alts":["take someone's words out of context","take words out of context"],"note":"Устойчивое сочетание out of context."}]],"dialogs":[{"title":"Dating","lines":["A: He asked if I was single and wanted my number.","B: I think he was [0] you.","A: Maybe. I thought he was just trying to [1]."],"qids":["7-0","7-1"]},{"title":"Relationships","lines":["A: I feel like I've completely lost myself in this relationship.","B: Maybe you're trying too hard to [0] him.","A: I know. I tend to completely [1] my partners.","B: You need to find some [2] between closeness and independence."],"qids":["7-2","7-3","7-4"]},{"title":"Self-reflection","lines":["A: I still feel terrible about what I said yesterday.","B: Stop [0] over it.","A: I know, but I can't stop [1] what happened.","B: Think of it as a [2] experience. Next time you'll know what to do."],"qids":["7-5","7-6","7-7"]},{"title":"Breakfast and music","lines":["A: What's that sweet topping?","B: It's [0]. My grandmother put it on pancakes.","A: What music did she like?","B: She loved singing [1]."],"qids":["7-8","7-9"]},{"title":"A damaged notebook","lines":["A: Why can't I open these pages?","B: Something spilled on them. They're [0].","A: I keep staring at this one mark instead of working.","B: Try not to [1] one tiny flaw."],"qids":["7-10","7-11"]},{"title":"After a trip","lines":["A: Did the trip change your life?","B: Yes, it was a [0] experience. I changed my career afterwards.","A: Did it make you curious about local history?","B: Absolutely. It [1] my interest in Russian culture."],"qids":["7-12","7-13"]},{"title":"A balanced partnership","lines":["A: I want to make my own choices and have my own interests.","B: That sounds like [0]. You can still support each other.","A: Yes. Mutual support with room for our own lives is [1].","B: Exactly. When one person's needs disappear in constant rescuing, the pattern may be described as [2]."],"qids":["7-14","7-15","7-16"]},{"title":"A public argument","lines":["A: That comment [0] a debate about privacy.","B: People keep quoting only half of it.","A: Yes. They [1] and change the meaning.","B: Let's not [2]. We can look for a balanced solution."],"qids":["7-17","7-18","7-19"]},{"title":"Training with experts","lines":["A: Did you think you were the strongest player there?","B: At first. Playing with professionals was a [0] experience.","A: And volunteering afterwards?","B: That was really [1]. Helping people gave me a sense of purpose."],"qids":["7-20","7-21"]},{"title":"A difficult lesson","lines":["A: Seeing the consequences forced me to face reality.","B: That sounds like a [0] experience.","A: It was. I denied myself any enjoyment afterwards.","B: That kind of [1] won't undo it. Enough [2] — that harsh self-condemnation is only making you miserable."],"qids":["7-22","7-23","7-24"]}],"speaking":[{"id":"s0","p":"Do you think it's possible to be too close to your partner?","ids":["merge","interdependence","independence"]},{"id":"s1","p":"How can you keep a conversation going when someone gives short answers?","ids":["conversation","yourself","please"]},{"id":"s2","p":"What is the difference between flirting and trying to win someone's approval?","ids":["hit","please","perception"]},{"id":"s3","p":"Imagine a friend is blaming herself after a mistake. What would you say?","ids":["beat","punishment","flagellation"]},{"id":"s4","p":"How can a difficult experience teach us something?","ids":["sobering","learning","humbling"]},{"id":"s5","p":"What could make a museum visit useful in different ways?","ids":["educational","eye","enlightening"]},{"id":"s6","p":"How might volunteering affect someone's life?","ids":["rewarding","life","interest"]},{"id":"s7","p":"How can a couple support each other and keep their own interests?","ids":["independence","interdependence","codependency"]},{"id":"s8","p":"Imagine a family breakfast. Describe the food, music and a small accident with a notebook.","ids":["milk","songs","stuck"]},{"id":"s9","p":"How can people disagree without losing perspective?","ids":["debate","context","extremes","middle"]},{"id":"s10","p":"How can a shared activity change a relationship or help someone move on?","ids":["passion","ignite","dwell","fixate"]}]};
+const words=new Map(DATA.vocab.map(w=>[w.id,w]));
+const categories=["Everyday life","Connections","Self-reflection","Life experiences"];
+const titles=["Study & Recall","Choose the right expression","Experience: What's the difference?","Don't confuse them","Build the expression","Fill in the gaps","Complete the conversations","Translate into English","Speaking cards","Final vocabulary challenge"];
+const instructions=[
+"Изучи карточки. Переключай направление и отмечай, что уже знаешь.",
+"Read the situation and choose the expression that best describes it.",
+"Сопоставь 8 ситуаций с выражениями. Затем вспомни прилагательные без вариантов.",
+"Choose the word or expression that fits the context best.",
+"Complete the expression from memory. Впиши только пропущенную часть.",
+"Complete the sentences. Change the form if necessary. Впиши только пропуск.",
+"Complete the dialogues using the target vocabulary. Затем прочитай полный диалог.",
+"Translate the sentences using the target vocabulary. Сверься с образцом и оцени ответ.",
+"Answer the question using every expression on the card.",
+"Recall the English expression without any hints. Вспомни выражение целиком."
+];
+const KEY="people-connections-workbook-v1";
+function fresh(){return {page:0,seed:Math.floor(Math.random()*1e8),answers:{},flash:{},review:{},positions:{},speaking:{},category:"All",direction:"en",level:"bank",experience:"match",reviewIndex:0}}
+let state=fresh();
+try{
+ const saved=JSON.parse(localStorage.getItem(KEY));
+ if(saved&&saved.answers&&saved.flash&&saved.review&&saved.positions&&saved.speaking&&Number.isInteger(saved.page)&&saved.page>=0&&saved.page<10)state={...state,...saved};
+}catch{}
+let mode="lesson",flipped=false,selectedMatch=null,reviewSession=[];
+const $=id=>document.getElementById(id);
+function node(tag,text,attrs={}){
+ const e=document.createElement(tag);
+ if(text!==undefined)e.textContent=text;
+ Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));
+ return e;
+}
+function button(text,action,attrs={}){
+ const b=node("button",text,{type:"button",...attrs});
+ b.addEventListener("click",action);
+ return b;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));$("storage").hidden=true}catch{$("storage").hidden=false}}
+function normalize(value){
+ return value.toLowerCase().replace(/[‘’]/g,"'").replace(/[‐‑–—]/g,"-").replace(/-/g," ")
+ .replace(/\bdon't\b/g,"do not").replace(/\bisn't\b/g,"is not").replace(/\baren't\b/g,"are not")
+ .replace(/[.,!?:;"“”]/g," ").replace(/\s+/g," ").trim().replace(/^to /,"")
+ .replace(/^(a|an|the) /,"").replace(/\bsomeone\b|\bsomebody\b/g,"somebody")
+ .replace(/\bco dependency\b/g,"codependency");
+}
+function matches(value,q){return [q.a,...(q.alts??[])].some(a=>normalize(a)===normalize(value))}
+function shuffle(list,salt){
+ let seed=(state.seed+String(salt).split("").reduce((a,c)=>a+c.charCodeAt(0)*37,0))>>>0;
+ const a=[...list];for(let i=a.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=seed%(i+1);[a[i],a[j]]=[a[j],a[i]]}
+ return a;
+}
+function ordered(task){return shuffle(DATA.qs[task],task)}
+function keyFor(q){return q.id+(q.id.startsWith("6-")?"-"+state.level:"")}
+function entry(q){return state.answers[keyFor(q)]??={value:"",status:"",first:null,shown:false}}
+function pending(word){state.review[word]=true}
+function check(q){
+ const a=entry(q);
+ if(!a.value.trim())return false;
+ const correct=matches(a.value,q);
+ if(a.first===null)a.first=correct&&!a.shown;
+ a.status=correct?"correct":"wrong";
+ if(!correct)pending(q.word);
+ if(correct&&mode==="review")delete state.review[q.word];
+ save();updateProgress();return true;
+}
+function isAssessed(q,suffix=""){
+ const a=state.answers[q.id+suffix];
+ return a&&["correct","wrong","known","practice"].includes(a.status);
+}
+function completed(task){
+ if(task===0)return DATA.vocab.every(w=>state.flash[w.id]);
+ if(task===8)return DATA.speaking.every(s=>state.speaking[s.id]?.done);
+ if(task===5)return DATA.qs[task].every(q=>isAssessed(q,"-bank")||isAssessed(q,"-recall"));
+ return DATA.qs[task].every(q=>isAssessed(q));
+}
+function updateProgress(){
+ const done=DATA.qs.map((_,i)=>completed(i)).filter(Boolean).length;
+ $("progress").value=done;
+ $("progressText").textContent="Your progress · "+done+" / 10";
+ $("reviewCount").textContent="Words to review · "+Object.keys(state.review).filter(id=>words.has(id)).length;
+ const finalItems=DATA.qs[9];
+ if($("final-marked"))$("final-marked").textContent=finalItems.filter(q=>isAssessed(q)).length+" / "+finalItems.length;
+ if($("final-first"))$("final-first").textContent=finalItems.filter(q=>entry(q).first===true).length+" / "+finalItems.length;
+ if($("final-current"))$("final-current").textContent=finalItems.filter(q=>entry(q).status==="correct").length+" / "+finalItems.length;
+}
+function position(key,total){
+ const p=Math.max(0,Math.min(total-1,Number(state.positions[key])||0));
+ state.positions[key]=p;return p;
+}
+function move(key,index){state.positions[key]=index;flipped=false;save();render();}
+function pager(parent,key,total,extra){
+ const p=position(key,total);
+ const row=node("div",undefined,{class:"row between toolbar"});
+ const left=button("Previous",()=>move(key,p-1));left.disabled=p===0;
+ const right=button("Next",()=>move(key,p+1));right.disabled=p===total-1;
+ row.append(left,node("span",(p+1)+" / "+total,{class:"muted small"}),right);
+ if(extra)row.append(extra);
+ parent.append(row);
+}
+function details(title,content){
+ const d=node("details");
+ d.append(node("summary",title),node("p",content,{class:"fulltext"}));return d;
+}
+function question(parent,q,opts={}){
+ const a=entry(q);
+ const box=node("section",undefined,{class:"card",lang:"en"});
+ const labelId="q-"+q.id+(opts.inline?"-inline":"");
+ if(!opts.inline)box.append(node("p",q.p,{class:"prompt",id:labelId}));
+ else box.append(node("label",opts.label??q.p,{for:"input-"+q.id,id:labelId}));
+ const inputArea=node("div",undefined,{class:q.opts?"choices":""});
+ const actions=node("div",undefined,{class:"row"});
+ const feedback=node("div",undefined,{class:"feedback",role:"status",lang:"ru"});
+ const hint=node("div",undefined,{class:"hint small",lang:"ru"});hint.hidden=true;
+ const isFinal=state.page===9&&mode==="lesson";
+ function report(){
+   const status=a.status;
+   feedback.hidden=!status;
+   feedback.classList.toggle("retry",!["correct","known"].includes(status));
+   if(!status)return;
+   if(q.self){
+    feedback.replaceChildren(node("p","Возможный вариант",{}),node("p",q.a,{lang:"en"}),node("p","Сравни смысл, лексику и грамматику. Другие правильные варианты тоже возможны.",{class:"small"}));
+    if(status==="known")feedback.append(node("strong","Отмечено как выполненное"));
+    if(status==="practice")feedback.append(node("strong","Добавлено в Words to review"));
+    return;
+   }
+   const message=status==="correct"?"Верно. ":status==="shown"?"Образец. ":"Пока не совпало с целевым выражением. ";
+   feedback.replaceChildren(node("strong",message));
+   if(status!=="correct")feedback.append(node("p",q.a,{lang:"en"}));
+   const explanation=q.note||words.get(q.word).note||words.get(q.word).ru;
+   feedback.append(node("div",explanation,{class:"small"}));
+ }
+ function edited(value){
+  a.value=value;a.status="";save();report();updateProgress();
+ }
+ function verify(){
+  if(!a.value.trim()){
+   feedback.hidden=false;feedback.textContent="Сначала введи или выбери ответ.";return;
+  }
+  if(q.self){a.status="shown";a.shown=true;save();report();return}
+  check(q);report();
+ }
+ if(q.opts){
+  const buttons=[];
+  shuffle(q.opts,q.id).forEach(choice=>{
+   const b=button(choice,()=>{
+    edited(choice);buttons.forEach(x=>x.setAttribute("aria-pressed",String(x.textContent===choice)));
+    verify();
+   },{"aria-pressed":String(a.value===choice)});
+   buttons.push(b);inputArea.append(b);
+  });
+ }else{
+  const field=node(q.self?"textarea":"input",undefined,{...(q.self?{}:{type:"text"}),id:"input-"+q.id,"aria-labelledby":labelId,autocomplete:"off",spellcheck:"false",placeholder:q.self?"Write your translation":"Type your answer"});
+  field.value=a.value;field.addEventListener("input",()=>edited(field.value));
+  if(!q.self)field.addEventListener("keydown",ev=>{if(ev.key==="Enter")verify()});
+  inputArea.append(field);
+  actions.append(button(q.self?"Show model answer":"Check",verify,{class:"primary"}));
+ }
+ if(q.self){
+   const know=button("I got it",()=>{a.status="known";save();report();updateProgress()},{lang:"en"});
+   const practice=button("I need practice",()=>{a.status="practice";pending(q.word);save();report();updateProgress()},{lang:"en"});
+   know.disabled=practice.disabled=!a.shown;
+   const reveal=actions.firstElementChild;
+   reveal.addEventListener("click",()=>{know.disabled=practice.disabled=!a.shown});
+   actions.append(know,practice);
+ }else if(!q.opts&&!isFinal&&mode!=="review"){
+   actions.append(button("Hint",()=>{
+    const w=words.get(q.word);
+    hint.textContent=w.ru+" · "+(q.note||w.note||"Вспомни сочетание с карточки.");hint.hidden=!hint.hidden;
+   }));
+   actions.append(button("Show answer",()=>{
+    if(a.status!=="correct"){a.status="shown";a.shown=true;pending(q.word)}
+    save();report();updateProgress();
+   }));
+ }
+ box.append(inputArea,actions,hint,feedback);
+ parent.append(box);report();
+ return {verify,box};
+}
+function flashcards(main){
+ const controls=node("div",undefined,{class:"row toolbar"});
+ const select=node("select",undefined,{"aria-label":"Категория карточек"});
+ ["All",...categories].forEach(cat=>select.append(node("option",cat,{value:cat})));
+ select.value=state.category;
+ select.addEventListener("change",()=>{state.category=select.value;flipped=false;save();render()});
+ controls.append(select,button(state.direction==="en"?"English → Russian":"Russian → English",()=>{
+  state.direction=state.direction==="en"?"ru":"en";flipped=false;save();render();
+ }));
+ controls.append(button("Shuffle",()=>{state.seed++;flipped=false;save();render()}));
+ main.append(controls);
+ const list=shuffle(DATA.vocab.filter(w=>state.category==="All"||w.cat===state.category),"flash-"+state.category);
+ const k="flash-"+state.category;
+ const i=position(k,list.length),w=list[i];
+ const box=node("section",undefined,{class:"card"});
+ box.append(node("div",w.cat+" · "+(i+1)+" / "+list.length,{class:"counter"}));
+ const card=button("",()=>{flipped=!flipped;paint()},{class:"flash","aria-label":"Перевернуть карточку"});
+ function paint(){
+  card.replaceChildren(node("span",flipped?"Recall & check":"Click to flip",{class:"label"}));
+  const front=state.direction==="en"?w.en:w.ru;
+  const back=state.direction==="en"?w.ru:w.en;
+  card.append(node("span",flipped?back:front,{class:"term",lang:flipped?(state.direction==="en"?"ru":"en"):(state.direction==="en"?"en":"ru")}));
+  if(flipped){card.append(node("span",w.ex,{class:"example",lang:"en"}));if(w.note)card.append(node("span",w.note,{class:"usage",lang:"ru"}))}
+ }
+ paint();box.append(card);
+ const mark=node("p",state.flash[w.id]==="know"?"I know it":state.flash[w.id]==="practice"?"More practice needed":"",{class:"small muted"});
+ const row=node("div",undefined,{class:"row toolbar"});
+ row.append(button("I know it",()=>{state.flash[w.id]="know";save();updateProgress();mark.textContent="I know it"}),button("I need more practice",()=>{
+  state.flash[w.id]="practice";pending(w.id);save();updateProgress();mark.textContent="Added to Words to review";
+ }));
+ box.append(row,mark);main.append(box);pager(main,k,list.length);
+}
+function matchExperience(main){
+ const controls=node("div",undefined,{class:"row toolbar"});
+ ["match","recall"].forEach((id,i)=>controls.append(button(i?"Round 2 – Recall":"Round 1 – Match",()=>{
+  state.experience=id;selectedMatch=null;save();render();
+ },{"aria-pressed":String(state.experience===id)})));
+ main.append(controls);
+ if(state.experience==="recall"){
+  const list=shuffle(DATA.qs[2].filter((_,i)=>i%2===1),"experience-recall");
+  const key="experience-recall";
+  question(main,list[position(key,list.length)]);pager(main,key,list.length);return;
+ }
+ const list=shuffle(DATA.qs[2].filter((_,i)=>i%2===0),"experience-match");
+ main.append(node("p","Выбери ситуацию, затем выражение справа. Нажми на другую ситуацию, чтобы изменить выбор.",{class:"small muted"}));
+ const card=node("section",undefined,{class:"card"});
+ const grid=node("div",undefined,{class:"matchgrid"});
+ const left=node("div",undefined,{class:"matchleft"}),right=node("div",undefined,{class:"matchright"});
+ list.forEach((q,i)=>{
+  const a=entry(q);
+  const b=button("",()=>{selectedMatch=q.id;render()},{"aria-pressed":String(selectedMatch===q.id)});
+  b.append(node("span",(i+1)+". "+q.p));
+  if(a.value)b.append(node("span",a.value,{class:"assigned"}));
+  left.append(b);
+ });
+ shuffle(list,"match-options").forEach(q=>right.append(button(q.a,()=>{
+  if(!selectedMatch)return;
+  const target=list.find(q=>q.id===selectedMatch);
+  const chosen=q.a;
+  // One expression is assigned to one situation.
+  list.filter(q=>q.id!==target.id&&entry(q).value===chosen).forEach(q=>{entry(q).value="";entry(q).status=""});
+  entry(target).value=chosen;entry(target).status="";selectedMatch=null;save();render();
+ },{lang:"en"})));
+ grid.append(left,right);card.append(grid);
+ const result=node("div",undefined,{role:"status"});
+ function report(){
+  result.replaceChildren();
+  list.forEach((q,i)=>{
+   const a=entry(q);if(!a.status)return;
+   const p=node("div",undefined,{class:"feedback"+(a.status==="correct"?"":" retry")});
+   p.append(node("strong",(i+1)+". "+(a.status==="correct"?"Верно":"Целевой вариант: "+q.a)),node("div",q.note,{class:"small"}));result.append(p);
+  });
+ }
+ card.append(node("div","",{class:"toolbar"}),button("Check matches",()=>{
+  const missing=list.some(q=>!entry(q).value);
+  list.filter(q=>entry(q).value).forEach(check);report();
+  if(missing)result.prepend(node("p","Заполни оставшиеся соответствия.",{class:"feedback retry"}));
+ },{class:"primary"}),result);
+ main.append(card);report();
+}
+function gapTask(main){
+ const controls=node("div",undefined,{class:"row toolbar"});
+ ["bank","recall"].forEach((id,i)=>controls.append(button(i?"Level 2 – No hints":"Level 1 – Word bank",()=>{
+  state.level=id;save();render();
+ },{"aria-pressed":String(state.level===id)})));
+ main.append(controls);
+ const groups=[];
+ const list=ordered(5);
+ for(let i=0;i<list.length;i+=5)groups.push(list.slice(i,i+5));
+ const k="gaps-"+state.level,group=groups[position(k,groups.length)];
+ if(state.level==="bank"){
+  const bank=node("aside",undefined,{class:"bank"});
+  bank.append(node("p","Word bank · Change the form if necessary.",{class:"small"}));
+  const row=node("div",undefined,{class:"row"});
+  shuffle([...new Set(group.map(q=>words.get(q.word).en))],"bank-"+position(k,groups.length)).forEach(term=>row.append(node("span",term,{class:"chip",lang:"en"})));
+  bank.append(row);main.append(bank);
+ }
+ group.forEach(q=>question(main,q));
+ pager(main,k,groups.length);
+}
+function conversations(main){
+ const list=shuffle(DATA.dialogs,"dialogs"),k="dialogs",dialog=list[position(k,list.length)];
+ const card=node("section",undefined,{class:"card"});
+ card.append(node("h3",dialog.title,{lang:"en"}));
+ const text=node("div",undefined,{class:"dialogue",lang:"en"});
+ function lines(full=false){
+  const box=node("div",undefined,{class:"dialogue"});
+  dialog.lines.forEach(line=>{
+   const p=node("p",undefined,{class:"dialogline"});
+   line.split(/(\[\d+\])/).forEach(part=>{
+    if(/^\[\d+\]$/.test(part)){
+     const j=Number(part.slice(1,-1)),q=DATA.qs[6].find(q=>q.id===dialog.qids[j]);
+     p.append(node("span",full?q.a:"("+(j+1)+") ___",{class:full?"":"inlinegap"}));
+    }else{
+     const colon=part.indexOf(":");
+     if(colon===1){p.append(node("strong",part.slice(0,2)),document.createTextNode(part.slice(2)))}else p.append(document.createTextNode(part));
+    }
+   });
+   box.append(p);
+  });return box;
+ }
+ text.append(lines());card.append(text);main.append(card);
+ const fields=dialog.qids.map((id,i)=>{
+  const q=DATA.qs[6].find(q=>q.id===id);
+  return question(main,q,{inline:true,label:"Gap "+(i+1)});
+ });
+ const actions=node("div",undefined,{class:"card"});
+ actions.append(button("Check dialogue",()=>fields.forEach(f=>f.verify()),{class:"primary"}));
+ const d=node("details");d.append(node("summary","Show full dialogue"),lines(true));
+ actions.append(d);main.append(actions);pager(main,k,list.length);
+}
+function speaking(main){
+ const list=shuffle(DATA.speaking,"speaking"),k="speaking",s=list[position(k,list.length)];
+ const completed=DATA.speaking.filter(s=>state.speaking[s.id]?.done).length;
+ const card=node("section",undefined,{class:"card"});
+ card.append(node("p",completed+" / "+list.length+" completed",{class:"counter"}),node("p",s.p,{class:"prompt",lang:"en"}));
+ const a=state.speaking[s.id]??={used:{},notes:"",done:false};
+ card.append(node("p","Use these expressions. Отмечай те, которые действительно использовала.",{class:"small muted"}));
+ const checklist=node("div",undefined,{class:"checklist"});
+ const done=button(a.done?"Completed":"Done",()=>{a.done=!a.done;save();render()},{class:"primary","aria-pressed":String(a.done)});
+ s.ids.forEach(id=>{
+  const label=node("label");
+  const c=node("input",undefined,{type:"checkbox"});c.checked=Boolean(a.used[id]);
+  c.addEventListener("change",()=>{
+   a.used[id]=c.checked;
+   if(!c.checked)a.done=false;
+   done.disabled=!s.ids.every(id=>a.used[id]);
+   done.textContent=a.done?"Completed":"Done";done.setAttribute("aria-pressed",String(a.done));
+   save();updateProgress();
+  });
+  label.append(c,node("span",words.get(id).en,{lang:"en"}));checklist.append(label);
+ });
+ const notes=node("textarea",undefined,{"aria-label":"Заметки для устного ответа",placeholder:"Optional notes"});
+ notes.value=a.notes;notes.addEventListener("input",()=>{a.notes=notes.value;save()});
+ done.disabled=!s.ids.every(id=>a.used[id]);
+ card.append(checklist,node("div","",{class:"toolbar"}),notes,node("div","",{class:"toolbar"}),done);
+ main.append(card);pager(main,k,list.length,button("Shuffle",()=>{state.seed++;save();render()}));
+}
+function finalSummary(main){
+ const qs=DATA.qs[9];
+ const marked=qs.filter(q=>isAssessed(q));
+ const correct=qs.filter(q=>entry(q).first===true).length;
+ const now=qs.filter(q=>entry(q).status==="correct").length;
+ const box=node("section",undefined,{class:"card"});
+ box.append(node("h3","Final challenge results"));
+ const grid=node("div",undefined,{class:"statgrid"});
+ [[marked.length+" / "+qs.length,"Проверено","final-marked"],[correct+" / "+qs.length,"С первой попытки","final-first"],[now+" / "+qs.length,"Верно сейчас","final-current"]].forEach(([n,label,id])=>{
+  const p=node("div",undefined,{class:"stat"});p.append(node("strong",n,{id}),node("span",label,{class:"small"}));grid.append(p);
+ });
+ box.append(grid,node("div","",{class:"toolbar"}),button("Words to review",openReview,{class:"primary"}));
+ main.append(box);
+}
+function review(main){
+ if(!reviewSession.length){
+  const ids=Object.keys(state.review).filter(id=>words.has(id));
+  const box=node("section",undefined,{class:"card"});
+  box.append(node("p",ids.length?ids.length+" expressions to practise":"Сейчас нет выражений на повторение."));
+  const list=node("div",undefined,{class:"reviewlist"});
+  ids.forEach(id=>list.append(button(words.get(id).en+" – "+words.get(id).ru,()=>{
+   reviewSession=[id];state.reviewIndex=0;delete state.answers["review-"+id];save();render();
+  })));
+  box.append(list);
+  if(ids.length)box.append(button("Practise all without hints",()=>{
+   reviewSession=shuffle(ids,"review");state.reviewIndex=0;
+   reviewSession.forEach(id=>delete state.answers["review-"+id]);save();render();
+  },{class:"primary"}));
+  main.append(box);
+ }else{
+  const index=Math.min(state.reviewIndex,reviewSession.length-1),w=words.get(reviewSession[index]);
+  main.append(node("p",(index+1)+" / "+reviewSession.length,{class:"counter"}));
+  question(main,{id:"review-"+w.id,word:w.id,p:w.ru,a:w.en,alts:w.alts,note:w.note});
+  const actions=node("div",undefined,{class:"row toolbar"});
+  actions.append(button(index===reviewSession.length-1?"Finish review":"Next expression",()=>{
+   if(index<reviewSession.length-1)state.reviewIndex++;else reviewSession=[];
+   save();render();
+  },{class:"primary"}));
+  actions.append(button("Back to list",()=>{reviewSession=[];render()}));main.append(actions);
+ }
+ main.append(button("Вернуться к заданию",()=>{mode="lesson";render(true)}));
+}
+function repeatTask(){
+ if(!confirm("Начать это задание заново и перемешать порядок? Ответы в этом задании будут удалены."))return;
+ const page=state.page;
+ DATA.qs[page].forEach(q=>{
+  delete state.answers[q.id];delete state.answers[q.id+"-bank"];delete state.answers[q.id+"-recall"];
+ });
+ if(page===0)state.flash={};
+ if(page===8)state.speaking={};
+ state.seed++;state.positions={};flipped=false;selectedMatch=null;save();render();
+}
+function render(focus=false){
+ const main=$("main");main.replaceChildren();
+ $("nav").replaceChildren(...titles.map((title,i)=>button(String(i+1),()=>go(i),{"aria-label":"Task "+(i+1)+" – "+title,...(mode==="lesson"&&state.page===i?{"aria-current":"step"}:{})})));
+ const heading=node("h2",mode==="review"?"Words to review":"Task "+(state.page+1)+" – "+titles[state.page],{tabindex:"-1",lang:"en"});
+ main.append(heading);
+ $("prevTask").disabled=mode==="review"||state.page===0;
+ $("nextTask").disabled=mode==="review"||state.page===9;
+ $("stage").textContent=mode==="review"?"Recall & review":state.page===0?"Study & Recall · Vocabulary flashcards":state.page<6?"Practice & Remember · Meaning, context and recall":state.page<9?"Use It Naturally · Dialogues and speaking":"Final Challenge · Test your vocabulary";
+ if(mode==="review")review(main);
+ else{
+  main.append(node("p",instructions[state.page],{class:"muted"}));
+  if(state.page===0)flashcards(main);
+  else if(state.page===2)matchExperience(main);
+  else if(state.page===5)gapTask(main);
+  else if(state.page===6)conversations(main);
+  else if(state.page===8)speaking(main);
+  else{
+   const list=ordered(state.page),key="task-"+state.page;
+   const index=position(key,list.length);
+   main.append(node("p",(index+1)+" / "+list.length,{class:"counter"}));
+   question(main,list[index]);pager(main,key,list.length);
+   if(state.page===9)finalSummary(main);
+  }
+  main.append(button("Restart & shuffle this task",repeatTask,{class:"small"}));
+ }
+ updateProgress();
+ if(focus){heading.focus({preventScroll:true});window.scrollTo({top:0,behavior:"instant"})}
+}
+function go(i){if(i<0||i>=10)return;state.page=i;mode="lesson";flipped=false;selectedMatch=null;save();render(true)}
+function openReview(){mode="review";reviewSession=[];render(true)}
+$("prevTask").addEventListener("click",()=>go(state.page-1));
+$("nextTask").addEventListener("click",()=>go(state.page+1));
+$("reviewButton").addEventListener("click",openReview);
+$("reset").addEventListener("click",()=>{
+ if(!confirm("Удалить весь сохранённый прогресс и начать заново?"))return;
+ state=fresh();mode="lesson";reviewSession=[];flipped=false;save();render(true);
+});
+render();
+</script></body></html>
