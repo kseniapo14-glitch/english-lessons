@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Words in Action – Alex's Vocabulary Lab</title>
+<style>
+:root{color-scheme:light;--ink:#203b43;--muted:#526d75;--teal:#246c76;--line:#cbdde1;--ice:#e8f3fa;--mint:#e6f3ed;--sand:#fbf0e2;--lav:#eef0fa;--paper:#fffefa;--wrong:#fff0e3}*{box-sizing:border-box}body{margin:0;background:#f4f8f9;color:var(--ink);font:16px/1.65 "DM Sans",Inter,"Segoe UI",system-ui,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;padding:9px 14px;border:1px solid #aac5cb;border-radius:10px;background:white;color:var(--ink)}button:hover{background:#eaf4f5;border-color:var(--teal)}button:disabled{opacity:.42;cursor:default}.primary,button[aria-current],button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #4899a8;outline-offset:3px}[hidden]{display:none!important}.wrap{max-width:1220px;width:calc(100% - 44px);margin:auto}header{border-bottom:1px solid var(--line);background:#fcfefe}header .wrap{padding:16px 0;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{border:0;background:transparent;padding:0;text-align:left;font-weight:750;letter-spacing:-.03em}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:.04em}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.topactions button{font-size:13px;padding:7px 11px}.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:30px;padding:28px 0 42px}.layout.homemode{display:block}.homemode aside{display:none}aside{position:sticky;top:18px;align-self:start}nav{display:grid;gap:5px}nav button{display:flex;gap:10px;text-align:left;align-items:center;border-color:transparent;background:transparent;font-size:13px;padding:10px}.step{font-size:11px;opacity:.7;min-width:16px}.asideheading,.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--muted)}.asideheading{margin-bottom:13px}.progresslabel{font-size:13px;margin:20px 0 6px;color:var(--muted)}progress{accent-color:var(--teal);width:100%;height:8px;display:block;margin:7px 0 14px}h1,h2{font:600 clamp(29px,4vw,43px)/1.13 "Bricolage Grotesque","Segoe UI",sans-serif;letter-spacing:-1px;margin:0 0 14px}h3{font-size:18px;line-height:1.35;margin:0 0 13px}p{margin:0 0 17px}p:last-child{margin-bottom:0}.hero{background:linear-gradient(115deg,#dfedf7,#e3f2eb 72%,#f2eee3);border:1px solid var(--line);border-radius:23px;padding:clamp(25px,4vw,47px);display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}.hero h1{font-size:clamp(49px,7vw,80px);letter-spacing:-2.7px;line-height:1.02}.hero .subtitle{font-size:20px;margin-top:12px}.hero .eyebrow{margin-bottom:20px}.hero .intro{max-width:580px}.heroexamples{background:#ffffffb3;border:1px solid #cfdee3;border-radius:17px;padding:24px}.heroexamples .phrase{font-size:23px;font-weight:650;margin-bottom:3px}.heroexamples .meaning{color:var(--muted);font-size:14px;margin-bottom:19px}.heroexamples .meaning:last-child{margin-bottom:0}.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:22px}.mode{padding:24px;text-align:left;min-height:188px;border:1px solid var(--line);border-radius:17px;display:flex;flex-direction:column;align-items:flex-start;background:white}.mode:nth-child(2){background:#eaf4f1}.mode:nth-child(3){background:#edf1fb}.mode:nth-child(4){background:#fbf1e7}.mode:nth-child(5){background:#eaf2f8}.mode strong{font-size:21px;line-height:1.25;margin-bottom:10px;display:block}.mode span{font-size:14px;color:var(--muted);display:block}.mode small{font-size:12px;margin-top:auto;padding-top:20px;color:var(--teal)}.mode.resume{background:#f2f7ed}.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);margin-bottom:16px}.card.ice{background:var(--ice)}.card.mint{background:var(--mint)}.card.sand{background:var(--sand)}.muted{color:var(--muted)}.small{font-size:13px}.intro{color:var(--muted)}.counter{font-size:12px;letter-spacing:.065em;text-transform:uppercase;color:var(--muted);margin-bottom:17px}.prompt{font-size:clamp(22px,3vw,30px);line-height:1.45;white-space:pre-line;margin-bottom:22px}.flash{width:100%;text-align:left;border:0;border-radius:12px;padding:30px;min-height:250px;background:var(--ice)}.flash:hover{background:#dfedf7}.flash strong{display:block;font:600 clamp(31px,4vw,45px)/1.2 "Bricolage Grotesque","Segoe UI",sans-serif;letter-spacing:-.6px;margin-bottom:20px}.flash span{display:block}.flash .flipnote{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:22px}.choices{display:grid;gap:9px}.choices button{text-align:left;padding:13px 16px;font-size:17px}input[type=text],textarea,select{width:100%;border:1px solid #9db8c1;border-radius:9px;padding:11px 13px;color:var(--ink);background:white;margin-bottom:11px}textarea{min-height:120px;resize:vertical}select{max-width:100%}.toolbar,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:15px 0}.actions{margin-bottom:0}.toolbar select{width:auto;margin:0}.feedback{margin-top:14px;background:var(--mint);border-radius:10px;padding:13px 16px}.feedback.retry{background:var(--wrong)}.feedback strong{display:block;margin-bottom:5px}.feedback p{margin-bottom:7px}.feedback p:last-child{margin:0}.hint{background:var(--lav);padding:12px 15px;border-radius:9px;margin-top:12px}.pager,.taskfoot{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0}.pager button,.taskfoot button{font-size:14px}.starter{background:var(--ice);border-left:3px solid #6aa2b4;padding:12px 16px;border-radius:7px;margin:0 0 15px}.scenebox{padding:22px;border-radius:13px;background:var(--ice);margin-bottom:18px}.sceneline{margin:0 0 12px}.sceneline:last-child{margin:0}.sceneline .gap{color:var(--teal);border-bottom:2px solid #8bb6c3;padding:0 8px;font-weight:650}.bank{background:var(--lav);border-radius:12px;padding:15px;margin:0 0 18px}.bank h3{font-size:12px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:9px}.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{padding:4px 11px;background:#ffffffb3;border:1px solid #d5dbe8;border-radius:20px;font-size:13px}.storytext{font-size:17px;line-height:2}.storytext p{margin:0 0 16px}.storytext input{width:158px;max-width:100%;display:inline-block;padding:5px 8px;margin:3px;line-height:1.5;font-size:15px;vertical-align:baseline;border-radius:6px}.storytext input.correct{background:var(--mint);border-color:#5f9a7e}.storytext input.wrong{background:var(--wrong);border-color:#ba835b}.tablewrap{overflow:auto;margin:18px 0}table{width:100%;border-collapse:collapse;min-width:510px}th,td{text-align:left;border:1px solid var(--line);padding:12px;vertical-align:top}th{background:var(--ice)}td{background:#fcfefd}.formtable input{min-width:110px;margin:0;padding:8px}.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:19px 0}.tabs button{font-size:13px}summary{cursor:pointer;color:var(--teal);font-weight:650}details{margin:16px 0}.example{padding:14px 17px;background:var(--ice);border-radius:10px;margin-top:13px}.pronword{font:600 clamp(37px,5vw,58px)/1.15 "Bricolage Grotesque",system-ui;letter-spacing:-1px;margin-bottom:22px}.ipa{font-size:23px;font-family:Arial,sans-serif;margin-bottom:9px}.pronhint{font-size:15px;color:var(--muted)}.audioStatus{min-height:22px;font-size:13px;color:var(--muted);margin-top:12px}.oralresult{font-size:13px;color:var(--muted);margin-top:12px}.statgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:23px 0}.stat{padding:19px;border-radius:13px;background:var(--ice)}.stat:nth-child(2){background:var(--mint)}.stat:nth-child(3){background:var(--sand)}.stat strong{font-size:31px;display:block;letter-spacing:-1px}.stat span{font-size:13px;color:var(--muted)}.reviewlist{display:grid;gap:9px}.reviewlist button{text-align:left}.reviewlist small{display:block;color:var(--muted);margin-top:3px}.storage{padding:14px;border-radius:10px;background:var(--sand);margin:18px auto}.footer{border-top:1px solid var(--line);padding:17px 0 25px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.footer button{padding:0;border:0;background:transparent;font-size:12px}.bigphrase{font:600 clamp(28px,4vw,43px)/1.25 "Bricolage Grotesque",system-ui;margin:18px 0}.timerhint{font-size:13px;color:var(--muted)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:900px){.layout{grid-template-columns:1fr;gap:20px}aside{position:static}.asideheading{display:none}nav{display:flex;flex-wrap:wrap;gap:5px}nav button{padding:7px 9px;font-size:12px;gap:5px}.progresslabel{margin-top:13px}.hero{grid-template-columns:1fr 1fr;gap:20px}.modes{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.wrap{width:calc(100% - 26px)}header .wrap{padding:13px 0}.brand{font-size:14px}.brand small{font-size:10px}.topactions button{font-size:12px;padding:6px 9px}.hero{grid-template-columns:1fr;padding:25px}.hero h1{font-size:52px;letter-spacing:-1.6px}.heroexamples{padding:20px}.heroexamples .phrase{font-size:21px}.modes{grid-template-columns:1fr}.mode{min-height:155px;padding:21px}.layout{padding-top:21px}.statgrid{grid-template-columns:1fr}.stat{display:flex;align-items:center;gap:17px;padding:15px 18px}.stat strong{font-size:27px}.card{padding:18px}.flash{padding:23px}.tablewrap{margin-right:-3px}.storytext input{max-width:calc(100% - 10px)}.prompt{font-size:23px}}
+</style></head>
+<body>
+<header><div class="wrap"><button id="home" class="brand">Words in Action<small>ALEX'S VOCABULARY LAB</small></button><div class="row topactions"><button id="reviewTop">Review mistakes</button><button id="statsTop">My progress</button></div></div></header>
+<div id="layout" class="wrap layout homemode"><aside><p class="asideheading">Full vocabulary review</p><nav id="nav" aria-label="Разделы тренажёра"></nav><div id="progressLabel" class="progresslabel"></div><progress id="progress" max="10" value="0" aria-label="Выполненные блоки"></progress></aside><main id="main"></main></div>
+<p class="wrap storage" id="storage" hidden role="status">Браузер не разрешает сохранить прогресс. Оставь страницу открытой до конца занятия.</p>
+<footer class="wrap footer"><span>Words in Action · Alex's Vocabulary Lab · КсенПо English</span><button id="reset">Reset progress</button></footer>
+<script>
+"use strict";
+const DATA={"flash":[{"id":"write","en":"write","ru":"писать","cat":"Actions","ex":"I've been writing a report all morning.","note":""},{"id":"choose","en":"choose","ru":"выбирать","cat":"Actions","ex":"We've already chosen a hotel.","note":""},{"id":"find","en":"find","ru":"находить","cat":"Actions","ex":"I found my pen yesterday.","note":"Find – found – found. Found в этой форме означает «нашёл»."},{"id":"found","en":"found","ru":"основывать","cat":"Actions","ex":"He founded a company in 2020.","note":"Found – founded – founded. Самостоятельный глагол «основывать»."},{"id":"hurt","en":"hurt","ru":"болеть; причинять боль","cat":"Actions","ex":"My leg has been hurting all day.","note":""},{"id":"speak","en":"speak","ru":"говорить","cat":"Actions","ex":"We've been speaking English for an hour.","note":""},{"id":"eat","en":"eat","ru":"есть","cat":"Actions","ex":"I ate eggs for breakfast yesterday.","note":""},{"id":"go","en":"go","ru":"идти, ехать","cat":"Actions","ex":"They've just gone on vacation.","note":""},{"id":"wait","en":"wait for","ru":"ждать кого-либо или что-либо","cat":"Actions","ex":"I've been waiting for a taxi for twenty minutes.","note":""},{"id":"argue","en":"argue","ru":"спорить","cat":"Actions","ex":"They were arguing when I came in.","note":""},{"id":"consider","en":"consider","ru":"обдумывать; рассматривать","cat":"Actions","ex":"He's been considering different ideas.","note":""},{"id":"recognize","en":"recognize","ru":"узнавать","cat":"Actions","ex":"I didn't recognize him at first.","note":""},{"id":"borrow","en":"borrow","ru":"брать на время, одалживать у кого-то","cat":"Actions","ex":"Can I borrow your pen?","note":""},{"id":"lend","en":"lend","ru":"давать на время, одалживать кому-то","cat":"Actions","ex":"Can you lend me your pen?","note":""},{"id":"bribe","en":"bribe","ru":"давать взятку","cat":"Actions","ex":"He tried to bribe a police officer.","note":""},{"id":"ring","en":"ring","ru":"звонить, издавать звон","cat":"Actions","ex":"Your phone is ringing.","note":""},{"id":"chef","en":"chef","ru":"шеф-повар","cat":"People","ex":"The chef has been working here for years.","note":""},{"id":"chief","en":"chief","ru":"начальник, руководитель","cat":"People","ex":"The police chief is speaking now.","note":""},{"id":"guests","en":"guests","ru":"гости","cat":"People","ex":"We had three guests yesterday.","note":""},{"id":"officer","en":"a police officer","ru":"полицейский","cat":"People","ex":"A police officer was standing outside.","note":""},{"id":"unemployed","en":"an unemployed person","ru":"безработный человек","cat":"People","ex":"He's been unemployed for six months.","note":"Unemployed – прилагательное. Для одного человека добавляем person."},{"id":"fortune","en":"a fortune teller","ru":"гадалка, предсказатель","cat":"People","ex":"Ben visited a fortune teller last week.","note":""},{"id":"report","en":"a report","ru":"отчёт","cat":"Things & places","ex":"I've written three reports today.","note":""},{"id":"pen","en":"a pen","ru":"ручка","cat":"Things & places","ex":"I borrowed his pen yesterday.","note":""},{"id":"oysters","en":"oysters","ru":"устрицы","cat":"Things & places","ex":"I've never tried oysters.","note":""},{"id":"chocolate","en":"chocolate","ru":"шоколад","cat":"Things & places","ex":"He sells chocolate-covered insects.","note":""},{"id":"insects","en":"insects","ru":"насекомые","cat":"Things & places","ex":"I'm afraid of insects.","note":""},{"id":"spiders","en":"spiders","ru":"пауки","cat":"Things & places","ex":"She's scared of spiders.","note":""},{"id":"house","en":"a house","ru":"дом, здание","cat":"Things & places","ex":"They've bought a new house.","note":""},{"id":"home","en":"home","ru":"дом; домой, дома","cat":"Things & places","ex":"I went home after work.","note":"Home может обозначать и физическое жилище. В go home слово home используется без to."},{"id":"sign","en":"a sign","ru":"вывеска, знак","cat":"Things & places","ex":"He's put a sign on the door.","note":""},{"id":"art","en":"art","ru":"искусство","cat":"Things & places","ex":"She's interested in art.","note":""},{"id":"scared","en":"be scared of","ru":"бояться","cat":"States with BE","ex":"I've been scared of dogs since childhood.","note":"Вспоминай выражение целиком вместе с be. Форма be меняется по контексту."},{"id":"afraid","en":"be afraid of","ru":"бояться","cat":"States with BE","ex":"I'm afraid of insects.","note":"Вспоминай выражение целиком вместе с be. Форма be меняется по контексту."},{"id":"interested","en":"be interested in","ru":"интересоваться","cat":"States with BE","ex":"She's always been interested in art.","note":"Вспоминай выражение целиком вместе с be. Форма be меняется по контексту."},{"id":"late","en":"be late","ru":"опаздывать","cat":"States with BE","ex":"I was late yesterday.","note":"Вспоминай выражение целиком вместе с be. Форма be меняется по контексту."},{"id":"hurry","en":"be in a hurry","ru":"спешить","cat":"States with BE","ex":"I was in a hurry when you called.","note":"Вспоминай выражение целиком вместе с be. Форма be меняется по контексту."},{"id":"thirsty","en":"be thirsty","ru":"хотеть пить","cat":"States with BE","ex":"I'm really thirsty.","note":"Вспоминай выражение целиком вместе с be. Форма be меняется по контексту."},{"id":"cold","en":"be cold","ru":"мёрзнуть; испытывать холод","cat":"States with BE","ex":"Are you cold?","note":"Вспоминай выражение целиком вместе с be. Форма be меняется по контексту."},{"id":"tired","en":"be tired","ru":"быть уставшим","cat":"States with BE","ex":"No wonder you're tired!","note":"Вспоминай выражение целиком вместе с be. Форма be меняется по контексту."},{"id":"married","en":"be married","ru":"быть женатым / замужем","cat":"States with BE","ex":"He's been married for ten years.","note":"Вспоминай выражение целиком вместе с be. Форма be меняется по контексту."},{"id":"well","en":"be well","ru":"хорошо себя чувствовать","cat":"States with BE","ex":"I'm not well today.","note":"Вспоминай выражение целиком вместе с be. Форма be меняется по контексту."},{"id":"asleep","en":"be asleep","ru":"спать; находиться в состоянии сна","cat":"States with BE","ex":"The children were asleep when I came home.","note":"Вспоминай выражение целиком вместе с be. Форма be меняется по контексту."},{"id":"closed","en":"be closed","ru":"быть закрытым","cat":"States with BE","ex":"The store has been closed since Monday.","note":"Вспоминай выражение целиком вместе с be. Форма be меняется по контексту."},{"id":"exhausted","en":"be exhausted","ru":"быть вымотанным","cat":"States with BE","ex":"I'm exhausted because I've been working all day.","note":"Вспоминай выражение целиком вместе с be. Форма be меняется по контексту."},{"id":"wonder","en":"No wonder!","ru":"Неудивительно!","cat":"Useful phrases","ex":"No wonder you're tired!","note":""},{"id":"sincewhen","en":"Since when?","ru":"С каких пор?","cat":"Useful phrases","ex":"Since when do you like oysters?","note":""},{"id":"ages","en":"for ages","ru":"целую вечность; очень давно","cat":"Useful phrases","ex":"I haven't seen you for ages!","note":""},{"id":"best","en":"You're the best!","ru":"Ты лучший! / Ты лучшая!","cat":"Useful phrases","ex":"You've finished my report? You're the best!","note":""},{"id":"welcome","en":"Welcome!","ru":"Добро пожаловать!","cat":"Useful phrases","ex":"Welcome to our hotel!","note":""},{"id":"much","en":"How much are…?","ru":"Сколько стоят…?","cat":"Useful phrases","ex":"How much are these shoes?","note":""},{"id":"old","en":"How old are…?","ru":"Сколько лет…?","cat":"Useful phrases","ex":"How old are your children?","note":""},{"id":"time","en":"What time is it?","ru":"Который час?","cat":"Useful phrases","ex":"What time is it? It's twelve.","note":""},{"id":"mean","en":"What does … mean?","ru":"Что означает…?","cat":"Useful phrases","ex":"What does this word mean?","note":""},{"id":"there","en":"There she is!","ru":"Вот она! / Вон она!","cat":"Useful phrases","ex":"Look! There she is!","note":""},{"id":"vacation","en":"go on vacation","ru":"ехать в отпуск","cat":"Useful phrases","ex":"They've just gone on vacation.","note":""},{"id":"whole","en":"the whole","ru":"весь, целый","cat":"Useful phrases","ex":"I spent the whole day at work.","note":""},{"id":"breakfast","en":"for breakfast","ru":"на завтрак","cat":"Useful phrases","ex":"I ate eggs for breakfast.","note":""},{"id":"come","en":"come from","ru":"быть родом из","cat":"Useful phrases","ex":"Where does Sasha come from?","note":""},{"id":"read","en":"read","ru":"читать","cat":"Actions","ex":"I usually read in the evenings.","note":"read /riːd/ – read /rɛd/ – read /rɛd/."},{"id":"cost","en":"cost","ru":"стоить","cat":"Actions","ex":"The hotel costs a lot.","note":"Cost – cost – cost."}],"matching":[{"id":"m0","p":"be interested","a":"in art","opts":null,"word":"interested","n":"Запомни сочетание целиком: be interested in art","alts":[],"kind":"match","section":"matching","ex":"She's always been interested in art."},{"id":"m1","p":"be afraid","a":"of spiders","opts":null,"word":"afraid","n":"Запомни сочетание целиком: be afraid of spiders","alts":[],"kind":"match","section":"matching","ex":"He's afraid of spiders."},{"id":"m2","p":"wait","a":"for a taxi","opts":null,"word":"wait","n":"Запомни сочетание целиком: wait for a taxi","alts":[],"kind":"match","section":"matching","ex":"I've been waiting for a taxi for twenty minutes."},{"id":"m3","p":"go on","a":"vacation","opts":null,"word":"vacation","n":"Запомни сочетание целиком: go on vacation","alts":[],"kind":"match","section":"matching","ex":"They've just gone on vacation."},{"id":"m4","p":"eat eggs for","a":"breakfast","opts":null,"word":"breakfast","n":"Запомни сочетание целиком: eat eggs for breakfast","alts":[],"kind":"match","section":"matching","ex":"I ate eggs for breakfast yesterday."},{"id":"m5","p":"the whole","a":"world","opts":null,"word":"whole","n":"Запомни сочетание целиком: the whole world","alts":[],"kind":"match","section":"matching","ex":"The whole world has changed."},{"id":"m6","p":"write","a":"a report","opts":null,"word":"write","n":"Запомни сочетание целиком: write a report","alts":[],"kind":"match","section":"matching","ex":"I've been writing a report all morning."},{"id":"m7","p":"borrow","a":"your pen","opts":null,"word":"borrow","n":"Запомни сочетание целиком: borrow your pen","alts":[],"kind":"match","section":"matching","ex":"Can I borrow your pen?"},{"id":"m8","p":"be in","a":"a hurry","opts":null,"word":"hurry","n":"Запомни сочетание целиком: be in a hurry","alts":[],"kind":"match","section":"matching","ex":"I was in a hurry when you called."},{"id":"m9","p":"bribe","a":"a police officer","opts":null,"word":"bribe","n":"Запомни сочетание целиком: bribe a police officer","alts":[],"kind":"match","section":"matching","ex":"He tried to bribe a police officer."}],"choice":[{"id":"c0","p":"He's been working in a restaurant for ten years. He's a ___.","a":"chef","opts":["chef","chief"],"word":"chef","n":"Chef – повар. Chief – начальник, руководитель.","alts":[],"kind":"choice","section":"choice"},{"id":"c1","p":"Can I ___ your pen? I'll give it back.","a":"borrow","opts":["borrow","lend"],"word":"borrow","n":"Borrow – взять у кого-то на время. Lend – дать кому-то на время.","alts":[],"kind":"choice","section":"choice"},{"id":"c2","p":"I ___ my keys under the sofa yesterday.","a":"found","opts":["found","founded"],"word":"find","n":"Find – found – found: находить.","alts":[],"kind":"choice","section":"choice"},{"id":"c3","p":"He ___ a company in 2020.","a":"founded","opts":["found","founded"],"word":"found","n":"Found – founded – founded: основывать.","alts":[],"kind":"choice","section":"choice"},{"id":"c4","p":"I spent the ___ day at work.","a":"whole","opts":["whole","all"],"word":"whole","n":"The whole day – весь день. Другой вариант: all day, без the.","alts":[],"kind":"choice","section":"choice"},{"id":"c5","p":"I was tired, so I went ___.","a":"home","opts":["home","house"],"word":"home","n":"Go home – идти домой. Чтобы использовать house, нужна другая конструкция, например go to my house.","alts":[],"kind":"choice","section":"choice"},{"id":"c6","p":"We had three ___ at our apartment yesterday.","a":"guests","opts":["guests","guesses"],"word":"guests","n":"Guests – гости. Guesses – догадки.","alts":[],"kind":"choice","section":"choice"},{"id":"c7","p":"He's put a ___ on his office door.","a":"sign","opts":["sign","sing"],"word":"sign","n":"A sign – вывеска, знак. Sing – петь.","alts":[],"kind":"choice","section":"choice"},{"id":"c8","p":"I'm ___ of insects.","a":"scared","opts":["scared","scary"],"word":"scared","n":"Scared – испытывающий страх. Scary – вызывающий страх.","alts":[],"kind":"choice","section":"choice"},{"id":"c9","p":"He's been ___ different business ideas.","a":"considering","opts":["considering","recognizing"],"word":"consider","n":"Consider – обдумывать, рассматривать. Recognize – узнавать.","alts":[],"kind":"choice","section":"choice"}],"gaps":[{"id":"g0","p":"They've been ___ all morning.","a":"arguing","opts":null,"word":"argue","n":"После been нужна форма arguing.","alts":[],"kind":"input","section":"gaps","hint":"спорить"},{"id":"g1","p":"I've been writing a ___ since Friday.","a":"report","opts":null,"word":"report","n":"Write a report – писать отчёт.","alts":[],"kind":"input","section":"gaps","hint":"отчёт"},{"id":"g2","p":"My head has been ___ all morning.","a":"hurting","opts":null,"word":"hurt","n":"Hurt – hurt – hurt; форма -ing – hurting.","alts":[],"kind":"input","section":"gaps","hint":"болеть"},{"id":"g3","p":"We've finally ___ a hotel.","a":"chosen","opts":null,"word":"choose","n":"Choose – chose – chosen. Форма have chosen уже задаёт время.","alts":[],"kind":"input","section":"gaps","hint":"выбрать"},{"id":"g4","p":"He's been ___ different business ideas.","a":"considering","opts":null,"word":"consider","n":"Consider → considering.","alts":[],"kind":"input","section":"gaps","hint":"обдумывать"},{"id":"g5","p":"Ben has been ___ for six months.","a":"unemployed","opts":null,"word":"unemployed","n":"Be unemployed – быть безработным.","alts":[],"kind":"input","section":"gaps","hint":"безработный"},{"id":"g6","p":"I spent the ___ day at work.","a":"whole","opts":null,"word":"whole","n":"The whole day – весь день.","alts":[],"kind":"input","section":"gaps","hint":"весь, целый"},{"id":"g7","p":"When I came home, we had three ___.","a":"guests","opts":null,"word":"guests","n":"Guest → guests.","alts":[],"kind":"input","section":"gaps","hint":"гости"},{"id":"g8","p":"Can I ___ some money from you?","a":"borrow","opts":null,"word":"borrow","n":"Borrow something from somebody.","alts":[],"kind":"input","section":"gaps","hint":"взять на время"},{"id":"g9","p":"I didn't ___ him at first.","a":"recognize","opts":null,"word":"recognize","n":"После didn't начальная форма уже задана.","alts":[],"kind":"input","section":"gaps","hint":"узнать"},{"id":"g10","p":"He tried to ___ a police officer.","a":"bribe","opts":null,"word":"bribe","n":"Bribe somebody – дать кому-то взятку.","alts":[],"kind":"input","section":"gaps","hint":"дать взятку"},{"id":"g11","p":"He's already put a ___ on the door.","a":"sign","opts":null,"word":"sign","n":"Put a sign on the door.","alts":[],"kind":"input","section":"gaps","hint":"вывеска"}],"be":[{"id":"b0","p":"I afraid of insects.","a":"I'm afraid of insects.","opts":null,"word":"afraid","n":"В этом выражении нужен be. Выбери am/is/are или was/were по контексту.","alts":[],"kind":"input","section":"be"},{"id":"b1","p":"She interests in art.","a":"She's interested in art.","opts":null,"word":"interested","n":"В этом выражении нужен be. Выбери am/is/are или was/were по контексту.","alts":["She is interested in art."],"kind":"input","section":"be"},{"id":"b2","p":"I late yesterday.","a":"I was late yesterday.","opts":null,"word":"late","n":"В этом выражении нужен be. Выбери am/is/are или was/were по контексту.","alts":[],"kind":"input","section":"be"},{"id":"b3","p":"Sorry, I in a hurry.","a":"Sorry, I'm in a hurry.","opts":null,"word":"hurry","n":"В этом выражении нужен be. Выбери am/is/are или was/were по контексту.","alts":[],"kind":"input","section":"be"},{"id":"b4","p":"He married for ten years.","a":"He's been married for ten years.","opts":null,"word":"married","n":"Состояние началось в прошлом и продолжается сейчас: have/has been + описание состояния.","alts":["He has been married for ten years."],"kind":"input","section":"be"},{"id":"b5","p":"I not well today.","a":"I'm not well today.","opts":null,"word":"well","n":"В этом выражении нужен be. Выбери am/is/are или was/were по контексту.","alts":[],"kind":"input","section":"be"},{"id":"b6","p":"The children asleep when I came home.","a":"The children were asleep when I came home.","opts":null,"word":"asleep","n":"В этом выражении нужен be. Выбери am/is/are или was/were по контексту.","alts":[],"kind":"input","section":"be"},{"id":"b7","p":"I thirsty.","a":"I'm thirsty.","opts":null,"word":"thirsty","n":"В этом выражении нужен be. Выбери am/is/are или was/were по контексту.","alts":[],"kind":"input","section":"be"},{"id":"b8","p":"The store closed since Monday.","a":"The store has been closed since Monday.","opts":null,"word":"closed","n":"Состояние началось в прошлом и продолжается сейчас: have/has been + описание состояния.","alts":["The store's been closed since Monday."],"kind":"input","section":"be"},{"id":"b9","p":"You cold?","a":"Are you cold?","opts":null,"word":"cold","n":"В этом выражении нужен be. Выбери am/is/are или was/were по контексту.","alts":[],"kind":"input","section":"be"},{"id":"b10","p":"I exhausted because I've been working all day.","a":"I'm exhausted because I've been working all day.","opts":null,"word":"exhausted","n":"В этом выражении нужен be. Выбери am/is/are или was/were по контексту.","alts":[],"kind":"input","section":"be"},{"id":"b11","p":"I scared of dogs since childhood.","a":"I've been scared of dogs since childhood.","opts":null,"word":"scared","n":"Состояние началось в прошлом и продолжается сейчас: have/has been + описание состояния.","alts":[],"kind":"input","section":"be"}],"scenes":[{"id":"s0","p":"A: I've been working for twelve hours. I haven't even had lunch.\nB: ___ you're tired!","a":"No wonder","opts":null,"word":"wonder","n":"No wonder! – неудивительно!","alts":[],"kind":"input","section":"scenes","title":"A long day"},{"id":"s1","p":"A: I've been eating oysters every weekend.\nB: Really? ___ do you like oysters?","a":"Since when","opts":null,"word":"sincewhen","n":"Since when? – с каких пор?","alts":[],"kind":"input","section":"scenes","title":"A surprise"},{"id":"s2","p":"A: Alex! Is that you?\nB: Hey! I haven't seen you ___!","a":"for ages","opts":null,"word":"ages","n":"For ages / in ages – целую вечность, очень давно.","alts":["in ages"],"kind":"input","section":"scenes","title":"An old friend"},{"id":"s3","p":"A: Hey! Your phone ___.\nB: Oh, thanks!","a":"is ringing","opts":null,"word":"ring","n":"Is ringing – звонит прямо сейчас.","alts":["'s ringing"],"kind":"input","section":"scenes","title":"A phone call"},{"id":"s4","p":"A: I've booked a room. My name is Alex.\nB: Of course. ___!","a":"Welcome","opts":null,"word":"welcome","n":"Welcome! – добро пожаловать!","alts":["Welcome to our hotel"],"kind":"input","section":"scenes","title":"At a hotel"},{"id":"s5","p":"A: I've finished your report for you.\nB: ___!","a":"You're the best","opts":null,"word":"best","n":"You're the best! – ты лучший / лучшая!","alts":["You are the best","Thank you so much","Thanks so much","Thank you"],"kind":"input","section":"scenes","title":"A helpful colleague"},{"id":"s6","p":"A: ___ these shoes?\nB: They're $150.","a":"How much are","opts":null,"word":"much","n":"How much are + множественное число.","alts":[],"kind":"input","section":"scenes","title":"At a store"},{"id":"s7","p":"A: ___ your children?\nB: They're five and seven.","a":"How old are","opts":null,"word":"old","n":"How old are your children? – сколько лет твоим детям?","alts":[],"kind":"input","section":"scenes","title":"Talking about family"},{"id":"s8","p":"A: ___?\nB: It's 12 p.m.","a":"What time is it","opts":null,"word":"time","n":"What time is it? / What's the time? – который час?","alts":["What's the time","What is the time"],"kind":"input","section":"scenes","title":"Asking the time"},{"id":"s9","p":"A: Where does Sasha ___?\nB: He's from Russia.","a":"come from","opts":null,"word":"come","n":"Where does … come from? – откуда человек родом?","alts":[],"kind":"input","section":"scenes","title":"Talking about Sasha"},{"id":"s10","p":"A: ___ this word mean?\nB: It means «выбирать».","a":"What does","opts":null,"word":"mean","n":"What does this word mean? – что означает это слово?","alts":[],"kind":"input","section":"scenes","title":"English lesson"},{"id":"s11","p":"A: Would you like some water?\nB: Yes, please. I'm really ___.","a":"thirsty","opts":null,"word":"thirsty","n":"Be thirsty – хотеть пить.","alts":[],"kind":"input","section":"scenes","title":"At a café"},{"id":"s12","p":"A: How old are you?\nB: ___.","a":"I'm thirty years old","opts":null,"word":"old","n":"Назови любой возраст. Форма: I'm + возраст (+ years old). Пример не сообщает возраст Алекса.","alts":[],"kind":"age","section":"scenes","title":"Meeting someone"},{"id":"s13","p":"A: Where's Kate?\nB: Look! ___!","a":"There she is","opts":null,"word":"there","n":"There she is! – вон она! Here she is! – вот она, здесь.","alts":["Here she is"],"kind":"input","section":"scenes","title":"Looking for a friend"}],"stories":[{"title":"The worst Monday ever","bank":["report","exhausted","arguing","guests","whole","hurting"],"text":"Yesterday was terrible. I spent the [0] day at work.\nI've been writing a [1] since Friday, and I haven't finished it yet.\nMy colleagues were [2] while I was trying to concentrate.\nWhen I came home, we had three [3].\nNow I'm absolutely [4], and my head has been [5] all morning.","answers":[{"id":"story0-0","p":"Пропуск 1","a":"whole","word":"whole","n":"Целевое слово в контексте: whole. Грамматическая форма в предложении уже задана.","alts":[],"kind":"input","section":"stories"},{"id":"story0-1","p":"Пропуск 2","a":"report","word":"report","n":"Целевое слово в контексте: report. Грамматическая форма в предложении уже задана.","alts":[],"kind":"input","section":"stories"},{"id":"story0-2","p":"Пропуск 3","a":"arguing","word":"argue","n":"Целевое слово в контексте: arguing. Грамматическая форма в предложении уже задана.","alts":[],"kind":"input","section":"stories"},{"id":"story0-3","p":"Пропуск 4","a":"guests","word":"guests","n":"Целевое слово в контексте: guests. Грамматическая форма в предложении уже задана.","alts":[],"kind":"input","section":"stories"},{"id":"story0-4","p":"Пропуск 5","a":"exhausted","word":"exhausted","n":"Целевое слово в контексте: exhausted. Грамматическая форма в предложении уже задана.","alts":[],"kind":"input","section":"stories"},{"id":"story0-5","p":"Пропуск 6","a":"hurting","word":"hurt","n":"Целевое слово в контексте: hurting. Грамматическая форма в предложении уже задана.","alts":[],"kind":"input","section":"stories"}],"questions":[["What has the speaker been writing?","He's / She's been writing a report."],["What were the colleagues doing?","They were arguing."],["Why is the speaker exhausted?","The speaker spent the whole day at work and is still working on the report."]]},{"title":"The expensive vacation","bank":["chosen","oysters","chef","borrow","costs","home"],"text":"We've finally [0] a hotel for our vacation.\nIt looks amazing, but it [1] a lot.\nYesterday, I asked my brother if I could [2] some money.\nThe hotel has a famous [3] who has been working there for years.\nHe cooks fresh [4] every evening.\nI hope we won't want to go [5] after two days!","answers":[{"id":"story1-0","p":"Пропуск 1","a":"chosen","word":"choose","n":"Целевое слово в контексте: chosen. Грамматическая форма в предложении уже задана.","alts":[],"kind":"input","section":"stories"},{"id":"story1-1","p":"Пропуск 2","a":"costs","word":"cost","n":"Целевое слово в контексте: costs. Грамматическая форма в предложении уже задана.","alts":[],"kind":"input","section":"stories"},{"id":"story1-2","p":"Пропуск 3","a":"borrow","word":"borrow","n":"Целевое слово в контексте: borrow. Грамматическая форма в предложении уже задана.","alts":[],"kind":"input","section":"stories"},{"id":"story1-3","p":"Пропуск 4","a":"chef","word":"chef","n":"Целевое слово в контексте: chef. Грамматическая форма в предложении уже задана.","alts":[],"kind":"input","section":"stories"},{"id":"story1-4","p":"Пропуск 5","a":"oysters","word":"oysters","n":"Целевое слово в контексте: oysters. Грамматическая форма в предложении уже задана.","alts":[],"kind":"input","section":"stories"},{"id":"story1-5","p":"Пропуск 6","a":"home","word":"home","n":"Целевое слово в контексте: home. Грамматическая форма в предложении уже задана.","alts":[],"kind":"input","section":"stories"}],"questions":[["What have they finally chosen?","They've finally chosen a hotel."],["Why did the speaker ask to borrow money?","The hotel costs a lot."],["Who cooks fresh oysters?","The hotel's chef cooks fresh oysters."]]},{"title":"A strange business idea","bank":["fortune teller","unemployed","considering","founded","sign","insects"],"text":"Ben has been [0] for six months.\nLast week, he went to a [1].\nShe told him that he would start a successful business.\nHe's been [2] different business ideas since then.\nYesterday, he [3] a company that sells chocolate-covered [4].\nHe's already put a [5] on his office door: Chocolate Bugs Inc.","answers":[{"id":"story2-0","p":"Пропуск 1","a":"unemployed","word":"unemployed","n":"Целевое слово в контексте: unemployed. Грамматическая форма в предложении уже задана.","alts":[],"kind":"input","section":"stories"},{"id":"story2-1","p":"Пропуск 2","a":"fortune teller","word":"fortune","n":"Целевое слово в контексте: fortune teller. Грамматическая форма в предложении уже задана.","alts":[],"kind":"input","section":"stories"},{"id":"story2-2","p":"Пропуск 3","a":"considering","word":"consider","n":"Целевое слово в контексте: considering. Грамматическая форма в предложении уже задана.","alts":[],"kind":"input","section":"stories"},{"id":"story2-3","p":"Пропуск 4","a":"founded","word":"found","n":"Found – founded – founded: основывать. Здесь founded.","alts":[],"kind":"input","section":"stories"},{"id":"story2-4","p":"Пропуск 5","a":"insects","word":"insects","n":"Целевое слово в контексте: insects. Грамматическая форма в предложении уже задана.","alts":[],"kind":"input","section":"stories"},{"id":"story2-5","p":"Пропуск 6","a":"sign","word":"sign","n":"Целевое слово в контексте: sign. Грамматическая форма в предложении уже задана.","alts":[],"kind":"input","section":"stories"}],"questions":[["How long has Ben been unemployed?","He's been unemployed for six months."],["Who did he visit last week?","He visited a fortune teller."],["What kind of company has he founded?","He's founded a company that sells chocolate-covered insects."]]}],"translations":[{"id":"t0","p":"Я пишу отчёт уже два часа.","a":"I've been writing a report for two hours.","opts":null,"word":"write","n":"Вспомни целевую лексику. Опора: I've been …","alts":["I've been writing the report for two hours."],"kind":"translation","section":"translations","starter":"I've been …"},{"id":"t1","p":"Они спорили, когда я вошёл.","a":"They were arguing when I came in.","opts":null,"word":"argue","n":"Вспомни целевую лексику. Опора: They were …","alts":["They were arguing when I entered."],"kind":"translation","section":"translations","starter":"They were …"},{"id":"t2","p":"Я уже выбрал отель.","a":"I've already chosen a hotel.","opts":null,"word":"choose","n":"Вспомни целевую лексику. Опора: I've already …","alts":["I've already chosen the hotel.","I have chosen a hotel already."],"kind":"translation","section":"translations","starter":"I've already …"},{"id":"t3","p":"У меня весь день болит нога.","a":"My leg has been hurting all day.","opts":null,"word":"hurt","n":"Вспомни целевую лексику. Опора: My leg has been …","alts":[],"kind":"translation","section":"translations","starter":"My leg has been …"},{"id":"t4","p":"Я нашёл это вчера.","a":"I found it yesterday.","opts":null,"word":"find","n":"Вспомни целевую лексику. Опора: I …","alts":[],"kind":"translation","section":"translations","starter":"I …"},{"id":"t5","p":"Он основал компанию в 2020 году.","a":"He founded a company in 2020.","opts":null,"word":"found","n":"Вспомни целевую лексику. Опора: He …","alts":["He founded the company in 2020."],"kind":"translation","section":"translations","starter":"He …"},{"id":"t6","p":"Я не видел тебя целую вечность.","a":"I haven't seen you for ages.","opts":null,"word":"ages","n":"Вспомни целевую лексику. Опора: I haven't …","alts":["I haven't seen you in ages."],"kind":"translation","section":"translations","starter":"I haven't …"},{"id":"t7","p":"Я жду тебя с девяти утра.","a":"I've been waiting for you since nine this morning.","opts":null,"word":"wait","n":"Вспомни целевую лексику. Опора: I've been …","alts":["I've been waiting for you since 9 this morning.","I've been waiting for you since 9 a.m.","I've been waiting for you since nine a.m."],"kind":"translation","section":"translations","starter":"I've been …"},{"id":"t8","p":"Вчера я взял у него ручку.","a":"I borrowed a pen from him yesterday.","opts":null,"word":"borrow","n":"Вспомни целевую лексику. Опора: I …","alts":["I borrowed his pen yesterday.","I borrowed the pen from him yesterday."],"kind":"translation","section":"translations","starter":"I …"},{"id":"t9","p":"Я не узнал его.","a":"I didn't recognize him.","opts":null,"word":"recognize","n":"Вспомни целевую лексику. Опора: I didn't …","alts":[],"kind":"translation","section":"translations","starter":"I didn't …"},{"id":"t10","p":"Я никогда не пробовал устрицы.","a":"I've never tried oysters.","opts":null,"word":"oysters","n":"Вспомни целевую лексику. Опора: I've never …","alts":["I've never eaten oysters."],"kind":"translation","section":"translations","starter":"I've never …"},{"id":"t11","p":"Он попытался дать взятку полицейскому.","a":"He tried to bribe a police officer.","opts":null,"word":"bribe","n":"Вспомни целевую лексику. Опора: He tried to …","alts":["He tried to bribe the police officer.","He tried to bribe a policeman."],"kind":"translation","section":"translations","starter":"He tried to …"},{"id":"t12","p":"Мы говорим по-английски уже час.","a":"We've been speaking English for an hour.","opts":null,"word":"speak","n":"Вспомни целевую лексику. Опора: We've been …","alts":["We've been speaking in English for an hour."],"kind":"translation","section":"translations","starter":"We've been …"},{"id":"t13","p":"Вчера я ел яйца на завтрак.","a":"Yesterday, I ate eggs for breakfast.","opts":null,"word":"eat","n":"Вспомни целевую лексику. Опора: Yesterday, I …","alts":["I ate eggs for breakfast yesterday.","Yesterday, I had eggs for breakfast.","I had eggs for breakfast yesterday."],"kind":"translation","section":"translations","starter":"Yesterday, I …"},{"id":"t14","p":"Они только что уехали в отпуск.","a":"They've just gone on vacation.","opts":null,"word":"vacation","n":"Вспомни целевую лексику. Опора: They've just …","alts":["They've just gone on holiday."],"kind":"translation","section":"translations","starter":"They've just …"},{"id":"t15","p":"Я обычно читаю по вечерам.","a":"I usually read in the evenings.","opts":null,"word":"read","n":"Вспомни целевую лексику. Опора: I usually …","alts":["I usually read in the evening."],"kind":"translation","section":"translations","starter":"I usually …"},{"id":"t16","p":"Я интересуюсь искусством много лет.","a":"I've been interested in art for years.","opts":null,"word":"interested","n":"Вспомни целевую лексику. Опора: I've been …","alts":["I've been interested in art for many years."],"kind":"translation","section":"translations","starter":"I've been …"},{"id":"t17","p":"Я спешил, когда ты позвонил.","a":"I was in a hurry when you called.","opts":null,"word":"hurry","n":"Вспомни целевую лексику. Опора: I was …","alts":["I was in a hurry when you phoned."],"kind":"translation","section":"translations","starter":"I was …"},{"id":"t18","p":"Дети спали, когда я пришёл домой.","a":"The children were asleep when I came home.","opts":null,"word":"asleep","n":"Вспомни целевую лексику. Опора: The children were …","alts":["The children were sleeping when I came home."],"kind":"translation","section":"translations","starter":"The children were …"},{"id":"t19","p":"Я вымотан. Я работаю весь день.","a":"I'm exhausted. I've been working all day.","opts":null,"word":"exhausted","n":"Вспомни целевую лексику. Опора: I'm … I've been …","alts":["I am exhausted because I've been working all day."],"kind":"translation","section":"translations","starter":"I'm … I've been …"}],"quick":[{"id":"quick0","p":"Я спешу.","a":"I'm in a hurry.","word":"hurry"},{"id":"quick1","p":"Я боюсь пауков.","a":"I'm afraid of spiders.","word":"afraid"},{"id":"quick2","p":"Я интересуюсь искусством.","a":"I'm interested in art.","word":"interested"},{"id":"quick3","p":"Я опоздал вчера.","a":"I was late yesterday.","word":"late"},{"id":"quick4","p":"Я хочу пить.","a":"I'm thirsty.","word":"thirsty"},{"id":"quick5","p":"Мне холодно.","a":"I'm cold.","word":"cold"},{"id":"quick6","p":"Я устал.","a":"I'm tired.","word":"tired"},{"id":"quick7","p":"Я женат.","a":"I'm married.","word":"married"},{"id":"quick8","p":"Я плохо себя чувствую.","a":"I'm not well.","word":"well"},{"id":"quick9","p":"Я вымотан.","a":"I'm exhausted.","word":"exhausted"},{"id":"quick10","p":"Неудивительно!","a":"No wonder!","word":"wonder"},{"id":"quick11","p":"С каких пор?","a":"Since when?","word":"sincewhen"},{"id":"quick12","p":"Целую вечность.","a":"For ages.","word":"ages"},{"id":"quick13","p":"Ты лучший!","a":"You're the best!","word":"best"},{"id":"quick14","p":"Добро пожаловать!","a":"Welcome!","word":"welcome"},{"id":"quick15","p":"Сколько стоят эти туфли?","a":"How much are these shoes?","word":"much"},{"id":"quick16","p":"Сколько лет твоим детям?","a":"How old are your children?","word":"old"},{"id":"quick17","p":"Который час?","a":"What time is it?","word":"time"},{"id":"quick18","p":"Что означает это слово?","a":"What does this word mean?","word":"mean"},{"id":"quick19","p":"Вон она!","a":"There she is!","word":"there"},{"id":"quick20","p":"Можешь одолжить мне ручку?","a":"Can you lend me a pen?","word":"lend"},{"id":"quick21","p":"Можно взять твою ручку?","a":"Can I borrow your pen?","word":"borrow"},{"id":"quick22","p":"Телефон звонит прямо сейчас.","a":"The phone is ringing.","word":"ring"},{"id":"quick23","p":"Он родом из России.","a":"He comes from Russia. / He's from Russia.","word":"come"},{"id":"quick24","p":"Мы только что уехали в отпуск.","a":"We've just gone on vacation.","word":"vacation"}],"pron":[{"id":"pron0","p":"argue","ipa":"/ˈɑrɡjuː/","ru":"АР-гью","ex":"They've been arguing all morning.","word":"argue"},{"id":"pron1","p":"whole","ipa":"/hoʊl/","ru":"хоул","ex":"I spent the whole day at work.","word":"whole"},{"id":"pron2","p":"exhausted","ipa":"/ɪɡˈzɔstɪd/","ru":"иг-ЗОС-тид","ex":"I'm exhausted because I've been working all day.","word":"exhausted"},{"id":"pron3","p":"guests","ipa":"/ɡɛsts/","ru":"гэстс","ex":"We had three guests yesterday.","word":"guests"},{"id":"pron4","p":"hurt","ipa":"/hɝt/","ru":"хёрт","ex":"My leg has been hurting all day.","word":"hurt"},{"id":"pron5","p":"report","ipa":"/rɪˈpɔrt/","ru":"ри-ПОРТ","ex":"I've been writing a report all morning.","word":"report"},{"id":"pron6","p":"chocolate","ipa":"/ˈtʃɑklət/","ru":"ЧОК-лэт","ex":"He sells chocolate-covered insects.","word":"chocolate"},{"id":"pron7","p":"fortune teller","ipa":"/ˈfɔrtʃən ˌtɛlər/","ru":"ФОР-чэн тэ-лэр","ex":"Ben visited a fortune teller last week.","word":"fortune"},{"id":"pron8","p":"borrow","ipa":"/ˈbɑroʊ/","ru":"БА-роу","ex":"Can I borrow your pen?","word":"borrow"},{"id":"pron9","p":"insect / insects","ipa":"/ˈɪnsɛkt/ · /ˈɪnsɛkts/","ru":"ИН-сэкт / ИН-сэктс","ex":"I'm afraid of insects.","word":"insects"},{"id":"pron10","p":"unemployed","ipa":"/ˌʌnɪmˈplɔɪd/","ru":"ан-им-ПЛОЙД","ex":"He's been unemployed for six months.","word":"unemployed"},{"id":"pron11","p":"house / houses","ipa":"/haʊs/ · /ˈhaʊzɪz/","ru":"хаус / ХАУ-зиз","ex":"There are three houses on this street.","word":"house"},{"id":"pron12","p":"oysters","ipa":"/ˈɔɪstərz/","ru":"ОЙ-стэрз","ex":"I've never tried oysters.","word":"oysters"},{"id":"pron13","p":"consider","ipa":"/kənˈsɪdər/","ru":"кэн-СИ-дэр","ex":"He's been considering different ideas.","word":"consider"},{"id":"pron14","p":"recognize","ipa":"/ˈrɛkəɡnaɪz/","ru":"РЭ-кэг-найз","ex":"I didn't recognize him at first.","word":"recognize"},{"id":"pron15","p":"chef / chief","ipa":"/ʃɛf/ · /tʃiːf/","ru":"шэф / чиф","ex":"The chef spoke to the police chief.","word":"chef"},{"id":"pron16","p":"scared","ipa":"/skɛrd/","ru":"скэрд","ex":"I've been scared of dogs since childhood.","word":"scared"}],"forms":[{"id":"v0","p":"write · V2","a":"wrote","opts":null,"word":"write","n":"write – wrote – written – writing","alts":[],"kind":"input","section":"forms"},{"id":"v1","p":"write · V-ing","a":"writing","opts":null,"word":"write","n":"write – wrote – written – writing","alts":[],"kind":"input","section":"forms"},{"id":"v2","p":"choose · V3","a":"chosen","opts":null,"word":"choose","n":"choose – chose – chosen – choosing","alts":[],"kind":"input","section":"forms"},{"id":"v3","p":"choose · V-ing","a":"choosing","opts":null,"word":"choose","n":"choose – chose – chosen – choosing","alts":[],"kind":"input","section":"forms"},{"id":"v4","p":"find · V2","a":"found","opts":null,"word":"find","n":"find – found – found – finding: находить","alts":[],"kind":"input","section":"forms"},{"id":"v5","p":"find · V3","a":"found","opts":null,"word":"find","n":"find – found – found – finding: находить","alts":[],"kind":"input","section":"forms"},{"id":"v6","p":"found · V2","a":"founded","opts":null,"word":"found","n":"found – founded – founded – founding: основывать","alts":[],"kind":"input","section":"forms"},{"id":"v7","p":"found · V-ing","a":"founding","opts":null,"word":"found","n":"found – founded – founded – founding: основывать","alts":[],"kind":"input","section":"forms"},{"id":"v8","p":"hurt · V2","a":"hurt","opts":null,"word":"hurt","n":"hurt – hurt – hurt – hurting","alts":[],"kind":"input","section":"forms"},{"id":"v9","p":"hurt · V3","a":"hurt","opts":null,"word":"hurt","n":"hurt – hurt – hurt – hurting","alts":[],"kind":"input","section":"forms"},{"id":"v10","p":"speak · V3","a":"spoken","opts":null,"word":"speak","n":"speak – spoke – spoken – speaking","alts":[],"kind":"input","section":"forms"},{"id":"v11","p":"speak · V-ing","a":"speaking","opts":null,"word":"speak","n":"speak – spoke – spoken – speaking","alts":[],"kind":"input","section":"forms"},{"id":"v12","p":"eat · V2","a":"ate","opts":null,"word":"eat","n":"eat – ate – eaten – eating","alts":[],"kind":"input","section":"forms"},{"id":"v13","p":"eat · V-ing","a":"eating","opts":null,"word":"eat","n":"eat – ate – eaten – eating","alts":[],"kind":"input","section":"forms"},{"id":"v14","p":"go · V3","a":"gone","opts":null,"word":"go","n":"go – went – gone – going","alts":[],"kind":"input","section":"forms"},{"id":"v15","p":"go · V-ing","a":"going","opts":null,"word":"go","n":"go – went – gone – going","alts":[],"kind":"input","section":"forms"}],"series":{"write":[{"tense":"Present Simple","en":"I usually write reports in the evenings."},{"tense":"Present Continuous","en":"I'm writing a report now."},{"tense":"Past Simple","en":"I wrote a report yesterday."},{"tense":"Past Continuous","en":"I was writing a report when you called."},{"tense":"Present Perfect Simple","en":"I've written three reports today."},{"tense":"Present Perfect Continuous","en":"I've been writing reports all morning."}],"choose":[{"tense":"Present Simple","en":"I usually choose hotels carefully."},{"tense":"Present Continuous","en":"I'm choosing a hotel now."},{"tense":"Past Simple","en":"I chose a hotel yesterday."},{"tense":"Past Continuous","en":"I was choosing a hotel when you called."},{"tense":"Present Perfect Simple","en":"I've already chosen a hotel."},{"tense":"Present Perfect Continuous","en":"I've been choosing a hotel all morning."}],"eat":[{"tense":"Present Simple","en":"I usually eat eggs for breakfast."},{"tense":"Present Continuous","en":"I'm eating breakfast now."},{"tense":"Past Simple","en":"I ate eggs yesterday."},{"tense":"Past Continuous","en":"I was eating when you called."},{"tense":"Present Perfect Simple","en":"I've already eaten breakfast."},{"tense":"Present Perfect Continuous","en":"I've been eating for twenty minutes."}],"speak":[{"tense":"Present Simple","en":"I speak English every day."},{"tense":"Present Continuous","en":"I'm speaking English now."},{"tense":"Past Simple","en":"I spoke English yesterday."},{"tense":"Past Continuous","en":"I was speaking English when you called."},{"tense":"Present Perfect Simple","en":"I've spoken to three people today."},{"tense":"Present Perfect Continuous","en":"I've been speaking English for an hour."}],"argue":[{"tense":"Present Simple","en":"They often argue about money."},{"tense":"Present Continuous","en":"They're arguing now."},{"tense":"Past Simple","en":"They argued yesterday."},{"tense":"Past Continuous","en":"They were arguing when I came in."},{"tense":"Present Perfect Simple","en":"They've already argued twice today."},{"tense":"Present Perfect Continuous","en":"They've been arguing all morning."}],"wait":[{"tense":"Present Simple","en":"I usually wait for a taxi here."},{"tense":"Present Continuous","en":"I'm waiting for a taxi now."},{"tense":"Past Simple","en":"I waited for a taxi yesterday."},{"tense":"Past Continuous","en":"I was waiting for a taxi when you called."},{"tense":"Present Perfect Simple","en":"I've waited for three taxis today."},{"tense":"Present Perfect Continuous","en":"I've been waiting for a taxi for twenty minutes."}]},"formRows":[{"word":"write","cells":["write",null,"written",null],"ids":["v0","v1"]},{"word":"choose","cells":["choose","chose",null,null],"ids":["v2","v3"]},{"word":"find","cells":["find",null,null,"finding"],"ids":["v4","v5"]},{"word":"found","cells":["found",null,"founded",null],"ids":["v6","v7"]},{"word":"hurt","cells":["hurt",null,null,"hurting"],"ids":["v8","v9"]},{"word":"speak","cells":["speak","spoke",null,null],"ids":["v10","v11"]},{"word":"eat","cells":["eat",null,"eaten",null],"ids":["v12","v13"]},{"word":"go","cells":["go","went",null,null],"ids":["v14","v15"]}]};
+const TITLES=["Wake up your memory","Words that go together","What's the difference?","Find the missing word","Don't forget BE","Mini-scenes","Word detective","Say it in English","Quick Fire","Pronunciation & Verb Forms"];
+const ORDER=["flash","matching","choice","gaps","be","scenes","stories","translations","quick","pron"];
+const WORDS=new Map(DATA.flash.map(w=>[w.id,w]));
+const ALL=[...DATA.matching,...DATA.choice,...DATA.gaps,...DATA.be,...DATA.scenes,...DATA.stories.flatMap(s=>s.answers),...DATA.translations,...DATA.forms];
+const BYID=new Map(ALL.map(q=>[q.id,q]));
+const KEY="alex-words-in-action-v1";
+function initial(){return {screen:"home",task:1,positions:{},answers:{},flash:{},oral:{},category:"All",direction:"en",pronPart:"words",series:"write",reviewFilter:"all",warm:{ids:[],index:0,runs:0}}}
+let state=initial();
+try{
+ const old=JSON.parse(localStorage.getItem(KEY));
+ if(old&&old.answers&&old.positions&&old.flash&&old.oral&&old.warm&&["home","task","warm","review","stats"].includes(old.screen)&&old.task>=1&&old.task<=10)state={...state,...old};
+}catch{}
+let flipped=false,reviewQueue=[],reviewIndex=0,flashReviewIds=[],flashReviewIndex=0;
+const $=id=>document.getElementById(id);
+function node(tag,text,attrs={}){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));return e}
+function button(text,action,attrs={}){const e=node("button",text,{type:"button",...attrs});e.addEventListener("click",action);return e}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));$("storage").hidden=true}catch{$("storage").hidden=false}}
+function normalize(value){
+ return String(value).toLowerCase().replace(/[‘’]/g,"'").replace(/\b([a-z]+)'s (?=been\b)/g,"$1 has ")
+ .replace(/\b(i|you|we|they)'ve\b/g,"$1 have").replace(/\b(i)'m\b/g,"$1 am").replace(/\b(you|we|they)'re\b/g,"$1 are")
+ .replace(/\b([a-z]+)'s\b/g,"$1 is").replace(/\bhaven't\b/g,"have not").replace(/\bhasn't\b/g,"has not")
+ .replace(/\bdon't\b/g,"do not").replace(/\bdoesn't\b/g,"does not").replace(/\bdidn't\b/g,"did not").replace(/\bisn't\b/g,"is not")
+ .replace(/\bwasn't\b/g,"was not").replace(/\bcan't\b/g,"cannot").replace(/\brecognise\b/g,"recognize")
+ .replace(/[.,!?;:"“”]/g," ").replace(/[‐‑–—-]/g," ").trim().replace(/\s+/g," ");
+}
+function matches(q,value){
+ if(q.kind==="age"){
+  const n=normalize(value);
+  return /^i am (?:\d{1,3}|(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?: (?:one|two|three|four|five|six|seven|eight|nine))?)(?: years old)?$/.test(n);
+ }
+ return [q.a,...q.alts].some(a=>normalize(a)===normalize(value));
+}
+function starter(q){return q.starter?q.starter.replace(/…|\.\.\./g,"").trim()+" ":""}
+function answer(q){return state.answers[q.id]??={v:starter(q),status:"",first:null,missed:false,wrong:0,shown:false}}
+function assessed(q){return ["correct","accepted","wrong"].includes(answer(q).status)}
+function enough(q){const a=answer(q);return a.v.trim()&&(!q.starter||normalize(a.v)!==normalize(starter(q)))}
+function judge(q){
+ const a=answer(q);if(!enough(q))return false;
+ const ok=matches(q,a.v);
+ if(a.first===null)a.first=ok&&!a.shown;
+ a.status=ok?"correct":"wrong";a.missed=!ok;if(!ok)a.wrong++;
+ save();updateProgress();return true;
+}
+function taskDone(task){
+ if(task===1)return DATA.flash.every(w=>state.flash[w.id]);
+ if(task===9)return DATA.quick.every(q=>state.oral[q.id]);
+ if(task===10)return DATA.forms.every(assessed)&&DATA.pron.every(p=>state.oral[p.id])&&Object.keys(DATA.series).some(verb=>state.oral["series-"+verb]);
+ const section=ORDER[task-1],items=section==="stories"?DATA.stories.flatMap(s=>s.answers):DATA[section];
+ return items.every(assessed)&&(task!==7||DATA.stories.every((_,i)=>state.oral["story-"+i]));
+}
+function flaggedWords(){
+ const map=new Map();
+ DATA.flash.filter(w=>state.flash[w.id]==="practice").forEach(w=>map.set(w.id,w.en));
+ ALL.filter(q=>answer(q).missed).forEach(q=>map.set(q.word,WORDS.get(q.word)?.en??q.word));
+ return [...map.entries()];
+}
+function updateProgress(){
+ const completed=TITLES.filter((_,i)=>taskDone(i+1)).length;
+ $("progress").value=completed;$("progressLabel").textContent=completed+" / 10 blocks completed";
+ $("reviewTop").textContent="Review mistakes · "+flaggedWords().length;
+ if($("statsAnswered"))$("statsAnswered").textContent=ALL.filter(assessed).length+" / "+ALL.length;
+ if($("statsFirst"))$("statsFirst").textContent=String(ALL.filter(q=>answer(q).first===true).length);
+ if($("statsReview"))$("statsReview").textContent=String(flaggedWords().length);
+}
+function position(key,total){const p=Math.max(0,Math.min(total-1,Number(state.positions[key])||0));state.positions[key]=p;return p}
+function pager(parent,key,total){
+ const p=position(key,total),row=node("div",undefined,{class:"pager"});
+ const prev=button("Previous",()=>{state.positions[key]=p-1;flipped=false;save();render(true)});prev.disabled=p===0;
+ const next=button("Next",()=>{state.positions[key]=p+1;flipped=false;save();render(true)});next.disabled=p===total-1;
+ row.append(prev,node("span",(p+1)+" / "+total,{class:"small muted"}),next);parent.append(row);
+}
+function shuffle(items){
+ const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a;
+}
+function heading(main,title,subtitle="",label=""){
+ if(label)main.append(node("p",label,{class:"eyebrow",lang:"en"}));
+ main.append(node("h2",title,{id:"screenTitle",tabindex:"-1",lang:"en"}));
+ if(subtitle)main.append(node("p",subtitle,{class:"intro"}));
+}
+function speechStatus(){
+ const el=$("audioStatus");if(!el)return;
+ if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){el.textContent="Озвучка на устройстве недоступна. Используй транскрипцию и прочитай с преподавателем.";return}
+ el.textContent=window.speechSynthesis.getVoices().some(v=>/^en[-_]US$/i.test(v.lang))?"Американский голос готов.":"Голос en-US пока не найден. Доступность озвучки зависит от устройства.";
+}
+function speak(text){
+ if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){speechStatus();return}
+ const voice=window.speechSynthesis.getVoices().find(v=>/^en[-_]US$/i.test(v.lang));
+ if(!voice){speechStatus();return}
+ window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.voice=voice;u.rate=.88;
+ u.onerror=()=>{if($("audioStatus"))$("audioStatus").textContent="Озвучка не сработала. Используй транскрипцию."};
+ window.speechSynthesis.speak(u);
+}
+if("speechSynthesis" in window)window.speechSynthesis.addEventListener?.("voiceschanged",speechStatus);
+function dialogue(text){
+ const box=node("div",undefined,{class:"scenebox",lang:"en"});
+ text.split("\n").forEach(line=>{
+  const p=node("p",undefined,{class:"sceneline"});
+  if(line[1]===":"){p.append(node("strong",line.slice(0,2)),document.createTextNode(line.slice(2)))}else p.textContent=line;
+  box.append(p);
+ });return box;
+}
+function renderQuestion(parent,q,{review=false}={}){
+ const a=answer(q),card=node("section",undefined,{class:"card"});
+ if(q.title)card.append(node("p",q.title,{class:"counter"}));
+ const id="prompt-"+q.id;
+ if(q.section==="scenes"){card.append(node("p","Complete the reply",{id,class:"small muted"}),dialogue(q.p))}
+ else card.append(node("p",q.kind==="match"?q.p+" ___":q.p,{class:"prompt",id,lang:q.kind==="translation"?"ru":"en"}));
+ if(q.starter)card.append(node("p",q.starter,{class:"starter",lang:"en"}));
+ const controls=node("div",undefined,{class:q.opts?"choices":""});
+ const actions=node("div",undefined,{class:"actions"});
+ const feedback=node("div",undefined,{class:"feedback",role:"status"});
+ const hint=node("p",q.hint??q.n,{class:"hint small"});hint.hidden=true;
+ const accept=button("Засчитать с преподавателем",()=>{a.status="accepted";a.missed=false;save();report();updateProgress()});
+ function report(){
+  feedback.hidden=!a.status;accept.hidden=!(!q.opts&&["wrong","shown"].includes(a.status));
+  feedback.classList.toggle("retry",!["correct","accepted"].includes(a.status));
+  if(!a.status)return;
+  feedback.replaceChildren(node("strong",a.status==="correct"?"Correct":a.status==="accepted"?"Ответ засчитан":a.status==="shown"?"Возможный ответ":"Сверь ответ с образцом"));
+  if(a.status!=="correct")feedback.append(node("p",q.a,{lang:"en"}));
+  feedback.append(node("p",q.n,{class:"small"}));
+  if(q.ex)feedback.append(node("p",q.ex,{class:"example",lang:"en"}));
+ }
+ function edit(value){a.v=value;a.status="";save();report();updateProgress()}
+ function verify(){
+  if(!enough(q)){feedback.hidden=false;feedback.textContent=q.starter?"Допиши предложение.":"Сначала введи или выбери ответ.";return}
+  judge(q);report();
+ }
+ if(q.kind==="match"){
+  const select=node("select",undefined,{"aria-labelledby":id});
+  select.append(node("option","Choose…",{value:""}));
+  shuffle(DATA.matching.map(q=>q.a)).forEach(opt=>select.append(node("option",opt,{value:opt})));
+  select.value=a.v;select.addEventListener("change",()=>edit(select.value));controls.append(select);actions.append(button("Check",verify,{class:"primary"}));
+ }else if(q.opts){
+  const buttons=[];
+  shuffle(q.opts).forEach(choice=>{
+   const b=button(choice,()=>{edit(choice);buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.textContent===choice)));verify()},{"aria-pressed":String(a.v===choice),lang:"en"});
+   buttons.push(b);controls.append(b);
+  });
+ }else{
+  const input=node(q.kind==="translation"?"textarea":"input",undefined,{...(q.kind==="translation"?{}:{type:"text"}),"aria-labelledby":id,autocomplete:"off",spellcheck:"false",placeholder:q.kind==="translation"?"Продолжи фразу или напиши свой вариант":"Type your answer",lang:"en"});
+  input.value=a.v;input.addEventListener("input",()=>edit(input.value));
+  if(q.kind!=="translation")input.addEventListener("keydown",ev=>{if(ev.key==="Enter")verify()});
+  controls.append(input);actions.append(button("Check",verify,{class:"primary"}));
+ }
+ if(!q.opts&&!review){
+  actions.append(button("Hint",()=>{hint.hidden=!hint.hidden}),button("Show answer",()=>{
+   if(!["correct","accepted"].includes(a.status)){a.status="shown";a.shown=true;a.missed=true}
+   save();report();updateProgress();
+  }));
+ }
+ if(!q.opts)actions.append(accept);
+ card.append(controls,actions,hint,feedback);parent.append(card);report();return {verify};
+}
+function markOral(parent,id,label="Я произнёс ответ вслух"){
+ const b=button(state.oral[id]?"Completed":label,()=>{
+  state.oral[id]=!state.oral[id];save();updateProgress();b.textContent=state.oral[id]?"Completed":label;b.setAttribute("aria-pressed",String(Boolean(state.oral[id])));
+ },{"aria-pressed":String(Boolean(state.oral[id]))});
+ parent.append(b);return b;
+}
+function home(main){
+ const hero=node("section",undefined,{class:"hero"});
+ const text=node("div");
+ text.append(node("p","Alex's personal vocabulary trainer",{class:"eyebrow",lang:"en"}),node("h1","Words in Action",{id:"screenTitle",tabindex:"-1",lang:"en"}),node("p","Small steps. Stronger vocabulary.",{class:"subtitle",lang:"en"}),node("p","Вспомни слова, собери выражения и используй их в речи. Выбери короткую разминку или нужный раздел.",{class:"intro"}));
+ const examples=node("div",undefined,{class:"heroexamples"});
+ [["be interested in","интересоваться"],["write a report","писать отчёт"],["No wonder!","Неудивительно!"]].forEach(([en,ru])=>examples.append(node("p",en,{class:"phrase",lang:"en"}),node("p",ru,{class:"meaning"})));
+ hero.append(text,examples);main.append(hero);
+ const modes=node("div",undefined,{class:"modes"});
+ const menu=[
+ ["Quick Warm-up","10–15 минут · новая подборка из 12 заданий","Сложные слова получают повышенный приоритет",startWarm],
+ ["Full Vocabulary Review","35–50 минут · выбирай блоки и порции","10 разделов · "+DATA.flash.length+" карточка",()=>goTask(1)],
+ ["Speaking Challenge","5–10 минут · быстрый устный раунд","25 фраз · без обязательного таймера",()=>goTask(9)],
+ ["Pronunciation Lab","5 минут · слова и формы глаголов","17 карточек · 8 глаголов · контексты",()=>goTask(10)],
+ ["Review My Mistakes","Только то, что стоит повторить","Сейчас на повторение: "+flaggedWords().length+" слов и выражений",openReview]
+ ];
+ menu.forEach(([title,desc,detail,fn])=>{const b=button("",fn,{class:"mode"});b.append(node("strong",title,{lang:"en"}),node("span",desc),node("small",detail));modes.append(b)});
+ if(state.warm.ids.length&&state.warm.index<state.warm.ids.length){
+  const b=button("",()=>{state.screen="warm";save();render(true)},{class:"mode resume"});
+  b.append(node("strong","Continue warm-up",{lang:"en"}),node("span","Продолжить текущую подборку"),node("small","Задание "+(state.warm.index+1)+" / "+state.warm.ids.length));modes.append(b);
+ }
+ main.append(modes);
+}
+function flashCards(main,ids=null){
+ let list=ids?ids.map(id=>WORDS.get(id)).filter(Boolean):DATA.flash.filter(w=>state.category==="All"||w.cat===state.category);
+ if(!list.length){main.append(node("p","Нет карточек для повторения."));return}
+ if(!ids){
+  const bar=node("div",undefined,{class:"toolbar"});
+  const select=node("select",undefined,{"aria-label":"Категория слов"});
+  ["All",...new Set(DATA.flash.map(w=>w.cat))].forEach(cat=>select.append(node("option",cat,{value:cat})));
+  select.value=state.category;select.addEventListener("change",()=>{state.category=select.value;flipped=false;save();render(true)});
+  bar.append(select,button(state.direction==="en"?"English → Russian":"Russian → English",()=>{state.direction=state.direction==="en"?"ru":"en";flipped=false;save();render(true)}));
+  main.append(bar);
+ }
+ const key=ids?"flash-review":"flash-"+state.category,index=position(key,list.length),w=list[index];
+ const card=node("section",undefined,{class:"card"});
+ card.append(node("p",w.cat+" · "+(index+1)+" / "+list.length,{class:"counter"}));
+ const flip=button("",()=>{flipped=!flipped;paint()},{class:"flash","aria-label":"Перевернуть карточку"});
+ function paint(){
+  const front=state.direction==="en"?w.en:w.ru,back=state.direction==="en"?w.ru:w.en;
+  flip.replaceChildren(node("strong",flipped?back:front,{lang:flipped?(state.direction==="en"?"ru":"en"):(state.direction==="en"?"en":"ru")}));
+  if(flipped){flip.append(node("span",w.ex,{lang:"en"}));if(w.note)flip.append(node("span",w.note,{class:"small muted",lang:"ru"}))}
+  flip.append(node("span",flipped?"Click to flip back":"Try to remember, then flip",{class:"flipnote"}));
+ }
+ paint();card.append(flip);
+ const status=node("p",state.flash[w.id]==="know"?"Remembered":state.flash[w.id]==="practice"?"More practice needed":"",{class:"small muted",role:"status",style:"margin-top:13px"});
+ const actions=node("div",undefined,{class:"actions"});
+ actions.append(button("Need practice",()=>{state.flash[w.id]="practice";save();status.textContent="Added to review";updateProgress()}),button("I remember",()=>{state.flash[w.id]="know";save();status.textContent="Remembered";updateProgress()}));
+ card.append(actions,status);main.append(card);pager(main,key,list.length);
+}
+function beRule(main){
+ const details=node("details"),box=node("div",undefined,{class:"card ice",style:"margin-top:14px"});
+ details.append(node("summary","Памятка – выражения с BE"));
+ const wrap=node("div",undefined,{class:"tablewrap"}),table=node("table"),head=node("tr");
+ ["По-русски","По-английски"].forEach(x=>head.append(node("th",x,{scope:"col"})));table.append(head);
+ [["Я боюсь","I am scared"],["Я интересуюсь","I am interested"],["Я опаздываю","I am late"],["Я спешу","I am in a hurry"],["Я хочу пить","I am thirsty"],["Мне холодно","I am cold"],["Я устал","I am tired"],["Я женат","I am married"]].forEach(row=>{const tr=node("tr");row.forEach(x=>tr.append(node("td",x)));table.append(tr)});
+ wrap.append(table);box.append(wrap,node("p","Не переводим русский глагол буквально. Вспоминаем английскую конструкцию целиком.",{class:"small"}));details.append(box);main.append(details);
+}
+function matchingTask(main){
+ const key="matching",pages=Math.ceil(DATA.matching.length/5),index=position(key,pages),list=DATA.matching.slice(index*5,index*5+5);
+ const controls=list.map(q=>renderQuestion(main,q));
+ main.append(button("Check matches",()=>controls.forEach(c=>c.verify()),{class:"primary"}),node("p","После проверки прочитай примеры вслух.",{class:"small muted",style:"margin-top:12px"}));
+ pager(main,key,pages);
+}
+function stories(main){
+ const index=position("story",DATA.stories.length),s=DATA.stories[index],tabs=node("div",undefined,{class:"tabs"});
+ DATA.stories.forEach((s,i)=>tabs.append(button("Story "+(i+1),()=>{state.positions.story=i;save();render(true)},{"aria-pressed":String(index===i)})));main.append(tabs);
+ const card=node("section",undefined,{class:"card"});
+ card.append(node("h3",s.title,{lang:"en"}));
+ const bank=node("div",undefined,{class:"bank"});bank.append(node("h3","Word bank"));
+ const chips=node("div",undefined,{class:"chips"});shuffle(s.bank).forEach(word=>chips.append(node("span",word,{class:"chip",lang:"en"})));bank.append(chips);card.append(bank);
+ const text=node("div",undefined,{class:"storytext",lang:"en"}),fields=[];
+ s.text.split("\n").forEach(line=>{
+  const p=node("p");
+  line.split(/(\[\d+\])/).forEach(piece=>{
+   if(/^\[\d+\]$/.test(piece)){
+    const i=Number(piece.slice(1,-1)),q=s.answers[i],a=answer(q);
+    const input=node("input",undefined,{type:"text","aria-label":s.title+" · gap "+(i+1),placeholder:String(i+1),autocomplete:"off",spellcheck:"false"});
+    input.value=a.v;input.addEventListener("input",()=>{a.v=input.value;a.status="";input.classList.remove("correct","wrong");save();report();updateProgress()});
+    input.addEventListener("keydown",e=>{if(e.key==="Enter"){judge(q);paint();report()}});
+    p.append(input);fields.push([input,q]);
+   }else p.append(document.createTextNode(piece));
+  });text.append(p);
+ });card.append(text);
+ const reportBox=node("div",undefined,{role:"status"});
+ function paint(){fields.forEach(([input,q])=>{input.classList.toggle("correct",["correct","accepted"].includes(answer(q).status));input.classList.toggle("wrong",answer(q).status==="wrong")})}
+ function report(message=""){
+  reportBox.replaceChildren();if(message)reportBox.append(node("p",message,{class:"feedback retry"}));
+  s.answers.forEach((q,i)=>{const a=answer(q);if(!a.status)return;const f=node("div",undefined,{class:"feedback"+(["correct","accepted"].includes(a.status)?"":" retry")});
+   f.append(node("strong",(i+1)+". "+(a.status==="correct"?"Correct":q.a)),node("p",q.n,{class:"small"}));reportBox.append(f);
+  });
+ }
+ const actions=node("div",undefined,{class:"actions"});
+ actions.append(button("Check story",()=>{let missing=false;s.answers.forEach(q=>{if(!judge(q))missing=true});paint();report(missing?"Заполни остальные пропуски.":"")},{class:"primary"}),button("Show answers",()=>{
+  s.answers.forEach(q=>{const a=answer(q);if(!["correct","accepted"].includes(a.status)){a.status="shown";a.shown=true;a.missed=true}});save();paint();report();updateProgress();
+ }));
+ card.append(actions,reportBox);main.append(card);paint();report();
+ const oral=node("section",undefined,{class:"card mint"});
+ oral.append(node("h3","Обсудим текст"),node("p","Ответь вслух, используя слова из истории.",{class:"small muted"}));
+ s.questions.forEach(([question,a])=>{
+  const details=node("details");details.append(node("summary",question),node("p",a,{class:"example",lang:"en"}));oral.append(details);
+ });
+ markOral(oral,"story-"+index,"Я ответил на вопросы");main.append(oral);
+}
+function quickFire(main){
+ const index=position("quick",DATA.quick.length),q=DATA.quick[index],card=node("section",undefined,{class:"card"});
+ card.append(node("p",(index+1)+" / "+DATA.quick.length,{class:"counter"}),node("p",q.p,{class:"bigphrase"}),node("p","Say it in English",{class:"small muted",lang:"en"}),node("p","Попробуй ответить за 5–7 секунд. Таймер не ограничивает попытку.",{class:"timerhint"}));
+ const answerBox=node("div",undefined,{class:"example",lang:"en"});answerBox.hidden=true;answerBox.textContent=q.a;
+ card.append(button("Show answer",()=>{answerBox.hidden=!answerBox.hidden}),answerBox,node("div","",{class:"actions"}));
+ markOral(card,q.id,"Я произнёс фразу");main.append(card);pager(main,"quick",DATA.quick.length);
+}
+function pronTask(main){
+ const tabs=node("div",undefined,{class:"tabs"});
+ [["words","A – Pronunciation"],["forms","B – Verb forms"],["series","C – In context"]].forEach(([id,label])=>tabs.append(button(label,()=>{state.pronPart=id;save();render(true)},{"aria-pressed":String(state.pronPart===id)})));
+ main.append(tabs);
+ if(state.pronPart==="words"){
+  const index=position("pronword",DATA.pron.length),p=DATA.pron[index],card=node("section",undefined,{class:"card"});
+  card.append(node("p",(index+1)+" / "+DATA.pron.length,{class:"counter"}),node("p",p.p,{class:"pronword",lang:"en"}),node("p",p.ipa,{class:"ipa",lang:"en"}),node("p",p.ru,{class:"pronhint"}),node("p","Русская запись – приблизительная подсказка. Ориентируйся на транскрипцию и звучание.",{class:"small muted"}),node("p",p.ex,{class:"example",lang:"en"}));
+  const actions=node("div",undefined,{class:"actions"});actions.append(button("Listen to word",()=>speak(p.p.replaceAll(" / ",", "))),button("Listen to sentence",()=>speak(p.ex)));
+  card.append(actions,node("p","",{id:"audioStatus",class:"audioStatus",role:"status"}),node("div","",{class:"actions"}));markOral(card,p.id,"Я прочитал слово и пример");main.append(card);pager(main,"pronword",DATA.pron.length);speechStatus();
+ }else if(state.pronPart==="forms"){
+  main.append(node("p","Complete the missing forms. Найди разницу между find и found.",{class:"intro"}));
+  const card=node("section",undefined,{class:"card"}),wrap=node("div",undefined,{class:"tablewrap"}),table=node("table",undefined,{class:"formtable"}),thead=node("thead"),tr=node("tr");
+  ["V1","V2","V3","V-ing"].forEach(x=>tr.append(node("th",x,{scope:"col"})));thead.append(tr);table.append(thead);
+  const tbody=node("tbody"),fields=[];
+  DATA.formRows.forEach(row=>{
+   let qindex=0;const tr=node("tr");
+   row.cells.forEach((cell,j)=>{
+    const td=node("td");
+    if(cell!==null)td.textContent=cell;
+    else{
+     const q=BYID.get(row.ids[qindex++]),a=answer(q),input=node("input",undefined,{type:"text","aria-label":row.word+" · "+["V1","V2","V3","V-ing"][j],autocomplete:"off",spellcheck:"false"});
+     input.value=a.v;input.addEventListener("input",()=>{a.v=input.value;a.status="";save();updateProgress();report()});td.append(input);fields.push([input,q]);
+    }tr.append(td);
+   });tbody.append(tr);
+  });table.append(tbody);wrap.append(table);card.append(wrap);
+  const feedback=node("div",undefined,{role:"status"});
+  function report(){
+   feedback.replaceChildren();
+   DATA.forms.filter(q=>answer(q).status).forEach(q=>{
+    const f=node("p",q.p+" – "+(answer(q).status==="correct"?"Correct":q.a)+". "+q.n,{class:"feedback"+(answer(q).status==="correct"?"":" retry")});feedback.append(f);
+   });
+  }
+  card.append(button("Check forms",()=>{let missing=false;DATA.forms.forEach(q=>{if(!judge(q))missing=true});report();if(missing)feedback.prepend(node("p","Заполни оставшиеся формы.",{class:"feedback retry"}))},{class:"primary"}),feedback);main.append(card);report();
+ }else{
+  const controls=node("div",undefined,{class:"toolbar"}),select=node("select",undefined,{"aria-label":"Глагол в контекстах"});
+  Object.keys(DATA.series).forEach(word=>select.append(node("option",word,{value:word})));select.value=state.series;
+  select.addEventListener("change",()=>{state.series=select.value;save();render(true)});controls.append(select);main.append(controls);
+  const card=node("section",undefined,{class:"card"});
+  card.append(node("h3","Один глагол – шесть контекстов"));
+  DATA.series[state.series].forEach(({tense,en})=>{
+   const c=node("div",undefined,{class:"example"});c.append(node("div",tense,{class:"small muted"}),node("strong",en,{lang:"en"}));card.append(c);
+  });
+  card.append(node("div","",{class:"actions"}));markOral(card,"series-"+state.series,"Я прочитал все шесть примеров");main.append(card);
+ }
+}
+function weight(q){
+ const a=answer(q);
+ return 1+(a.missed?5:0)+Math.min(a.wrong||0,4)+(state.flash[q.word]==="practice"?4:0);
+}
+function sampleWeighted(list,count){return list.map(q=>({q,key:-Math.log(Math.max(Number.EPSILON,Math.random()))/weight(q)})).sort((a,b)=>a.key-b.key).slice(0,count).map(x=>x.q)}
+function startWarm(){
+ const groups=[DATA.matching,DATA.choice,DATA.gaps,DATA.be,DATA.scenes,DATA.translations];
+ const chosen=shuffle(groups.flatMap(group=>sampleWeighted(group,2)));
+ state.warm={ids:chosen.map(q=>q.id),index:0,runs:(state.warm.runs||0)+1};
+ chosen.forEach(q=>{const a=answer(q);a.v=starter(q);a.status="";a.shown=false});
+ state.screen="warm";save();render(true);
+}
+function warm(main){
+ heading(main,"Quick Warm-up","Новая порция слов и выражений. Грамматические опоры уже даны.","12 mixed challenges");
+ if(!state.warm.ids.length){main.append(button("Start warm-up",startWarm,{class:"primary"}));return}
+ if(state.warm.index>=state.warm.ids.length){
+  const card=node("section",undefined,{class:"card mint"});card.append(node("h3","Warm-up complete"),node("p","Подборка пройдена. Посмотри, что стоит повторить, или начни новую порцию."));
+  card.append(button("Review my mistakes",openReview,{class:"primary"}),button("New warm-up",startWarm,{style:"margin-left:8px"}));main.append(card);return;
+ }
+ const q=BYID.get(state.warm.ids[state.warm.index]);
+ main.append(node("p","Question "+(state.warm.index+1)+" / "+state.warm.ids.length,{class:"counter"}));renderQuestion(main,q);
+ const row=node("div",undefined,{class:"pager"});
+ const previous=button("Previous",()=>{state.warm.index--;save();render(true)});previous.disabled=state.warm.index===0;
+ const next=button(state.warm.index===state.warm.ids.length-1?"Finish warm-up":"Next question",()=>{
+  if(!assessed(q)){const note=$("warmMessage");note.textContent="Проверь ответ перед следующим вопросом.";return}
+  state.warm.index++;save();render(true);
+ },{class:"primary"});
+ row.append(previous,next);main.append(row,node("p","",{id:"warmMessage",role:"status",class:"small muted"}));
+}
+function stats(main){
+ heading(main,"My vocabulary progress","Карточки и устные ответы отмечаются отдельно от автопроверки.");
+ const grid=node("div",undefined,{class:"statgrid"});
+ [["statsAnswered","Проверено ответов"],["statsFirst","Верно с первой попытки"],["statsReview","Слов на повторение"]].forEach(([id,label])=>{const c=node("div",undefined,{class:"stat"});c.append(node("strong","0",{id}),node("span",label));grid.append(c)});main.append(grid);
+ const wrap=node("div",undefined,{class:"tablewrap"}),table=node("table"),head=node("tr");
+ ["Блок","Прогресс"].forEach(x=>head.append(node("th",x,{scope:"col"})));table.append(head);
+ TITLES.forEach((title,i)=>{
+  const tr=node("tr"),td=node("td"),b=button((i+1)+". "+title,()=>goTask(i+1));td.append(b);tr.append(td,node("td",taskDone(i+1)?"Completed":"В процессе"));table.append(tr);
+ });wrap.append(table);main.append(wrap,button("Review my mistakes",openReview,{class:"primary"}));
+}
+function openReview(){state.screen="review";reviewQueue=[];reviewIndex=0;flashReviewIds=[];save();render(true)}
+function review(main){
+ heading(main,"Review My Mistakes","Повтори нужный раздел или отдельные вопросы.");
+ const select=node("select",undefined,{"aria-label":"Раздел для повторения"});
+ [["all","Все разделы"],["matching","Сочетания"],["choice","Похожие слова"],["gaps","Пропуски"],["be","Don't forget BE"],["scenes","Мини-диалоги"],["stories","Тексты"],["translations","Перевод"],["forms","Формы глаголов"]].forEach(([id,label])=>select.append(node("option",label,{value:id})));
+ select.value=state.reviewFilter;select.addEventListener("change",()=>{state.reviewFilter=select.value;reviewQueue=[];flashReviewIds=[];save();render(true)});main.append(select);
+ if(flashReviewIds.length){
+  flashCards(main,flashReviewIds);main.append(button("Back to review list",()=>{flashReviewIds=[];render(true)}));return;
+ }
+ const pending=ALL.filter(q=>answer(q).missed&&(state.reviewFilter==="all"||q.section===state.reviewFilter));
+ if(reviewQueue.length){
+  const q=BYID.get(reviewQueue[reviewIndex]);
+  main.append(node("p",(reviewIndex+1)+" / "+reviewQueue.length,{class:"counter"}));
+  if(q.section==="stories"){
+   const story=DATA.stories.find(s=>s.answers.some(a=>a.id===q.id));
+   main.append(node("p",story.text.replace(/\[(\d+)\]/g,(_,n)=>story.answers[Number(n)].id===q.id?"___":story.answers[Number(n)].a),{class:"card ice",style:"white-space:pre-line",lang:"en"}));
+  }
+  renderQuestion(main,q,{review:true});
+  main.append(button(reviewIndex===reviewQueue.length-1?"Finish review":"Next question",()=>{
+   if(reviewIndex<reviewQueue.length-1)reviewIndex++;else reviewQueue=[];render(true);
+  },{class:"primary"}),button("Back to list",()=>{reviewQueue=[];render(true)},{style:"margin-left:8px"}));return;
+ }
+ const card=node("section",undefined,{class:"card"});
+ card.append(node("p",pending.length?pending.length+" заданий на повторение":"В этом разделе сейчас нет ошибок."));
+ function begin(list){
+  reviewQueue=list.map(q=>q.id);reviewIndex=0;
+  list.forEach(q=>{const a=answer(q);a.v=starter(q);a.status="";a.shown=false});save();render(true);
+ }
+ if(pending.length){
+  card.append(button("Practise without hints",()=>begin(pending),{class:"primary"}));
+  const list=node("div",undefined,{class:"reviewlist",style:"margin-top:17px"});
+  pending.forEach(q=>{const b=button("",()=>begin([q]));b.append(node("span",q.p),node("small",WORDS.get(q.word)?.en??q.word));list.append(b)});card.append(list);
+ }
+ main.append(card);
+ const flash=DATA.flash.filter(w=>state.flash[w.id]==="practice");
+ if(flash.length)main.append(button("Повторить отмеченные карточки · "+flash.length,()=>{flashReviewIds=flash.map(w=>w.id);state.positions["flash-review"]=0;flipped=false;render(true)}));
+}
+function render(focus=false){
+ const main=$("main");main.replaceChildren();$("layout").classList.toggle("homemode",state.screen==="home");
+ $("nav").replaceChildren(...TITLES.map((title,i)=>{
+  const b=button("",()=>goTask(i+1),{"aria-label":"Task "+(i+1)+" – "+title,...(state.screen==="task"&&state.task===i+1?{"aria-current":"step"}:{})});b.append(node("span",String(i+1),{class:"step"}),node("span",title));return b;
+ }));
+ if(state.screen==="home")home(main);
+ else if(state.screen==="warm")warm(main);
+ else if(state.screen==="review")review(main);
+ else if(state.screen==="stats")stats(main);
+ else{
+  const task=state.task;
+  const intros=[
+   "Look at the expression. Recall its meaning, then flip the card.",
+   "Match the words to make natural expressions. После проверки прочитай пример вслух.",
+   "Choose the correct word. Обращай внимание на смысл и сочетаемость.",
+   "Complete the missing word. Временная форма уже частично дана.",
+   "Correct the sentences. Произнеси исправленное предложение целиком.",
+   "Complete the mini-dialogues. Вспомни подходящую реплику.",
+   "Read and complete the stories, then answer the questions.",
+   "Say it in English. Используй опору и целевую лексику.",
+   "Say the phrase out loud, then compare with the answer.",
+   "Read the words, recall verb forms and notice the contexts."
+  ];
+  heading(main,"Task "+task+" – "+TITLES[task-1],intros[task-1],"From words to speech");
+  if(task===1)flashCards(main);
+  else if(task===2)matchingTask(main);
+  else if(task===7)stories(main);
+  else if(task===9)quickFire(main);
+  else if(task===10)pronTask(main);
+  else{
+   if(task===5)beRule(main);
+   const list=DATA[ORDER[task-1]],key="task-"+task,index=position(key,list.length);
+   main.append(node("p",(index+1)+" / "+list.length,{class:"counter"}));renderQuestion(main,list[index]);pager(main,key,list.length);
+  }
+  const footer=node("div",undefined,{class:"taskfoot"});
+  footer.append(button(task===1?"Home":"Previous block",()=>task===1?goHome():goTask(task-1)),button(task===10?"My progress":"Next block",()=>task===10?goStats():goTask(task+1),{class:"primary"}));main.append(footer);
+ }
+ updateProgress();if(focus){$("screenTitle")?.focus({preventScroll:true});window.scrollTo({top:0,behavior:"instant"})}
+}
+function goTask(task){if(task<1||task>10)return;state.task=task;state.screen="task";reviewQueue=[];flashReviewIds=[];flipped=false;save();render(true)}
+function goHome(){state.screen="home";save();render(true)}
+function goStats(){state.screen="stats";save();render(true)}
+$("home").addEventListener("click",goHome);$("reviewTop").addEventListener("click",openReview);$("statsTop").addEventListener("click",goStats);
+$("reset").addEventListener("click",()=>{if(!confirm("Удалить сохранённые ответы и начать весь тренажёр заново?"))return;state=initial();reviewQueue=[];flashReviewIds=[];flipped=false;save();render(true)});
+render();
+</script></body></html>
