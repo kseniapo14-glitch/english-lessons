@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 Recap & 2027 Reset • Kate</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--ink:#463427;--mint:#d4e5e0;--cream:#f1edcf;--paper:#fbf9f2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.04rem/1.55 "DM Sans",system-ui,sans-serif}
+main{width:min(1120px,100% - 32px);margin:24px auto 48px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+header,section{padding:clamp(22px,4vw,48px);background:var(--mint)}
+header,#topics,#goals{grid-column:1/-1}
+header{text-align:center;padding-block:clamp(48px,8vw,95px)}
+h1,h2,h3{font-family:"Archivo Black",system-ui,sans-serif;font-weight:900;margin:0;line-height:1.05;letter-spacing:-.05em}
+h1{font-size:clamp(2.4rem,8vw,6.6rem)}
+h2{font-size:clamp(1.75rem,4vw,3rem)}
+h3{font-size:1.4rem}
+.meta{margin:0 0 12px;font-weight:700;font-size:.81rem;letter-spacing:.07em;text-transform:uppercase}
+nav,.controls{display:flex;flex-wrap:wrap;gap:8px}
+nav{justify-content:center;margin-top:24px}
+a,button{display:inline-block;background:var(--ink);color:var(--paper);border:1px solid var(--ink);border-radius:999px;padding:8px 14px;text-decoration:none;font:inherit;font-weight:700;cursor:pointer}
+a:hover,button:hover{filter:brightness(1.24)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#topics,#wrapped{background:var(--cream)}
+#wrapped{grid-column:1/-1}
+#opening,#goals{background:var(--ink);color:var(--cream)}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.topic{display:block;width:100%;text-align:left;background:var(--paper);color:var(--ink);border-radius:4px;padding:14px;min-height:110px}
+.topic strong,.topic span{display:block}
+.topic span{font-weight:400;margin-top:4px}
+.topic[aria-pressed="true"]{background:var(--mint);outline:2px solid var(--ink);outline-offset:-3px}
+.topic:disabled{opacity:.72}
+.topic:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#topic-count{font-size:.875rem;font-weight:700}
+label{display:block;font-weight:700}
+input{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--ink);padding:10px;width:100%;margin-top:5px;border-radius:4px}
+.card{background:var(--paper);padding:20px;margin-block:16px;min-height:180px}
+.card p{margin:10px 0}
+#goals input{max-width:660px}
+#goals label{margin-top:22px}
+ol{padding-left:1.35em}
+@media(max-width:700px){main,.choices{grid-template-columns:1fr}main{width:calc(100% - 24px);margin-top:12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="meta">Kate’s English lesson · 40 min + feedback</p>
+<h1>2026 RECAP<br>&amp; 2027 RESET</h1>
+<nav aria-label="Lesson tasks">
+<a href="#opening">Warm-up</a><a href="#topics">Topics</a><a href="#wrapped">Wrapped</a><a href="#goals">2027 goals</a>
+</nav>
+</header>
+<section id="opening" style="grid-column:1/-1">
+<p class="meta">Task 1 · 5 min</p>
+<h2>2026 in three words</h2>
+<p>Choose three words to describe your year. Pick one and tell the story behind it.</p>
+<p><strong>Bonus</strong> · If 2026 were a movie, what would its title be?</p>
+</section>
+<section id="topics">
+<p class="meta">Task 2 · 5 min</p>
+<h2>Our English year</h2>
+<p>Pick two cards. What feels easier now? What would you like to practice again? Give one example for each.</p>
+<div class="choices" aria-label="Topics from this year" role="group">
+<button class="topic" type="button" aria-pressed="false"><strong>Everyday American English &amp; Interviews</strong><span>Recall an expression from the pizza interview.</span></button>
+<button class="topic" type="button" aria-pressed="false"><strong>Passive Voice</strong><span>Report what people say using ‘It is said that…’</span></button>
+<button class="topic" type="button" aria-pressed="false"><strong>Small Talk</strong><span>Keep a conversation going with someone you’ve just met.</span></button>
+<button class="topic" type="button" aria-pressed="false"><strong>Handling Complaints &amp; At the Hair Salon</strong><span>Send back a cold meal or explain what haircut you want.</span></button>
+<button class="topic" type="button" aria-pressed="false"><strong>Conversation Survival</strong><span>Explain what you mean when you forget a word.</span></button>
+<button class="topic" type="button" aria-pressed="false"><strong>Vocabulary &amp; Phrasal Verbs</strong><span>Think of a phrasal verb you can use in a story.</span></button>
+<button class="topic" type="button" aria-pressed="false"><strong>IELTS Listening</strong><span>Listen for details such as names, numbers, or dates.</span></button>
+<button class="topic" type="button" aria-pressed="false"><strong>Business English</strong><span>Talk about trade-offs when a team is growing.</span></button>
+<button class="topic" type="button" aria-pressed="false"><strong>American Pronunciation &amp; Intonation</strong><span>Recall a line you practiced shadowing.</span></button>
+</div>
+<p id="topic-count" role="status">0 of 2 topics selected</p>
+</section>
+<section id="wrapped">
+<p class="meta">Task 3 · 20 min</p>
+<h2>My 2026 Wrapped</h2>
+<p>Tell a short story for each card. Use the sentence starter if it helps.</p>
+<div class="card" aria-live="polite">
+<p class="meta" id="w-count"></p>
+<h3 id="w-title"></h3>
+<p id="w-question"></p>
+<p><em id="w-starter"></em></p>
+</div>
+<div class="controls">
+<button id="w-prev" type="button">Previous</button>
+<button id="w-next" type="button">Next</button>
+</div>
+</section>
+<section id="goals">
+<p class="meta">Task 4 · 10 min</p>
+<h2>My English in 2027</h2>
+<ol>
+<li>What can you do in English now that was harder a year ago?</li>
+<li>What would you like to feel more confident doing in 2027?</li>
+</ol>
+<label>One goal for 2027 <input id="goal" type="text" placeholder="By the end of 2027, I want to be able to…"></label>
+</section>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const stories = [
+  ["The biggest win", "What achievement are you most proud of, and what did it take to get there?", "This year, I’ve realized that…"],
+  ["Something that caught me off guard", "What surprised you this year, and how did you react?", "I wasn’t expecting…"],
+  ["Something I’d do differently", "Which decision would you revisit, and what would you change?", "If I could do one thing differently, I’d…"]
+];
+
+function remember(field) {
+  const key = "kate-recap-2026:" + field.id;
+  try {
+    field.value = localStorage.getItem(key) ?? field.value;
+    field.addEventListener("input", () => {
+      try { localStorage.setItem(key, field.value); } catch {}
+    });
+  } catch {}
+}
+
+const topicCards = [...document.querySelectorAll(".topic")];
+const selectedTopics = new Set();
+
+for (const card of topicCards) {
+  card.addEventListener("click", () => {
+    if (selectedTopics.has(card)) {
+      selectedTopics.delete(card);
+    } else {
+      selectedTopics.add(card);
+    }
+    for (const topic of topicCards) {
+      const isSelected = selectedTopics.has(topic);
+      topic.setAttribute("aria-pressed", String(isSelected));
+      topic.disabled = !isSelected && selectedTopics.size === 2;
+    }
+    byId("topic-count").textContent = selectedTopics.size + " of 2 topics selected";
+  });
+}
+remember(byId("goal"));
+
+function wireDeck(prefix, cards, render) {
+  let index = 0;
+  const previous = byId(prefix + "-prev");
+  const next = byId(prefix + "-next");
+  function show() {
+    byId(prefix + "-count").textContent = "Card " + (index + 1) + " of " + cards.length;
+    previous.disabled = index === 0;
+    next.disabled = index === cards.length - 1;
+    render(cards[index]);
+  }
+  previous.addEventListener("click", () => { index--; show(); });
+  next.addEventListener("click", () => { index++; show(); });
+  show();
+}
+
+wireDeck("w", stories, ([title, question, starter]) => {
+  byId("w-title").textContent = title;
+  byId("w-question").textContent = question;
+  byId("w-starter").textContent = starter;
+});
+</script>
+</body>
+</html>
