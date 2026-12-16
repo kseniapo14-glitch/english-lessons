@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 — A Year to Remember</title>
+<style>
+:root{color-scheme:light;--ink:#2E2838;--berry:#403957;--paper:#FFFDF9;--line:#D9D0DF;--rust:#624C72}
+*{box-sizing:border-box}body{margin:0;background:#FAF7F1;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header,main{max-width:1120px;margin:auto;padding:clamp(18px,4vw,48px)}
+header{background:var(--berry);color:var(--paper);margin-top:24px;border-radius:4px;padding-block:42px}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.12;margin:.3em 0 .45em}
+h1{font-size:clamp(40px,7vw,85px);letter-spacing:-.04em}h2{font-size:clamp(28px,4vw,43px)}h3{font-size:25px}
+.year{color:#E6D8F2}.meta,.eyebrow{font-size:.77rem;letter-spacing:.14em;text-transform:uppercase}.eyebrow{color:var(--rust);font-weight:700}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}button,a.jump,summary{cursor:pointer}button,a.jump,select,input,textarea{font:inherit}
+button,a.jump{display:inline-block;background:var(--paper);border:1px solid var(--line);border-radius:5px;color:var(--berry);padding:8px 13px;text-decoration:none}
+button:hover,a.jump:hover{border-color:var(--berry)}button.primary{background:var(--berry);color:white;border-color:var(--berry)}button[aria-pressed=true]{background:#DCD3E8;color:var(--berry);border-color:#9C85B2}button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #785C91;outline-offset:3px}.panel{background:var(--paper);border:1px solid var(--line);padding:clamp(16px,3vw,34px);border-radius:5px;margin-bottom:18px}.chapter{scroll-margin:20px;margin-top:40px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.card,details{background:#F3EDF7;border:1px solid var(--line);border-radius:5px;padding:14px}.card p:first-child{margin-top:0}summary{font-weight:650}summary:focus-visible{outline-offset:5px}.muted{color:#5C5365}.feedback{min-height:1.55em;margin:.45em 0;color:var(--berry);font-weight:600}.wrong{color:#9A374F}textarea,input,select{border:1px solid #988AA4;border-radius:5px;background:#FFFDF9;color:var(--ink);padding:7px}textarea,select{width:100%}textarea{display:block;min-height:80px;margin-top:7px;resize:vertical}.blank{width:8em;max-width:100%}.flash{width:100%;min-height:114px;font-size:1.35rem;margin:10px 0;text-align:center}.range{width:100%;accent-color:var(--berry);padding:0}.wheel{display:block;width:min(100%,420px);height:auto;margin:auto}.priority{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.date{background:var(--berry);color:var(--paper)}li{margin-block:5px}form{padding-block:10px;border-bottom:1px solid var(--line)}.index{margin:0 0 8px;padding:0;list-style:none}footer{margin-top:35px}.ok{border-color:var(--berry);background:#DCD3E8}
+@media(max-width:600px){header{margin:0;border-radius:0}.blank{width:7em}}
+</style>
+<body><header><div class="meta">The year-end edition · December 2026</div><h1><span class="year">2026</span><br><em>A Year to Remember</em></h1><p>Reflect. Reconnect. Reset.</p><div class="meta">Year-End Reflection Workshop · B1+/B2 · 60 minutes</div></header>
+<main><nav aria-label="Chapters" id="nav"></nav><details><summary>Jump to a task</summary><div id="index" class="row"></div></details><div id="lesson"></div><footer><a class="jump" href="#nav">Back to the workshop menu</a></footer></main>
+<script>
+'use strict';
+const chapters = [
+ ['Look back','The story of your year',1,2],['Reconnect','Words worth remembering',3,5],
+ ['Reflect','What this year taught you',6,9],['Look ahead','Your vision for 2027',10,12],
+ ['The final round','One last conversation',13,15]
+];
+const titles = [
+ 'Describe your 2026 in three words.','Complete your 2026 highlights.','How much do you remember?',
+ 'Complete the thought.','Find the right expression.','What kind of experience was it?',
+ 'Me in January vs. Me in December.','My life in 2026.','Keep it, change it or leave it behind?',
+ 'Imagine it’s December 2027.','More of this, less of that.','A sustainable strategy for 2027.',
+ 'The last speaking challenge of 2026.','A message to my future self.','My English in 2026.'
+];
+const el = id => document.getElementById(id);
+const shuffle = list => {
+ const result = [...list];
+ for(let i=result.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [result[i],result[j]]=[result[j],result[i]];
+ }
+ return result;
+};
+const bullets = items => '<ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+const notes = (items,prefix) => items.map((x,i)=>'<label class="card" for="'+prefix+i+'">'+x+'<textarea id="'+prefix+i+'"></textarea></label>').join('');
+const cards = items => '<div class="grid">'+items.map(([a,b])=>'<details><summary>'+a+'</summary><p>'+b+'</p></details>').join('')+'</div>';
+function button(label, action, parent, primary=false){
+ const b=document.createElement('button');
+ b.type='button'; b.textContent=label; b.onclick=action;
+ if(primary)b.classList.add('primary');
+ parent.append(b);
+ return b;
+}
+chapters.forEach(([title,sub,start,end],i)=>{
+ el('nav').insertAdjacentHTML('beforeend','<a class="jump" href="#chapter'+i+'">'+title+'</a>');
+ let tasks='';
+ for(let n=start;n<=end;n++){
+  el('index').insertAdjacentHTML('beforeend','<a class="jump" href="#task'+n+'" aria-label="Task '+n+' — '+titles[n-1]+'">'+n+'</a>');
+  tasks+='<article class="panel" id="task'+n+'"><div class="eyebrow">Task '+n+'</div><h3>'+titles[n-1]+'</h3><div id="body'+n+'"></div></article>';
+ }
+ el('lesson').insertAdjacentHTML('beforeend','<section class="chapter" id="chapter'+i+'"><div class="eyebrow">'+sub+'</div><h2>'+title+'</h2>'+tasks+'</section>');
+});
+const set=(n,html)=>{el('body'+n).innerHTML=html;};
+set(1,'<p>Choose three words and explain your choices.</p><div id="words" class="row"></div><p id="picked" aria-live="polite"></p>'+bullets(['Was 2026 the kind of year you expected it to be?','What surprised you most about this year?','If 2026 were a movie, what would its title be?']));
+const selected=new Set();
+function updateWords(){
+ el('picked').textContent='Selected '+selected.size+'/3'+(selected.size?' · '+[...selected].join(' · '):'');
+ for(const b of el('words').children){
+  b.setAttribute('aria-pressed',selected.has(b.textContent));
+  b.disabled=selected.size===3&&!selected.has(b.textContent);
+ }
+}
+'Transformative Unexpected Challenging Rewarding Intense Peaceful Chaotic Productive Emotional Unpredictable Meaningful Exhausting Inspiring Eventful Eye-opening Balanced Overwhelming Exciting'.split(' ').forEach(word=>button(word,()=>{
+ if(selected.has(word))selected.delete(word); else selected.add(word);
+ updateWords();
+},el('words')));
+updateWords();
+set(2,'<p>Open any five or six cards. Give a short answer, then tell the story behind one of them.</p>'+cards([
+ ['My biggest achievement','What did it take to get there?'],['My biggest surprise','What made it so unexpected?'],['My best decision','What helped you make it?'],['My biggest challenge','How did you handle it?'],['Something I’m proud of','What makes it meaningful to you?'],['Something I didn’t expect to enjoy','When did you change your mind?'],['Something I finally let go of','What made it easier to let go?'],['Something I wish I’d done differently','What would you do now?'],['Someone who influenced me','What did you learn from them?'],['A moment I’d love to relive','What do you remember most vividly?']
+]));
+const deck=[
+ ['отрезвляющий опыт','a sobering experience'],['опыт, который открыл глаза на что-то','an eye-opening experience'],['опыт, из которого ты вынесла урок','a learning experience'],['опыт, который помог скромнее оценить свои способности','a humbling experience'],['опыт, который принёс чувство удовлетворения','a rewarding experience'],['опыт, который изменил жизнь','a life-changing experience'],
+ ['мысленно возвращаться к чему-то снова и снова','to dwell on something'],['зацикливаться на чём-то одном','to fixate on something'],['корить себя за что-либо','to beat yourself up over something'],['чёрно-белое мышление','black-and-white thinking'],['впадать в крайности','to go to extremes'],
+ ['человек, который стремится всем угодить','a people pleaser'],['угождать кому-то','to please somebody'],['сливаться с кем-то, теряя ощущение себя','to merge with somebody'],['взаимозависимость','interdependence'],['независимость','independence'],['созависимость','codependency'],['склонный к манипуляциям','manipulative'],
+ ['найти компромисс / золотую середину','to find middle ground'],['поддержать разговор','to keep a conversation going'],['оставить свои мысли при себе','to keep your thoughts to yourself'],['вырвать чьи-то слова из контекста','to take someone’s words out of context'],
+ ['моё восприятие чего-либо','my perception of something'],['разжечь страсть / сильное увлечение','to ignite passion'],['пробудить интерес','to ignite interest'],
+ ['ограничения','limitations'],['потенциал для развития','development potential'],['поделиться своим взглядом на что-либо','to share my perspective on something'],['стратегия, которой можно придерживаться в долгосрочной перспективе','a sustainable strategy'],['управленческая зрелость','managerial maturity']
+];
+set(3,'<p>Say the English phrase before you reveal it.</p><div id="recall"></div>');
+let queue=shuffle(deck), missed=[], recalled=0, pos=0, revealed=false;
+function startRecall(list){
+ queue=shuffle(list); missed=[]; recalled=0; pos=0; revealed=false; renderRecall();
+}
+function renderRecall(){
+ const box=el('recall'); box.replaceChildren();
+ const item=queue[pos];
+ box.innerHTML='<div class="eyebrow">'+(item?'Card '+(pos+1)+' / '+queue.length:'Round complete')+' · Remembered '+recalled+' / '+queue.length+'</div>';
+ if(!item){
+  if(missed.length)button('Review missed cards ('+missed.length+')',()=>startRecall(missed),box,true);
+  button('Shuffle all 30 cards',()=>startRecall(deck),box);
+  return;
+ }
+ const reveal=button(item[0]+' — Reveal answer',()=>{
+  revealed=true; renderRecall(); el('recall').querySelector('.flash').focus();
+ },box);
+ reveal.className='flash';
+ if(revealed){reveal.textContent=item[1]; reveal.onclick=()=>{revealed=false;renderRecall();el('recall').querySelector('.flash').focus();};}
+ const controls=document.createElement('div');controls.className='row';box.append(controls);
+ for(const [label,known] of [['Need more practice',false],['I remember!',true]]){
+  button(label,()=>{
+   if(known)recalled++; else missed.push(item);
+   pos++;revealed=false;renderRecall();box.querySelector('button').focus();
+  },controls,known).disabled=!revealed;
+ }
+}
+renderRecall();
+const gaps=[
+ ['This year taught me not to @ myself @ over every little mistake.','beat|up','What helps you move on from a mistake?'],
+ ['I’ve realized that being a people @ can be exhausting.','pleaser','When is it hardest to say no?'],
+ ['I don’t want to @ on things I can no longer change.','dwell','What helps you let go?'],
+ ['My @ of success has changed significantly.','perception','What does success mean to you now?'],
+ ['I’ve learned that I don’t always have to go to @.','extremes','Where did you find a better balance?'],
+ ['Sometimes it’s better to find middle @.','ground','When did a compromise work for you?'],
+ ['I had an eye-@ experience that changed the way I see things.','opening','What did you start seeing differently?'],
+ ['I’ve become more aware of my own @.','limitations','How has that awareness helped you?'],
+ ['Something happened this year that @ my interest in a completely new area.','ignited','What sparked your curiosity?'],
+ ['I want to develop a more @ strategy for my professional growth.','sustainable','What would make your plan sustainable?'],
+ ['I’ve learned that healthy relationships are based on @ rather than codependency.','interdependence','What does interdependence look like in practice?'],
+ ['I’ve realized that I don’t need to @ other people all the time.','please','When did you put your own needs first?'],
+ ['I sometimes @ on one negative detail and forget about everything positive.','fixate','What helps you see the bigger picture?'],
+ ['I’ve become better at keeping a conversation @.','going','What do you do when a conversation goes quiet?'],
+ ['I’ve learned to share my @ without imposing it on others.','perspective','How do you make room for a different point of view?']
+];
+set(4,'<p>Complete each sentence from memory. Then decide whether it sounds like you.</p><div id="gaps"></div>');
+const normalize=value=>value.trim().toLowerCase().replace(/[.!?]+$/,'').replace(/\s+/g,' ');
+gaps.forEach(([line,key,prompt],i)=>{
+ const form=document.createElement('form');
+ const answers=key.split('|');let gap=0;
+ form.innerHTML='<label>'+ (i+1)+'. </label>'+line.replaceAll('@',()=>'<input class="blank" autocomplete="off" spellcheck="false" aria-label="Sentence '+(i+1)+', blank '+(++gap)+'">')+
+ '<div class="row"><button class="primary" type="submit">Check</button><button type="button" class="show-key">Show answer</button><button type="button" class="talk" disabled>Is this true for you?</button></div><p class="feedback" aria-live="polite"></p><p class="prompt" hidden>'+prompt+'</p>';
+ const feedback=form.querySelector('.feedback'),talk=form.querySelector('.talk'),promptEl=form.querySelector('.prompt');
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const correct=[...form.querySelectorAll('input')].every((input,index)=>normalize(input.value)===answers[index]);
+  feedback.classList.toggle('wrong',!correct);
+  feedback.textContent=correct?'That’s it!':'Try again.';
+  if(correct)talk.disabled=false;
+ };
+ form.querySelector('.show-key').onclick=()=>{
+  feedback.classList.remove('wrong');feedback.textContent='Answer · '+answers.join(' … ');talk.disabled=false;
+ };
+ talk.onclick=()=>{promptEl.hidden=!promptEl.hidden;talk.setAttribute('aria-expanded',!promptEl.hidden);};
+ el('gaps').append(form);
+});
+const situations=[
+ ['You made a small mistake and spent the evening calling yourself incompetent.',8,6,18,'The clue is harsh self-criticism.'],
+ ['You replayed a disappointing conversation for days, wondering how it could have gone.',6,7,8,'You kept returning to the whole event.'],
+ ['A report had twenty compliments and one small typo. For an hour you could think only about the typo.',7,6,8,'Your attention locked onto a single detail.'],
+ ['You assume any project that isn’t a total success is a complete failure.',9,10,7,'You see only two possible outcomes.'],
+ ['You went from training seven days a week to quitting altogether.',10,9,18,'The behavior moved between extremes.'],
+ ['You want weekly meetings and your colleague wants monthly ones. You agree to meet twice a month.',18,9,20,'Both sides make room for the other.'],
+ ['You can make your own decisions, and you and your partner can also rely on each other.',14,15,16,'There’s mutual support and room for autonomy.'],
+ ['You can organize your work and make decisions without relying on someone else.',15,14,16,'The focus is on acting on your own.'],
+ ['You constantly rescue your partner from the consequences of their actions and feel responsible for keeping them happy.',16,14,15,'One person’s need to rescue the other keeps the pattern going.'],
+ ['Someone quotes “It’s a bad idea” but leaves out the rest of your sentence: “if we launch before testing.”',21,20,19,'The omitted words change the meaning.'],
+ ['When your chat starts to go quiet, you ask a follow-up question.',19,20,21,'The follow-up gives the other person room to keep talking.'],
+ ['You disagree, but you decide to wait until the two of you can talk privately.',20,19,21,'You choose to hold back your opinion for now.'],
+ ['A short course makes you curious enough to read more about a field you’d never considered.',24,23,26,'The first sign is curiosity and a desire to learn more.'],
+ ['You make a small weekly change you can maintain for a year, even when work gets busy.',28,26,27,'The plan is realistic over the long term.'],
+ ['A team lead admits a mistake, invites disagreement and takes responsibility for the final decision.',29,28,26,'The manager shows judgment and accountability.']
+];
+set(5,'<p>Read the situation and choose the expression that describes it best.</p><div id="situations"></div>');
+let situationPos=0;
+function renderSituation(){
+ const box=el('situations');box.replaceChildren();
+ if(situationPos===situations.length){
+  box.innerHTML='<p>Round complete.</p>';
+  button('Play again',()=>{situationPos=0;renderSituation();},box,true);return;
+ }
+ const [prompt,correct,a,b,explanation]=situations[situationPos];
+ box.innerHTML='<div class="eyebrow">Situation '+(situationPos+1)+' / '+situations.length+'</div><p>'+prompt+'</p><div class="row choices"></div><div class="feedback" aria-live="polite"></div><div class="row actions"></div>';
+ const choices=box.querySelector('.choices'), feedback=box.querySelector('.feedback'),actions=box.querySelector('.actions');
+ const next=button('Next',()=>{situationPos++;renderSituation();el('situations').querySelector('button').focus();},actions,true);
+ const show=button('Show answer',()=>finish(),actions);
+ function finish(){
+  feedback.classList.remove('wrong');
+  feedback.textContent=deck[correct][1]+' · '+explanation;
+  for(const choice of choices.children){choice.disabled=true;choice.classList.toggle('ok',choice.textContent===deck[correct][1]);}
+  show.disabled=true;
+ }
+ for(const id of shuffle([correct,a,b]))button(deck[id][1],()=>{
+  if(id===correct){finish();next.focus();}
+  else{feedback.classList.add('wrong');feedback.textContent='Try a different expression.';}
+ },choices);
+}
+renderSituation();
+const experiences=[
+ ['You had to face an unpleasant reality.','What truth did you have to face? What did you do next?'],
+ ['You discovered something that completely changed your perspective.','What did you see differently afterwards?'],
+ ['You made mistakes but learned something valuable.','What would you do differently next time?'],
+ ['You realized you weren’t as good at something as you thought.','What did the experience show you about your skills or assumptions?'],
+ ['You did something difficult and felt deeply satisfied afterwards.','What made the effort worthwhile?'],
+ ['Something fundamentally changed the direction of your life.','How would life be different if it hadn’t happened?']
+];
+const optionIds=shuffle([0,1,2,3,4,5]);
+set(6,'<p>Match each situation to the most appropriate expression.</p><div class="grid">'+experiences.map(([s],i)=>'<label class="card">'+s+'<select aria-label="Match situation '+(i+1)+'" id="match'+i+'"><option value="">Choose an expression</option>'+optionIds.map(j=>'<option value="'+j+'">'+deck[j][1]+'</option>').join('')+'</select></label>').join('')+'</div><div class="row" style="margin-top:12px"><button id="match-check" class="primary">Check matches</button></div><p class="feedback" id="match-status" aria-live="polite"></p><h3>Choose an experience from 2026 and tell me about it.</h3>'+cards(experiences.map(([,prompt],i)=>[deck[i][1],prompt])));
+el('match-check').onclick=()=>{
+ let score=0;
+ experiences.forEach((_,i)=>{
+  const select=el('match'+i),correct=select.value===String(i);
+  if(correct)score++;
+  select.classList.toggle('ok',correct);select.classList.toggle('wrong',Boolean(select.value)&&!correct);
+ });
+ el('match-status').textContent=score+'/6 correct'+(score<6?' · Review the remaining matches.':' · Choose a story from your year.');
+};
+for(let i=0;i<6;i++)el('match'+i).onchange=e=>{e.target.classList.remove('ok','wrong');el('match-status').textContent='';};
+const then=['I used to believe…','I used to worry about…','I used to spend a lot of time…','I thought success meant…','I was afraid of…','I didn’t realize…'];
+const now=['I’ve realized that…','I’ve learned to…','I’ve become better at…','My perception of … has changed.','I no longer feel the need to…','I’m more aware of…'];
+set(7,'<p>Pick a January prompt and a December prompt. What happened between the two?</p><div class="grid"><div class="card"><div class="eyebrow">January 2026</div><h3>Me then</h3>'+bullets(then)+'</div><div class="card"><div class="eyebrow">December 2026</div><h3>Me now</h3>'+bullets(now)+'</div></div><p><strong>Try using</strong> · people pleasing · limitations · independence · black-and-white thinking · dwell on · go to extremes · my perception of · beat yourself up</p>');
+const areas=['Career','Relationships','Health & energy','Personal growth','Fun & hobbies','Rest','Finances','Emotional well-being'];
+set(8,'<p>Rate each area of your life and explain your ratings.</p><div class="grid"><canvas class="wheel" id="wheel" width="600" height="600" role="img"></canvas><div>'+areas.map((a,i)=>'<label for="area'+i+'">'+a+' · <output id="rating'+i+'" for="area'+i+'">5/10</output></label><input class="range" id="area'+i+'" type="range" min="0" max="10" value="5">').join('')+'</div></div>'+bullets(['Which area are you most satisfied with?','Which area has improved the most?','Where do you see the most development potential?','What limitations did you face this year?','Did you go to extremes in any of these areas?','What would a more sustainable approach look like?','What deserves more attention in 2027?']));
+const canvas=el('wheel'), ctx=canvas.getContext('2d');
+const wheelLabels=['Career','Relationships','Health & energy','Personal growth','Fun & hobbies','Rest','Finances','Emotional well-being'];
+function paintWheel(){
+ const values=areas.map((_,i)=>Number(el('area'+i).value));
+ values.forEach((v,i)=>{el('rating'+i).textContent=v+'/10';});
+ canvas.setAttribute('aria-label','Life wheel. '+areas.map((a,i)=>a+' '+values[i]+' out of 10').join('. '));
+ ctx.clearRect(0,0,600,600);
+ const point=(i,r)=>{
+  const angle=i*Math.PI/4-Math.PI/2;
+  return [300+Math.cos(angle)*r,300+Math.sin(angle)*r];
+ };
+ function polygon(radii){
+  ctx.beginPath();
+  radii.forEach((r,i)=>i?ctx.lineTo(...point(i,r)):ctx.moveTo(...point(i,r)));
+  ctx.closePath();
+ }
+ ctx.strokeStyle='#BFB2CE';ctx.lineWidth=2;
+ for(let r=34;r<=170;r+=34){polygon(areas.map(()=>r));ctx.stroke();}
+ areas.forEach((_,i)=>{ctx.beginPath();ctx.moveTo(300,300);ctx.lineTo(...point(i,170));ctx.stroke();});
+ polygon(values.map(v=>v*17));
+ ctx.fillStyle='#B39ACD88';ctx.fill();ctx.strokeStyle='#403957';ctx.lineWidth=4;ctx.stroke();
+ ctx.fillStyle='#403957';ctx.font='19px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+ wheelLabels.forEach((label,i)=>{
+  const [x,y]=point(i,205);
+  const lines=label.length>13?label.replace(/ (?=[^ ]+$)/,'|').split('|'):[label];
+  lines.forEach((line,j)=>ctx.fillText(line,x,y+(j-(lines.length-1)/2)*23));
+ });
+}
+areas.forEach((_,i)=>{el('area'+i).oninput=paintWheel;});paintWheel();
+const habits=['Trying to please everyone','Making time for meaningful conversations','Dwelling on things I can’t change','Working toward a challenging goal','Keeping my thoughts to myself','Giving myself time to rest','Fixating on one negative detail','Taking on extra responsibilities','Sharing my perspective even when others disagree','Going to extremes when I start something new','Making plans on the spur of the moment','Beating myself up over small mistakes','Protecting my independence','Asking for help when I need it','Making time for things that ignite my interest'];
+const buckets=['Keep it','Change it','Leave it behind'];
+set(9,'<p>Sort the habits. Then explain a choice from each column.</p><div class="card" id="sort"></div><div class="grid" id="buckets" style="margin-top:12px"></div>');
+let sortPos=0;
+const sorted=new Map();
+function renderSort(){
+ const box=el('sort');box.replaceChildren();
+ const item=habits[sortPos];
+ box.innerHTML=item?'<div class="eyebrow">Card '+(sortPos+1)+' / '+habits.length+'</div><h3>'+item+'</h3>':'<h3>All cards sorted</h3>';
+ const controls=document.createElement('div');controls.className='row';box.append(controls);
+ if(item)buckets.forEach(bucket=>button(bucket,()=>{sorted.set(item,bucket);sortPos++;renderSort();el('sort').querySelector('button').focus();},controls));
+ if(sortPos)button('Undo last choice',()=>{sortPos--;sorted.delete(habits[sortPos]);renderSort();el('sort').querySelector('button').focus();},controls);
+ button('Start again',()=>{sortPos=0;sorted.clear();renderSort();},controls).disabled=!sortPos;
+ el('buckets').innerHTML=buckets.map(bucket=>{
+  const items=[...sorted].filter(([,v])=>v===bucket).map(([k])=>k);
+  return '<div class="card"><strong>'+bucket+'</strong>'+(items.length?bullets(items):'<p>—</p>')+'</div>';
+ }).join('');
+}
+renderSort();
+set(10,'<p>Imagine that 2027 has turned out to be a really good year. What has happened?</p><div class="grid"><div class="card date"><div class="meta">December 31</div><h2>2027</h2><h3>It’s been a good year.</h3>'+bullets(['Looking back, I’m really glad that…','I’ve finally managed to…','I’ve stopped worrying about…','I’ve become more confident in…','I’ve made more time for…','I’ve developed…','I’ve had the opportunity to…','I’m particularly proud of…'])+'</div><div class="card"><strong>Tell the story of your year</strong>'+bullets(['What has changed in your professional life?','What have you learned about yourself?','What new experiences have you had?','What have you stopped doing?','What does your everyday life look like now?','What has made 2027 a rewarding year?'])+'</div></div>');
+const priorities=['Meaningful conversations','Professional challenges','Financial stability','Spontaneity','Rest','Self-criticism','New experiences','People pleasing','Creativity','Pressure','Travel','Overthinking','Independence','Quality time','Perfectionism','Passion','Personal growth','Routine','Uncertainty','Freedom'];
+set(11,'<p>Choose More or Less for any items you want to include. Click a selected option again to clear it.</p><div class="grid" id="priority-options"></div><div class="grid" style="margin-top:12px"><div class="card"><strong>More of</strong><ul id="more"></ul></div><div class="card"><strong>Less of</strong><ul id="less"></ul></div></div><p>Choose your three most important priorities and explain why they matter to you.</p><details><summary>Useful language</summary>'+bullets(['I’d like to make more room for…','I want to spend less time…','I’d rather focus on…','I no longer want to prioritize…','I’d like to find a better balance between…','I want to be more intentional about…'])+'</details>');
+const choices=new Map();
+priorities.forEach(item=>{
+ const row=document.createElement('div');row.className='card priority';
+ row.innerHTML='<span>'+item+'</span><div class="row"></div>';
+ const controls=row.lastElementChild;
+ for(const direction of ['More','Less']){
+  const b=button(direction,()=>{
+   if(choices.get(item)===direction)choices.delete(item);else choices.set(item,direction);
+   for(const option of controls.children)option.setAttribute('aria-pressed',option.textContent===choices.get(item));
+   for(const [name,id] of [['More','more'],['Less','less']]){
+    el(id).innerHTML=priorities.filter(x=>choices.get(x)===name).map(x=>'<li>'+x+'</li>').join('');
+   }
+  },controls);
+  b.setAttribute('aria-pressed','false');
+  b.setAttribute('aria-label',direction+' '+item);
+ }
+ el('priority-options').append(row);
+});
+set(12,'<p>Imagine you’re your own consultant. Briefly assess where you are and make a plan you can sustain in 2027.</p><div class="eyebrow">Personal consulting report</div><h3>My 2027 Strategy</h3><div class="grid">'+notes(['<strong>Current situation</strong><br>Where am I right now?','<strong>Strengths</strong><br>What am I already good at?','<strong>Limitations</strong><br>What might hold me back?','<strong>Development potential</strong><br>Where do I have the most room for growth?','<strong>Priorities</strong><br>What deserves my attention?','<strong>Sustainable strategy</strong><br>What small, realistic steps can I take?','<strong>Success indicators</strong><br>How will I know I’m moving in the right direction?'],'strategy')+'</div><details style="margin-top:12px"><summary>Useful language</summary>'+bullets(['If I were to assess my current situation…','One of my main limitations is…','I see a lot of development potential in…','Rather than going to extremes, I’d like to…','My sustainable strategy would be to…','I don’t want to fixate on…','My main priority is going to be…'])+'</details>');
+const speaking=[
+ ['What’s the most valuable lesson you’ve learned this year?','a learning experience','my perception of','beat yourself up'],
+ ['How did your view of success change in 2026?','an eye-opening experience','black-and-white thinking','limitations'],
+ ['What would help you build healthier relationships in 2027?','interdependence','independence','find middle ground'],
+ ['When did a conversation change the way you saw a situation?','keep a conversation going','share my perspective','my perception of'],
+ ['What experience made you rethink your strengths at work?','a humbling experience','managerial maturity','development potential'],
+ ['What surprised you about a new hobby or interest?','ignite interest','a rewarding experience','go to extremes'],
+ ['What would you say to someone who feels responsible for everyone’s happiness?','a people pleaser','please somebody','find middle ground'],
+ ['What helped you move on from a disappointment?','dwell on','fixate on','a learning experience'],
+ ['How could you handle a difficult misunderstanding?','take someone’s words out of context','keep your thoughts to yourself','share my perspective'],
+ ['How can you stay close to someone and still have space for yourself?','merge with somebody','codependency','independence'],
+ ['What would meaningful professional growth look like next year?','development potential','a sustainable strategy','limitations'],
+ ['Did anything this year change what you want to do next?','a life-changing experience','ignite passion','my perception of'],
+ ['What helps you notice when a conversation becomes unfair?','manipulative','take someone’s words out of context','black-and-white thinking'],
+ ['What was a hard truth you came to accept this year?','a sobering experience','dwell on','go to extremes'],
+ ['What would make your work more rewarding in 2027?','a rewarding experience','managerial maturity','a sustainable strategy']
+];
+set(13,'<p>Answer three or four cards aloud. Use all three expressions on each card. Change their form to fit your answer.</p><div class="card" id="final-card"></div>');
+let speechDeck=shuffle(speaking), speechIndex=0;
+function renderSpeaking(){
+ const [question,...phrases]=speechDeck[speechIndex];
+ const box=el('final-card');
+ box.innerHTML='<div class="eyebrow">Card '+(speechIndex+1)+' / '+speechDeck.length+'</div><h3>'+question+'</h3><strong>Use all three expressions</strong>'+bullets(phrases)+'<div class="row"></div>';
+ const row=box.lastElementChild;
+ button('Next card',()=>{
+  if(speechIndex===speechDeck.length-1){speechDeck=shuffle(speechDeck);speechIndex=0;}else speechIndex++;
+  renderSpeaking();rowFocus(0);
+ },row,true);
+ button('Random card',()=>{
+  const offset=1+Math.floor(Math.random()*(speechDeck.length-1));
+  speechIndex=(speechIndex+offset)%speechDeck.length;
+  renderSpeaking();rowFocus(1);
+ },row);
+}
+const rowFocus=index=>el('final-card').querySelectorAll('button')[index].focus();
+renderSpeaking();
+set(14,'<p>Write a short message to yourself in December 2027, or use these prompts to record a voice note on your device.</p><label for="letter"><strong>Dear 2027 me…</strong></label><textarea id="letter" rows="11"></textarea><div class="row" style="margin-top:12px"><button id="copy" class="primary">Copy my letter</button><button id="download">Save as .txt</button></div><p class="feedback" id="letter-status" aria-live="polite"></p>');
+el('letter').value=['Dear future me,','','I hope you’ve…','','I hope you haven’t forgotten…','','Whatever happens, remember that…','','I’m proud of you for…','','With love,','Your December 2026 self'].join('\n');
+el('copy').onclick=async()=>{
+ const letter=el('letter');
+ try{
+  if(navigator.clipboard)await navigator.clipboard.writeText(letter.value);
+  else{letter.select();if(!document.execCommand('copy'))throw Error('Copy unavailable');}
+  el('letter-status').textContent='Letter copied.';
+ }catch{
+  letter.focus();letter.select();
+  el('letter-status').textContent='Your letter is selected. Press Ctrl+C or Command+C to copy it.';
+ }
+};
+el('download').onclick=()=>{
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([el('letter').value],{type:'text/plain;charset=utf-8'}));
+ link.download='Dear_2027_me.txt';document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+ el('letter-status').textContent='Your text file is ready to save.';
+};
+set(15,'<p>Finish by looking back on your English lessons this year.</p>'+bullets(['What has become easier for you in English this year?','What are you particularly proud of?','Which English expressions from our lessons do you actually remember and use?','What topics would you like to discuss more often?','What would you like to improve in 2027?','What would make our English lessons even more rewarding for you?']));
+</script></body></html>
